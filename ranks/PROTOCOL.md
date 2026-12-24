@@ -152,7 +152,8 @@ Added after all results above had been seen, following an independent review:
    - Terminal-Bench 2.0 was public from 2025-11-07, but its website also ranked entries without public per-task
      results. An archived copy of 2026-01-11 shows 64.9% at the top, while our first "leader" stood at rank 34
      with 42.7%. Its history therefore starts on 2026-02-05, when for the first time an entry in our data (69.9%)
-     was the best on the website. This removes the only separated record of that board.
+     was the best on the website. That entry is the first leader, so records count from 2026-02-06. This removes the
+     only separated record of that board.
    - Check: the source of swebench.com is public too and shows who was displayed at the top on every day since
      2024-07-29. Those leaders are compared with ours. The site is updated in batches, so it can skip leaders that
      the repository had for a few days.
@@ -162,7 +163,8 @@ Added after all results above had been seen, following an independent review:
    A trial run by a reviewer had been seen (16 systems; 101 of 102 separated pairs and 15 of 18 others kept their
    order), so this is not a blind test. Rules, written before our own run:
    - Systems match if their folder names agree after the date prefix is removed. This gives 22 systems for Verified
-     and 17 for Lite. The trial run compared full names.
+     and 17 for Lite. The trial run compared full names. If a name still fits several entries, the one closest
+     in date is used (needed only between Lite and Verified; decided before that result was seen).
    - A pair with different scores on the small board is *separated* if the exact one-sided test gives p < 0.05 for
      the higher system, the same test as for records. On the retest set we report whether the same system is
      ahead, and whether that is significant with the same test in either direction.

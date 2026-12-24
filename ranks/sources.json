@@ -8,7 +8,12 @@
       "/evaluation/verified/*/per_instance_details.json",
       "/evaluation/lite/*/results/results.json",
       "/evaluation/test/*/results/results.json"
-    ]
+    ],
+    "entry_depth": 3,
+    "site": {
+      "url": "https://github.com/SWE-bench/swe-bench.github.io",
+      "commit": "bf609ce26243e892a1b349956c4ff7e08b7d989b"
+    }
   },
   "terminal-bench": {
     "url": "https://huggingface.co/datasets/harborframework/terminal-bench-2-leaderboard",
@@ -16,7 +21,8 @@
     "licence": "Apache-2.0",
     "paths": [
       "/submissions/terminal-bench/2.0/*/*/*/result.json"
-    ]
+    ],
+    "entry_depth": 4
   },
   "multi-swe-bench": {
     "url": "https://github.com/multi-swe-bench/experiments",
@@ -24,7 +30,8 @@
     "licence": "Apache-2.0",
     "paths": [
       "/evaluation/*/verified/*/results/results.json"
-    ]
+    ],
+    "entry_depth": 4
   },
   "arc-agi-1": {
     "url": "https://huggingface.co/datasets/arcprize/arc_agi_v1_public_eval",

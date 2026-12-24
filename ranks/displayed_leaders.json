@@ -1,0 +1,148 @@
+{
+ "verified": [
+  {
+   "day": "2024-08-11",
+   "entry": "20240721_amazon-q-developer-agent-20240719-dev"
+  },
+  {
+   "day": "2024-09-03",
+   "entry": "20240824_gru"
+  },
+  {
+   "day": "2024-10-22",
+   "entry": "20241022_tools_claude-3-5-sonnet-updated"
+  },
+  {
+   "day": "2024-10-31",
+   "entry": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022"
+  },
+  {
+   "day": "2024-12-03",
+   "entry": "20241202_amazon-q-developer-agent-20241202-dev"
+  },
+  {
+   "day": "2025-01-08",
+   "entry": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search"
+  },
+  {
+   "day": "2025-01-12",
+   "entry": "20250110_blackboxai_agent_v1.1"
+  },
+  {
+   "day": "2025-01-20",
+   "entry": "20250117_wandb_programmer_o1_crosscheck5"
+  },
+  {
+   "day": "2025-03-31",
+   "entry": "20250316_augment_agent_v0"
+  },
+  {
+   "day": "2025-05-11",
+   "entry": "20250415_openhands"
+  },
+  {
+   "day": "2025-05-21",
+   "entry": "20250516_cortexa_o3"
+  },
+  {
+   "day": "2025-05-29",
+   "entry": "20250522_tools_claude-4-opus"
+  },
+  {
+   "day": "2025-06-24",
+   "entry": "20250612_trae"
+  },
+  {
+   "day": "2025-08-25",
+   "entry": "20250804_epam-ai-run-claude-4-sonnet"
+  },
+  {
+   "day": "2025-10-06",
+   "entry": "20250928_trae_doubao_seed_code"
+  },
+  {
+   "day": "2026-02-18",
+   "entry": "20251215_livesweagent_claude-opus-4-5"
+  },
+  {
+   "day": "2026-08-08",
+   "entry": "20250928_trae_doubao_seed_code"
+  },
+  {
+   "day": "2026-08-08",
+   "entry": "20251215_livesweagent_claude-opus-4-5"
+  },
+  {
+   "day": "2026-09-01",
+   "entry": "20251205_sonar-foundation-agent_claude-opus-4-5"
+  }
+ ],
+ "lite": [
+  {
+   "day": "2024-07-29",
+   "entry": "20240702_codestory_aide_mixed"
+  },
+  {
+   "day": "2024-12-03",
+   "entry": "20241127_globant_codefixer_agent"
+  },
+  {
+   "day": "2025-01-08",
+   "entry": "20241220_blackboxai_agent_v1"
+  },
+  {
+   "day": "2025-01-20",
+   "entry": "20250114_Isoform"
+  },
+  {
+   "day": "2025-05-29",
+   "entry": "20250425_Refact_Agent"
+  },
+  {
+   "day": "2025-07-04",
+   "entry": "20250625_ExpeRepair-v1_claude-4-sonnet-20250514"
+  }
+ ],
+ "test": [
+  {
+   "day": "2024-07-29",
+   "entry": "20240721_amazon-q-developer-agent-20240719-dev"
+  },
+  {
+   "day": "2024-09-03",
+   "entry": "20240820_honeycomb"
+  },
+  {
+   "day": "2024-12-04",
+   "entry": "20241103_OpenHands-CodeAct-2.1-sonnet-20241022"
+  },
+  {
+   "day": "2025-03-17",
+   "entry": "20250227_sweagent-claude-3-7-20250219"
+  },
+  {
+   "day": "2025-05-29",
+   "entry": "20250522_amazon-q-developer-agent-20250405-dev"
+  },
+  {
+   "day": "2025-06-24",
+   "entry": "20250605_atlassian-rovo-dev"
+  },
+  {
+   "day": "2025-11-24",
+   "entry": "20251027_salesforce_SAGE"
+  },
+  {
+   "day": "2026-02-18",
+   "entry": "20251219_sonar-foundation-agent_claude-opus-4-5"
+  },
+  {
+   "day": "2026-08-08",
+   "entry": "20251027_salesforce_SAGE"
+  },
+  {
+   "day": "2026-08-08",
+   "entry": "20251219_sonar-foundation-agent_claude-opus-4-5"
+  }
+ ]
+}

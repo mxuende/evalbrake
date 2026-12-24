@@ -2,31 +2,49 @@
 # How much of an AI leaderboard ranking is real?
 
 **Summary.** We took the public per-item results of 8 AI benchmarks (521 entries) and asked what
-their rankings can support. On the 5 boards with submission dates, the top score was beaten
-70 times. In 25 cases (36%) the new leader is statistically separated from the one it
-replaced. In the other 45 the board's own tasks cannot tell the two apart. Progress over
-longer stretches is real: on SWE-bench Verified, 12 successive steps, each separated from the last,
-lead from 4.4% to 78.8%. Of 513 pairs of neighbours across all rankings, 35 are separated.
+their rankings can support. On the 5 boards with dates, a new best result was published 56 times after the board was
+launched. In 21 cases (38%) the new leader is statistically separated from the one it replaced; in the other
+35 the board's own tasks cannot tell the two apart.
 
-![Every record on five leaderboards, marked by whether it is separated from the previous one](img/records.svg)
+That is a statement about evidence, not about who is better. Where systems on SWE-bench Verified had also been run on
+1,794 other tasks, the order held for 210 of 211 separated pairs, and still for 17 of 20 pairs that were not
+separated. So a small lead usually points the right way, but it is weak evidence taken alone. The retest covers few and mostly older
+systems.
 
-"Not separated" means the benchmark cannot tell. It does not mean the systems are equally good.
+![Every public record on five leaderboards, marked by whether it is separated from the previous one](img/records.svg)
 
 ## 1. Question and prior work
 
-Uncertainty in leaderboard ranks is well studied. We build on it and do not claim it as ours:
+When a record is broken, do the published results separate the new leader from the old one? And if they do not, is the new
+leader still ahead on other tasks?
 
-| Work | What it does |
+**An earlier version of this report said that we had found no previous count over time. That was wrong.** The studies below
+came first. We read their texts, except Zobel (1998), which we know from the account in Sanderson and Zobel (2005).
+
+| Records and top ranks over time | What they did | How ours differs |
+|---|---|---|
+| [Card et al. 2020](https://arxiv.org/abs/2010.06595), appendix D | Took 143 SQuAD 2.0 submissions in time order against the best before them. 19 had enough power judging by validation data, and 14 of those were significantly better on the test data; so were 3 of the other 124. | They ask how large a test set must be, which we do not. One board of 2020; ours are five agent boards. |
+| [Lin et al. 2021](https://arxiv.org/abs/2102.12887) | Tested the ten successive leaders of MS MARCO document ranking. Each was compared with the *first* one, and the last two with each other. Not significant until the fifth. | We compare every leader with the one it replaced. They study how the metric itself hides differences, which we do not. |
+| [Xu et al. 2026](https://arxiv.org/abs/2611.22227), "SOTA or Luck?" | Found that SWE-bench Verified's top score rose 13 times in 2025 and that 7 rises were smaller than the estimated selection bias. Rank intervals and tiers for 14 benchmarks. | They correct scores for the winner's curse, which we do not. They do not test each new leader against the old one. By submission date we also count 13 rises in 2025. |
+| [Dong et al. 2026](https://arxiv.org/abs/2611.13541) | Tiers in the top ten of SWE-bench Verified over time: three in September 2024, one or two since March 2025. | They track the top ten, we track the leader. They also study wrong verdicts of the tests, which we do not. |
+
+| Repeating a comparison on other items | What they did |
+|---|---|
+| Zobel 1998, in [Sanderson and Zobel 2005](https://doi.org/10.1145/1076034.1076064) | Compared 61 search systems on 25 topics and again on 25 others. Pairs that were significant by a t-test kept their order in 97% to 98% of cases. The later paper repeats this at several sizes. |
+| [Recht et al. 2019](https://arxiv.org/abs/1902.10811) | Built new test sets for ImageNet and CIFAR-10. Accuracy fell, the order of models was almost exactly preserved. |
+
+| Uncertainty of one ranking | What it does |
 |---|---|
 | [Neuhof and Benjamini, 2606.08679](https://arxiv.org/abs/2606.08679) and [2607.16259](https://arxiv.org/abs/2607.16259) | confidence intervals for leaderboard ranks |
 | [Khosravi and Huo, 2609.32211](https://arxiv.org/abs/2609.32211); [Gao et al., 2609.32248](https://arxiv.org/abs/2609.32248) | anytime-valid versions |
 | [Kotawala, 2605.30315](https://arxiv.org/abs/2605.30315) | paired resolution diagnostics |
 | [Position paper, 2605.17273](https://arxiv.org/abs/2605.17273) | assumptions behind top-model claims, ten boards |
 | [SWE-bench audit, 2609.17394](https://arxiv.org/abs/2609.17394) | neighbouring ranks: 0 of 29 separated on Verified, 14 of 23 on Test |
+| [Yarlagadda, blog post](https://dev.to/lokesh_yarlagadda_014ce3d/i-ran-an-exact-paired-test-on-27-public-leaderboards-84-of-adjacent-ranks-cant-be-told-apart-4e6g) | exact tests for neighbours on 27 boards: 854 of 1,016 not separated |
 
-All of these look at a ranking at one moment. We found no earlier count of what happens over time:
-**when a record is broken, do the published results separate the new leader from the old one?** Our search was a
-handful of queries, not a systematic review.
+**What is left for us** is an application, not a method: every public record on five current agent boards tested against the one it
+replaced, in the order in which entries really became public, and a check of the close calls on tasks the small board does not
+contain. Our search was a few dozen queries, not a systematic review, and it has missed relevant work once already.
 
 ## 2. Data
 
@@ -53,7 +71,7 @@ rank ranges only.
 The [protocol](../ranks/PROTOCOL.md) was committed before the scores were analysed, except for SWE-bench Verified,
 whose scores we already knew. The git history is the only evidence of that.
 
-**Records.** Walk through the submission dates. The best entry of a day breaks the record if it scores strictly
+**Records.** Walk through the dates. The best entry of a day breaks the record if it scores strictly
 above everything earlier. Compare it with the entry it replaced, item by item:
 
 - *separated*: exact one-sided paired test, p < 0.05 (McNemar for pass/fail, sign-flip otherwise);
@@ -74,29 +92,61 @@ set in advance was 7%. It failed on 5 of 8 boards (Terminal-Bench 2.0, ARC-AGI-2
 tier's leader. Members of one tier are not thereby equal, and the last member of a tier need not differ from
 the first of the next.
 
+**Public history.** An entry counts from the day it was committed to the board's public repository, and a record counts only once the
+board itself was public. This was added after the first results were known (deviation 8).
+
+**Retest.** SWE-bench Verified (500 tasks) and Lite (300) are subsets of SWE-bench Test (2,294). For systems on both, we repeat each
+comparison on the Test tasks that the small board does not contain. Also added later, and not blind (deviation 9).
+
 ## 4. Records
 
-| Board | Items | Records | Separated | Practically equal | Unresolved | Confirmed steps |
-| --- | --- | --- | --- | --- | --- | --- |
-| Terminal-Bench 2.0 | 89 | 11 | **1** | 0 | 10 | 4 |
-| SWE-bench Lite | 300 | 15 | **6** | 0 | 9 | 8 |
-| SWE-bench Verified | 500 | 30 | **7** | 0 | 23 | 12 |
-| Multi-SWE-bench | 1,632 | 1 | **1** | 0 | 0 | 1 |
-| SWE-bench Test | 2,294 | 13 | **10** | 2 | 1 | 10 |
-| **All** |  | 70 | **25** | 2 | 43 | 35 |
+| Board | Items | Counted from | Records | Separated | Practically equal | Unresolved | Confirmed steps |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Terminal-Bench 2.0 | 89 | 2026-02-06 | 7 | **0** | 0 | 7 | 3 |
+| SWE-bench Lite | 300 | 2024-03-19 | 15 | **5** | 0 | 10 | 8 |
+| SWE-bench Verified | 500 | 2024-08-13 | 19 | **5** | 0 | 14 | 7 |
+| Multi-SWE-bench | 1,632 | 2025-04-03 | 2 | **1** | 0 | 1 | 1 |
+| SWE-bench Test | 2,294 | 2023-10-10 | 13 | **10** | 2 | 1 | 10 |
+| **All** |  |  | 56 | **21** | 2 | 33 |  |
 
-- **More items, firmer records.** Terminal-Bench (89 tasks) separates 1 of 11. SWE-bench Test
+- **More items, firmer records.** Terminal-Bench (89 tasks) separates 0 of 7. SWE-bench Test
   (2,294 tasks) separates 10 of 13. This is a pattern across few boards, which differ in more than size.
-- **Progress is real.** Where a single record proves little, several together do. Blue points below are the
-  confirmed steps.
-- **Before launch.** SWE-bench Verified was announced on 2024-08-13, and earlier entries were filled in from older
-  runs. From that date on, 4 of 24 records are separated.
+- **Progress is real.** Where a single record proves little, several together do: the blue points in the figure below are steps that are
+  each clearly above the last.
 
-![Record history with confirmed steps](img/record-history.svg)
+![Public record history with confirmed steps](img/record-history.svg)
+
+### Why the headline is not the number we fixed in advance
+
+| How records are counted | Records | Separated | Share |
+| --- | --- | --- | --- |
+| Submission dates, everything (fixed in advance) | 70 | 25 | 36% |
+| Submission dates, from each board's launch on | 64 | 22 | 34% |
+| **Publication dates, from the launch on (headline)** | 56 | 21 | 38% |
+
+The protocol counted by submission date. That includes events nobody could have seen. SWE-bench Verified was announced on
+2024-08-13 and earlier entries were filled in. Several entries were submitted early but published after a better one. On
+Terminal-Bench, the first "leader" in the data had 42.7%, while an [archived copy](https://web.archive.org/web/20260111075016/https://www.tbench.ai/leaderboard/terminal-bench/2.0) of the website
+shows it at rank 34 and 64.9% at the top: the website also ranks entries without public per-task results. That event was the only separated
+record of that board. The share of separated records is about the same under all three counts.
+
+As a check, we read the history of the SWE-bench website itself. Every leader it displayed from the launch on is among ours. It is updated in batches and
+skipped some leaders that the repository had for a few days.
+
+### The count fixed in advance
+
+| Board | Records | Separated | Practically equal | Unresolved | Confirmed steps |
+| --- | --- | --- | --- | --- | --- |
+| Terminal-Bench 2.0 | 11 | 1 | 0 | 10 | 4 |
+| SWE-bench Lite | 15 | 6 | 0 | 9 | 8 |
+| SWE-bench Verified | 30 | 7 | 0 | 23 | 12 |
+| Multi-SWE-bench | 1 | 1 | 0 | 0 | 1 |
+| SWE-bench Test | 13 | 10 | 2 | 1 | 10 |
+| **All** | 70 | 25 | 2 | 43 |  |
 
 ### Do the choices matter?
 
-Separated records under other choices:
+Separated records under other choices, by submission date:
 
 | Board | As planned | Two-sided | Holm | Clustered | One group left out | Every submission |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -111,7 +161,76 @@ With few repositories that test is itself approximate, and it can come out above
 No choice separates more than half of the records: two-sided gives 20 of 70, Holm within each board
 14. On the 4 boards with repositories, clustering gives 22 instead of 24.
 
-## 5. Rank ranges and tiers
+## 5. Retest: do close calls hold up?
+
+| First → retest | Systems | New tasks | On the small board | Same order | One system left out | 95% interval | Significant | Significantly reversed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SWE-bench Verified → SWE-bench Test | 22 | 1,794 | separated | **210 of 211** (99.5%) | 99.5% to 100% | 97% to 100% | 209 | 0 |
+| SWE-bench Verified → SWE-bench Test | 22 | 1,794 | not separated | **17 of 20** (85%) | 82% to 89% | 56% to 100% | 8 | 0 |
+| SWE-bench Lite → SWE-bench Test | 17 | 1,994 | separated | **113 of 114** (99.1%) | 99.0% to 100% | 95% to 100% | 111 | 0 |
+| SWE-bench Lite → SWE-bench Test | 17 | 1,994 | not separated | **18 of 22** (82%) | 78% to 90% | 45% to 100% | 13 | 0 |
+| SWE-bench Lite → SWE-bench Verified | 34 | 407 | separated | **486 of 487** (99.8%) | 99.8% to 100% | 98.7% to 100% | 470 | 0 |
+| SWE-bench Lite → SWE-bench Verified | 34 | 407 | not separated | **61 of 74** (82%) | 81% to 86% | 65% to 96% | 27 | 2 |
+
+"Significant" counts pairs in which the same system is again ahead with p < 0.05 on the new tasks.
+
+- **Separated pairs held up almost without exception**: 809 of 812 over the three comparisons.
+- **Pairs that were not separated mostly held up too**, in 82% to 85% of cases, clearly less often. On the larger set,
+  8 of the 20 Verified pairs become significant in the same direction and 0 in the opposite one. For those, "not
+  separated" meant too few tasks, not too little difference.
+- **Small leads can also be wrong.** On Lite against Verified, 2 pairs are significantly reversed.
+
+How far this goes:
+
+- **Few systems.** The 20 close pairs share 22 systems and are not independent. The 95% interval from resampling systems is
+  56% to 100%, and for Lite against Test it includes 50%. The direction is likely, the percentage is not precise.
+- **Not the same systems as the records.** Most are from 2023 and 2024, some with scores below 5%. The gaps are similar: 1.7 points
+  (median) for these pairs, 1.3 for unseparated public records. But a record holder is picked *because* its score was the highest so
+  far, which favours luck, and pairs here are not picked that way. Records may hold up less often. Only 1 of the 14 unseparated public
+  records on Verified could be retested directly (honeycomb over Amazon Q, 2024): it held up, significantly.
+- **Different difficulty.** Verified was filtered by people for clear, solvable tasks; the rest of Test was not, and scores there are lower. A
+  changed order can reflect that instead of chance.
+- **Different runs.** Some systems have uploads that disagree on tasks both boards share, so they come from separate runs. "Same run only" below
+  drops systems with less than 95% agreement.
+
+| First → retest | Choice | Systems | Separated: same order | Not separated: same order |
+| --- | --- | --- | --- | --- |
+| SWE-bench Verified → SWE-bench Test | full folder name | 16 | 101 of 102 | 15 of 18 |
+| SWE-bench Verified → SWE-bench Test | same run only | 19 | 152 of 153 | 15 of 18 |
+| SWE-bench Verified → SWE-bench Test | two-sided | 22 | 209 of 210 | 18 of 21 |
+| SWE-bench Lite → SWE-bench Test | full folder name | 15 | 86 of 86 | 16 of 19 |
+| SWE-bench Lite → SWE-bench Test | same run only | 13 | 63 of 63 | 13 of 15 |
+| SWE-bench Lite → SWE-bench Test | two-sided | 17 | 111 of 112 | 20 of 24 |
+| SWE-bench Lite → SWE-bench Verified | full folder name | 25 | 256 of 257 | 37 of 43 |
+| SWE-bench Lite → SWE-bench Verified | same run only | 17 | 115 of 115 | 18 of 21 |
+| SWE-bench Lite → SWE-bench Verified | two-sided | 34 | 474 of 475 | 73 of 86 |
+
+The close pairs on SWE-bench Verified:
+
+| Ahead on Verified | Behind | Gap, pts | p | Gap on new tasks, pts | p on new tasks |
+| --- | --- | --- | --- | --- | --- |
+| honeycomb | factory code droid | +3.6 | 0.054 | +2.5 | <0.001 |
+| rag gpt4 | rag swellama13b | +1.6 | 0.058 | +0.3 | 0.143 |
+| sonar-foundation-agent claude-opus-4-5 | atlassian-rovo-dev | +2.4 | 0.067 | +11.2 | <0.001 |
+| amazon-q-developer-agent-20240430-dev | sweagent gpt4 | +3.2 | 0.072 | +0.8 | 0.153 |
+| factory code droid | sweagent claude3.5sonnet | +3.4 | 0.073 | +0.6 | 0.269 |
+| rag gpt4 | rag swellama7b | +1.4 | 0.084 | +0.4 | 0.115 |
+| rag swellama7b | rag gpt35 | +1.0 | 0.090 | +0.4 | 0.033 |
+| appmap-navie gpt4o | sweagent gpt4o | +3.0 | 0.096 | +2.5 | <0.001 |
+| rag claude2 | rag gpt4 | +1.6 | 0.100 | +0.4 | 0.132 |
+| amazon-q-developer-agent-20240430-dev | sweagent gpt4o | +2.4 | 0.138 | +1.7 | 0.020 |
+| rag swellama13b | rag gpt35 | +0.8 | 0.145 | +0.4 | 0.011 |
+| amazon-q-developer-agent-20241202-dev | OpenHands-CodeAct-2.1-sonnet-20241022 | +2.0 | 0.171 | +0.4 | 0.316 |
+| honeycomb | autocoderover-v20240620 | +2.2 | 0.176 | +3.5 | <0.001 |
+| honeycomb | amazon-q-developer-agent-20240719-dev | +1.8 | 0.218 | +2.5 | 0.001 |
+| amazon-q-developer-agent-20240719-dev | factory code droid | +1.8 | 0.230 | +0.1 | 0.500 |
+| autocoderover-v20240620 | factory code droid | +1.4 | 0.279 | -1.0 | 0.918 |
+| sweagent gpt4o | sweagent gpt4 | +0.8 | 0.372 | -0.8 | 0.896 |
+| appmap-navie gpt4o | amazon-q-developer-agent-20240430-dev | +0.6 | 0.421 | +0.8 | 0.162 |
+| amazon-q-developer-agent-20240719-dev | autocoderover-v20240620 | +0.4 | 0.462 | +1.1 | 0.105 |
+| rag swellama7b | rag swellama13b | +0.2 | 0.500 | -0.1 | 0.709 |
+
+## 6. Rank ranges and tiers
 
 | Board | Systems | Could be first | Median range width | Tiers | Neighbours separated | All pairs separated | Detectable gap |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -170,13 +289,15 @@ moves the score by about 1.3 points (one standard deviation, median). Together w
 4.0 points. Rerunning alone therefore accounts for 10% of the variance; the rest needs more tasks,
 not more runs.
 
-## 6. Independent recomputation
+## 7. Independent recomputation
 
 [crosscheck.py](../ranks/crosscheck.py) repeats the work without sharing code, without numpy and without a bootstrap, using
 exact integer arithmetic. It found no mismatches in:
 
 - 73 totals that ARC Prize and Multi-SWE-bench publish themselves;
-- all 70 records, their p-values and verdicts, and all confirmed steps;
+- all 70 records by submission date, their p-values and verdicts, and all confirmed steps;
+- the public history: 56 records, 21 separated, and its confirmed steps;
+- all retest counts, with the matching of systems written a second time;
 - the scores of all 521 entries and the number of possible leaders under exact tests with Holm.
 
 On the 3 boards that use the bootstrap, the exact method is a different test and rank ranges need not coincide. They are
@@ -185,22 +306,24 @@ identical for 79 of 103 entries and overlap for all of them.
 The cross-check earned its keep. In the first full run it disagreed with ARC Prize on two totals, and following that up led to a
 wrong rule for unanswered inputs and an outdated data file (deviations 3 and 6).
 
-## 7. Limits
+## 8. Limits
 
 - **Only sampling of items is measured**: would the order survive a fresh set of similar tasks? Contamination,
   cheating, cost and usefulness are outside this study.
-- **Not separated is not equal.** Only 2 of 70 records are shown to be practically equal.
-- **A lenient test can still be wrong.** With 70 tests at 5%, a few separated records may be chance.
+- **Not separated is neither equal nor wrong.** Only 2 of 70 records are shown to be practically equal, and in section 5
+  most small leads pointed the right way.
+- **A lenient test can still be wrong.** With 56 tests at 5%, a few separated records may be chance.
 - **Leaders are selected.** The top of a list is partly luck, which favours the new leader and is not corrected here.
-- **Records depend on dates.** Dates come from folder names and last trials, not from the day a result was made
-  public. Withdrawn entries are invisible.
+- **The public history has gaps.** Entries in the oldest commit of the SWE-bench repository (October 2024) keep their submission
+  date. Withdrawn entries are invisible. The Terminal-Bench website also ranked entries without per-task data after February 2026, such as
+  Codex CLI with GPT-5.5 at 82.0% in April, so some of its real leaders are missing here.
 - **Entries are not independent.** Many share a model or scaffold. That affects how far the count generalises,
   not the paired tests.
 - **One run per entry** on every board except Terminal-Bench, so run-to-run noise is part of each result.
 - **5 dated boards, all about coding or terminal work.** They were chosen because they publish per-item results,
   which most boards do not.
 
-## 8. Deviations from the protocol
+## 9. Deviations from the protocol
 
 Decided after reading file contents but before any score was aggregated or viewed:
 
@@ -227,7 +350,48 @@ Found after the first full analysis:
 6. **Stale ARC-AGI-1 matrix.** The first run used a matrix built before deviation 1 was fixed, with 32 systems.
    All matrices were rebuilt and everything was run again. ARC boards do not enter the record count.
 
-## 9. Reproduce
+Added after all results above had been seen, following an independent review:
+
+7. **Earlier work we had missed.** Records and top ranks have been studied over time: Card et al. 2020 (2010.06595)
+   tested 143 SQuAD 2.0 submissions in time order against the earlier best; Lin et al. 2021 (2102.12887) tested the
+   successive leaders of MS MARCO document ranking, mostly against the first one; Xu et al. 2026 (2611.22227)
+   compared the 13 rises of SWE-bench Verified in 2025 with their estimate of selection bias; and 2611.13541 tracked the
+   number of tiers in its top ten since 2024. The report now says what each did and what we add.
+8. **Records that really happened.** The pre-specified count (70 records, 25 separated) uses submission dates and includes
+   entries that were filled in later. It stays in the report. The README uses a second count, the *public
+   history*, defined here:
+   - An entry counts from the day it was first committed to the board's public repository. Entries already in the
+     oldest commit of a repository keep their submission date, because nothing better is known.
+   - A record counts only after the board was public: SWE-bench Test 2023-10-10 (paper), Lite 2024-03-19,
+     Verified 2024-08-13, Multi-SWE-bench 2025-04-03 (paper). The best earlier entry is the leader at that moment.
+   - Terminal-Bench 2.0 was public from 2025-11-07, but its website also ranked entries without public per-task
+     results. An archived copy of 2026-01-11 shows 64.9% at the top, while our first "leader" stood at rank 34
+     with 42.7%. Its history therefore starts on 2026-02-05, when for the first time an entry in our data (69.9%)
+     was the best on the website. That entry is the first leader, so records count from 2026-02-06. This removes the
+     only separated record of that board.
+   - Check: the source of swebench.com is public too and shows who was displayed at the top on every day since
+     2024-07-29. Those leaders are compared with ours. The site is updated in batches, so it can skip leaders that
+     the repository had for a few days.
+   We had already seen which records these rules affect, and the list of displayed leaders, but not the total.
+9. **Retest (new, exploratory).** Does a verdict on a small board hold on other tasks? SWE-bench Verified and Lite are
+   subsets of SWE-bench Test. For systems on both, the *retest set* is every Test task that is not on the small board.
+   A trial run by a reviewer had been seen (16 systems; 101 of 102 separated pairs and 15 of 18 others kept their
+   order), so this is not a blind test. Rules, written before our own run:
+   - Systems match if their folder names agree after the date prefix is removed. This gives 22 systems for Verified
+     and 17 for Lite. The trial run compared full names. If a name still fits several entries, the one closest
+     in date is used (needed only between Lite and Verified; decided before that result was seen).
+   - A pair with different scores on the small board is *separated* if the exact one-sided test gives p < 0.05 for
+     the higher system, the same test as for records. On the retest set we report whether the same system is
+     ahead, and whether that is significant with the same test in either direction.
+   - Pairs share systems and are not independent. We report the range when each system is left out in turn, and a
+     95% interval from resampling systems, not pairs.
+   - Sensitivity: identical folder names only; only systems whose two uploads agree on at least 95% of the shared
+     tasks (some uploads come from different runs); two-sided tests.
+   - Second check with other systems: Lite against the Verified tasks that are not in Lite.
+   - The score gaps of the unseparated pairs are compared with those of the unseparated records, since the two groups
+     need not be alike.
+
+## 10. Reproduce
 
 ```
 uv sync
@@ -238,27 +402,23 @@ This downloads the pinned sources (several GB of traffic, mostly ARC and Termina
 analysis and the cross-check, and regenerates this page, its figures and the numbers in the README. It stops at any mismatch. A
 [weekly workflow](../.github/workflows/update-ranks.yml) does the same with current data and opens a pull request.
 
-## Appendix A. Every record
+## Appendix A. Every record in the public history
 
 ### Terminal-Bench 2.0
 
-| Date | New leader | Score, % | 90% interval, pts | p | Verdict |
+| Public since | New leader | Score, % | 90% interval, pts | p | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| 2026-01-01 | Ante: Gemini-3-Pro-Preview | 42.7 → 64.7 | +11.8 to +32.2 | <0.001 | separated |
-| 2026-01-30 | Droid: Claude-Opus-4.6 | 64.7 → 69.9 | -1.3 to +11.7 | 0.107 | unresolved |
-| 2026-02-05 | Simple-Codex: GPT-5.3-Codex | 69.9 → 74.6 | -0.9 to +10.3 | 0.095 | unresolved |
-| 2026-02-20 | Terminus-KIRA: Gemini-3.1-Pro-Preview | 74.6 → 74.8 | -4.3 to +4.8 | 0.500 | unresolved |
-| 2026-02-22 | Droid: GPT-5.3-Codex | 74.8 → 77.3 | -2.1 to +7.0 | 0.213 | unresolved |
-| 2026-02-26 | Forge: Gemini-3.1-Pro-Preview | 77.3 → 78.4 | -5.3 to +7.5 | 0.409 | unresolved |
-| 2026-03-07 | Forge: GPT-5.4 | 78.4 → 81.8 | -1.0 to +7.8 | 0.124 | unresolved |
-| 2026-03-10 | OB-1 GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6 | 81.8 → 82.5 | -4.6 to +5.9 | 0.445 | unresolved |
-| 2026-04-28 | Capy: GPT-5.5 | 82.5 → 83.1 | -4.2 to +5.5 | 0.441 | unresolved |
-| 2026-04-29 | LemonHarness GPT-5.3-CodeX | 83.1 → 84.5 | -3.5 to +6.2 | 0.352 | unresolved |
-| 2026-05-01 | vix: claude-opus-4-7 | 84.5 → 89.9 | +0.2 to +10.6 | 0.053 | unresolved |
+| 2026-02-06 | Simple-Codex: GPT-5.3-Codex | 69.9 → 74.6 | -0.9 to +10.3 | 0.095 | unresolved |
+| 2026-02-23 | Terminus-KIRA: Gemini-3.1-Pro-Preview | 74.6 → 74.8 | -4.3 to +4.8 | 0.500 | unresolved |
+| 2026-02-24 | Droid: GPT-5.3-Codex | 74.8 → 77.3 | -2.1 to +7.0 | 0.213 | unresolved |
+| 2026-03-02 | Forge: Gemini-3.1-Pro-Preview | 77.3 → 78.4 | -5.3 to +7.5 | 0.409 | unresolved |
+| 2026-03-12 | OB-1 GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6 | 78.4 → 82.5 | -1.5 to +9.6 | 0.133 | unresolved |
+| 2026-05-14 | LemonHarness GPT-5.3-CodeX | 82.5 → 84.5 | -3.3 to +7.4 | 0.292 | unresolved |
+| 2026-05-15 | vix: claude-opus-4-7 | 84.5 → 89.9 | +0.2 to +10.6 | 0.053 | unresolved |
 
 ### SWE-bench Lite
 
-| Date | New leader | Score, % | 90% interval, pts | p | Verdict |
+| Public since | New leader | Score, % | 90% interval, pts | p | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | 2024-04-02 | sweagent gpt4 | 3.0 → 18.0 | +11.3 to +18.7 | <0.001 | separated |
 | 2024-05-09 | amazon-q-developer-agent-20240430-dev | 18.0 → 20.3 | -1.9 to +6.5 | 0.217 | unresolved |
@@ -268,58 +428,48 @@ analysis and the cross-check, and regenerates this page, its figures and the num
 | 2024-06-22 | Lingma Agent | 31.3 → 33.0 | -2.8 to +6.1 | 0.310 | unresolved |
 | 2024-06-27 | abanteai mentatbot gpt4o | 33.0 → 38.0 | +0.8 to +9.2 | 0.034 | separated |
 | 2024-07-02 | codestory aide mixed | 38.0 → 43.0 | +0.8 to +9.2 | 0.034 | separated |
-| 2024-11-22 | devlo | 43.0 → 47.3 | -0.0 to +8.7 | 0.065 | unresolved |
-| 2024-11-27 | globant codefixer agent | 47.3 → 48.3 | -3.4 to +5.4 | 0.402 | unresolved |
-| 2024-12-08 | gru | 48.3 → 48.7 | -3.8 to +4.5 | 0.500 | unresolved |
-| 2024-12-20 | blackboxai agent v1 | 48.7 → 49.0 | -3.8 to +4.5 | 0.500 | unresolved |
-| 2025-01-14 | Isoform | 49.0 → 55.0 | +2.1 to +9.9 | 0.009 | separated |
-| 2025-04-25 | Refact Agent | 55.0 → 60.0 | +1.0 to +9.0 | 0.029 | separated |
-| 2025-06-25 | ExpeRepair-v1 claude-4-sonnet-20250514 | 60.0 → 60.3 | -3.4 to +4.1 | 0.500 | unresolved |
+| 2024-11-23 | devlo | 43.0 → 47.3 | -0.0 to +8.7 | 0.065 | unresolved |
+| 2024-12-02 | globant codefixer agent | 47.3 → 48.3 | -3.4 to +5.4 | 0.402 | unresolved |
+| 2025-01-07 | blackboxai agent v1 | 48.3 → 49.0 | -3.5 to +4.8 | 0.448 | unresolved |
+| 2025-01-20 | Isoform | 49.0 → 55.0 | +2.1 to +9.9 | 0.009 | separated |
+| 2025-05-27 | sweagent claude-4-sonnet-20250514 | 55.0 → 56.7 | -2.6 to +6.0 | 0.304 | unresolved |
+| 2025-05-28 | Refact Agent | 56.7 → 60.0 | -1.0 to +7.6 | 0.126 | unresolved |
+| 2025-06-28 | ExpeRepair-v1 claude-4-sonnet-20250514 | 60.0 → 60.3 | -3.4 to +4.1 | 0.500 | unresolved |
 
 ### SWE-bench Verified
 
-| Date | New leader | Score, % | 90% interval, pts | p | Verdict |
+| Public since | New leader | Score, % | 90% interval, pts | p | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| 2024-04-02 | sweagent gpt4 | 4.4 → 22.4 | +14.9 to +21.1 | <0.001 | separated |
-| 2024-05-09 | amazon-q-developer-agent-20240430-dev | 22.4 → 25.6 | -0.2 to +6.6 | 0.072 | unresolved |
-| 2024-06-12 | MASAI gpt4o | 25.6 → 32.6 | +3.6 to +10.4 | <0.001 | separated |
-| 2024-06-17 | factory code droid | 32.6 → 37.0 | +1.0 to +7.8 | 0.021 | separated |
-| 2024-06-28 | autocoderover-v20240620 | 37.0 → 38.4 | -2.0 to +4.8 | 0.279 | unresolved |
-| 2024-07-21 | amazon-q-developer-agent-20240719-dev | 38.4 → 38.8 | -3.0 to +3.8 | 0.462 | unresolved |
 | 2024-08-20 | honeycomb | 38.8 → 40.6 | -1.6 to +5.2 | 0.218 | unresolved |
 | 2024-08-24 | gru | 40.6 → 45.2 | +1.0 to +8.2 | 0.022 | separated |
-| 2024-09-24 | solver | 45.2 → 45.4 | -2.9 to +3.3 | 0.500 | unresolved |
+| 2024-10-15 | solver | 45.2 → 45.4 | -2.9 to +3.3 | 0.500 | unresolved |
 | 2024-10-22 | tools claude-3-5-sonnet-updated | 45.4 → 49.0 | +0.4 to +6.8 | 0.043 | separated |
-| 2024-10-28 | solver | 49.0 → 50.0 | -2.4 to +4.4 | 0.351 | unresolved |
-| 2024-10-29 | OpenHands-CodeAct-2.1-sonnet-20241022 | 50.0 → 53.0 | -0.2 to +6.2 | 0.075 | unresolved |
-| 2024-11-08 | devlo | 53.0 → 54.2 | -1.8 to +4.2 | 0.293 | unresolved |
+| 2024-10-30 | OpenHands-CodeAct-2.1-sonnet-20241022 | 49.0 → 53.0 | +0.7 to +7.3 | 0.028 | separated |
+| 2024-11-11 | devlo | 53.0 → 54.2 | -1.8 to +4.2 | 0.293 | unresolved |
 | 2024-12-02 | amazon-q-developer-agent-20241202-dev | 54.2 → 55.0 | -2.2 to +3.8 | 0.372 | unresolved |
-| 2024-12-08 | gru | 55.0 → 57.0 | -1.3 to +5.3 | 0.182 | unresolved |
-| 2024-12-13 | devlo | 57.0 → 58.2 | -1.8 to +4.2 | 0.293 | unresolved |
-| 2024-12-21 | codestory midwit claude-3-5-sonnet swe-search | 58.2 → 62.2 | +0.9 to +7.1 | 0.022 | separated |
-| 2025-01-10 | blackboxai agent v1.1 | 62.2 → 62.8 | -2.6 to +3.8 | 0.419 | unresolved |
-| 2025-01-17 | wandb programmer o1 crosscheck5 | 62.8 → 64.6 | -1.5 to +5.1 | 0.211 | unresolved |
-| 2025-03-16 | augment agent v0 | 64.6 → 65.4 | -2.3 to +3.9 | 0.375 | unresolved |
-| 2025-04-15 | openhands | 65.4 → 65.8 | -2.5 to +3.3 | 0.454 | unresolved |
-| 2025-04-30 | zencoder ai | 65.8 → 70.0 | +1.3 to +7.1 | 0.012 | separated |
-| 2025-05-15 | Refact Agent | 70.0 → 70.4 | -2.2 to +3.0 | 0.449 | unresolved |
-| 2025-05-19 | trae | 70.4 → 70.6 | -2.4 to +2.8 | 0.500 | unresolved |
-| 2025-05-22 | tools claude-4-opus | 70.6 → 73.2 | -0.2 to +5.4 | 0.083 | unresolved |
-| 2025-06-03 | Refact Agent claude-4-sonnet | 73.2 → 74.4 | -1.6 to +4.0 | 0.275 | unresolved |
-| 2025-06-12 | trae | 74.4 → 75.2 | -1.7 to +3.3 | 0.344 | unresolved |
-| 2025-08-04 | epam-ai-run-claude-4-sonnet | 75.2 → 76.8 | -0.7 to +3.9 | 0.161 | unresolved |
-| 2025-09-28 | trae doubao seed code | 76.8 → 78.8 | -0.6 to +4.6 | 0.130 | unresolved |
-| 2025-12-05 | sonar-foundation-agent claude-opus-4-5 | 78.8 → 79.2 | -2.2 to +3.0 | 0.450 | unresolved |
+| 2025-01-07 | codestory midwit claude-3-5-sonnet swe-search | 55.0 → 62.2 | +4.3 to +10.1 | <0.001 | separated |
+| 2025-01-12 | blackboxai agent v1.1 | 62.2 → 62.8 | -2.6 to +3.8 | 0.419 | unresolved |
+| 2025-01-19 | wandb programmer o1 crosscheck5 | 62.8 → 64.6 | -1.5 to +5.1 | 0.211 | unresolved |
+| 2025-03-26 | augment agent v0 | 64.6 → 65.4 | -2.3 to +3.9 | 0.375 | unresolved |
+| 2025-05-11 | openhands | 65.4 → 65.8 | -2.5 to +3.3 | 0.454 | unresolved |
+| 2025-05-21 | cortexa o3 | 65.8 → 68.2 | -0.6 to +5.4 | 0.115 | unresolved |
+| 2025-05-27 | tools claude-4-opus | 68.2 → 73.2 | +2.1 to +7.9 | 0.004 | separated |
+| 2025-06-18 | Refact Agent claude-4-sonnet | 73.2 → 74.4 | -1.6 to +4.0 | 0.275 | unresolved |
+| 2025-06-19 | trae | 74.4 → 75.2 | -1.7 to +3.3 | 0.344 | unresolved |
+| 2025-08-25 | epam-ai-run-claude-4-sonnet | 75.2 → 76.8 | -0.7 to +3.9 | 0.161 | unresolved |
+| 2025-10-01 | trae doubao seed code | 76.8 → 78.8 | -0.6 to +4.6 | 0.130 | unresolved |
+| 2026-01-25 | sonar-foundation-agent claude-opus-4-5 | 78.8 → 79.2 | -2.2 to +3.0 | 0.450 | unresolved |
 
 ### Multi-SWE-bench
 
-| Date | New leader | Score, % | 90% interval, pts | p | Verdict |
+| Public since | New leader | Score, % | 90% interval, pts | p | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| 2025-04-26 | MopenHands Gemini-2.5-Pro | 9.3 → 14.2 | +3.4 to +6.5 | <0.001 | separated |
+| 2025-04-27 | MSWE-agent Gemini-2.5-Pro | 9.3 → 10.6 | -0.0 to +2.7 | 0.059 | unresolved |
+| 2025-05-15 | MopenHands Gemini-2.5-Pro | 10.6 → 14.2 | +2.1 to +5.1 | <0.001 | separated |
 
 ### SWE-bench Test
 
-| Date | New leader | Score, % | 90% interval, pts | p | Verdict |
+| Public since | New leader | Score, % | 90% interval, pts | p | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | 2024-04-02 | sweagent gpt4 | 2.0 → 12.5 | +9.4 to +11.7 | <0.001 | separated |
 | 2024-05-09 | amazon-q-developer-agent-20240430-dev | 12.5 → 13.8 | +0.1 to +2.6 | 0.040 | separated |
@@ -327,13 +477,13 @@ analysis and the cross-check, and regenerates this page, its figures and the num
 | 2024-06-17 | factory code droid | 14.6 → 19.3 | +3.5 to +5.9 | <0.001 | separated |
 | 2024-07-21 | amazon-q-developer-agent-20240719-dev | 19.3 → 19.7 | -0.8 to +1.7 | 0.283 | practically equal |
 | 2024-08-20 | honeycomb | 19.7 → 22.1 | +1.1 to +3.6 | 0.001 | separated |
-| 2024-11-03 | OpenHands-CodeAct-2.1-sonnet-20241022 | 22.1 → 29.4 | +6.0 to +8.7 | <0.001 | separated |
-| 2025-01-31 | amazon-q-developer-agent-20241202-dev | 29.4 → 30.0 | -0.6 to +1.8 | 0.224 | practically equal |
-| 2025-02-27 | sweagent-claude-3-7-20250219 | 30.0 → 33.8 | +2.5 to +5.1 | <0.001 | separated |
-| 2025-05-22 | amazon-q-developer-agent-20250405-dev | 33.8 → 37.1 | +2.1 to +4.4 | <0.001 | separated |
-| 2025-06-05 | atlassian-rovo-dev | 37.1 → 42.0 | +3.7 to +6.1 | <0.001 | separated |
-| 2025-10-27 | salesforce SAGE | 42.0 → 44.2 | +0.9 to +3.6 | 0.003 | separated |
-| 2025-12-19 | sonar-foundation-agent claude-opus-4-5 | 44.2 → 52.6 | +7.0 to +9.7 | <0.001 | separated |
+| 2024-12-04 | OpenHands-CodeAct-2.1-sonnet-20241022 | 22.1 → 29.4 | +6.0 to +8.7 | <0.001 | separated |
+| 2025-02-01 | amazon-q-developer-agent-20241202-dev | 29.4 → 30.0 | -0.6 to +1.8 | 0.224 | practically equal |
+| 2025-03-06 | sweagent-claude-3-7-20250219 | 30.0 → 33.8 | +2.5 to +5.1 | <0.001 | separated |
+| 2025-05-23 | amazon-q-developer-agent-20250405-dev | 33.8 → 37.1 | +2.1 to +4.4 | <0.001 | separated |
+| 2025-06-18 | atlassian-rovo-dev | 37.1 → 42.0 | +3.7 to +6.1 | <0.001 | separated |
+| 2025-11-20 | salesforce SAGE | 42.0 → 44.2 | +0.9 to +3.6 | 0.003 | separated |
+| 2026-01-25 | sonar-foundation-agent claude-opus-4-5 | 44.2 → 52.6 | +7.0 to +9.7 | <0.001 | separated |
 
 ## Appendix B. Top ten with rank ranges
 

@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, field, replace
+from datetime import date
 from fractions import Fraction
 from functools import cache, cached_property
 from pathlib import Path
@@ -22,7 +24,15 @@ ALPHA = 0.05
 EQUAL = 0.02  # "practically equal" means within two points
 DRAWS = 4_000
 #: Records dated before a board existed were filled in later and never stood as records.
-LAUNCHED = {"swebench-verified": "2024-08-13"}
+LAUNCHED = {
+    "swebench-test": "2023-10-10",
+    "swebench-lite": "2024-03-19",
+    "swebench-verified": "2024-08-13",
+    "multi-swe-bench": "2025-04-03",
+    "terminal-bench": "2025-11-07",
+}
+#: First day on which a record counts in the public history; see deviation 8 of the protocol.
+PUBLIC_SINCE = LAUNCHED | {"terminal-bench": "2026-02-06"}  # the day after its first known leader
 CHECK_RUNS, CHECK_DRAWS = 400, 1_000
 
 
@@ -39,6 +49,8 @@ class Board:
     cluster: np.ndarray | None  #: cluster index of every item
     cluster_names: list[str]
     excluded: dict[str, str]
+    items: list[str] = field(default_factory=list)
+    published: list[str | None] = field(default_factory=list)
 
     @cached_property
     def mean(self) -> np.ndarray:
@@ -75,6 +87,8 @@ def load_boards() -> list[Board]:
                 None if cluster is None else np.array(cluster),
                 d["clusters"] or [],
                 d["excluded"],
+                d["items"],
+                [s["published"] for s in d["systems"]],
             )
         )
     return boards
@@ -232,6 +246,157 @@ def records(board: Board) -> dict[str, Any]:
     return out
 
 
+def public_history(board: Board) -> dict[str, Any]:
+    """Records in the order in which entries became public, from the day the board was."""
+    known = [seen or sent for seen, sent in zip(board.published, board.dates, strict=True)]
+    public = replace(board, dates=known)
+    since = PUBLIC_SINCE[board.key]
+    events = [(a, b) for a, b in record_history(public) if known[a] >= since]
+    rows = [compare(public, new, old) for new, old in events]
+    chain = confirmed_steps(public, events)
+    return {
+        "since": since,
+        "events": rows,
+        "separated": sum(r["verdict"] == "separated" for r in rows),
+        "separated_two_sided": sum(2 * r["p"] < ALPHA for r in rows),
+        "practically_equal": sum(r["verdict"] == "practically equal" for r in rows),
+        "confirmed_steps": max(0, len(chain) - 1),
+        "confirmed_chain": [
+            {"name": public.names[i], "date": known[i], "score": float(public.mean[i])}
+            for i in chain
+        ],
+    }
+
+
+# --- retest: does a verdict hold on other tasks? --------------------------------------------
+
+
+def undated(name: str) -> str:
+    return re.sub(r"^\d{8}_", "", name).lower()
+
+
+def shared_systems(small: Board, large: Board, full_name: bool = False) -> list[tuple[int, int]]:
+    """Entries of the same system on both boards: the same folder name, or the same name with
+    another date in front. If several fit, the closest date wins."""
+
+    def distance(name: str, other: str) -> int:
+        days = [date.fromisoformat(f"{n[:4]}-{n[4:6]}-{n[6:8]}") for n in (name, other)]
+        return abs((days[0] - days[1]).days)
+
+    pairs: list[tuple[int, int]] = []
+    for i, name in enumerate(small.names):
+        fits = [other for other in large.names if undated(other) == undated(name)]
+        if full_name:
+            fits = [other for other in fits if other == name]
+        if fits:
+            pairs.append((i, large.names.index(min(fits, key=lambda other: distance(name, other)))))
+    # Resubmissions of one system must not be paired with the same entry twice.
+    best: dict[int, tuple[int, int]] = {}
+    for i, j in pairs:
+        if j not in best or distance(small.names[i], large.names[j]) < best[j][0]:
+            best[j] = (distance(small.names[i], large.names[j]), i)
+    return sorted((i, j) for j, (_, i) in best.items())
+
+
+def share_ahead(rows: list[dict[str, Any]], weight: np.ndarray) -> float:
+    w = np.array([weight[r["i"]] * weight[r["j"]] for r in rows], dtype=float)
+    same = np.array([r["retest_gap"] > 0 for r in rows])
+    return float(w[same].sum() / w.sum()) if w.sum() else math.nan
+
+
+def summarise(rows: list[dict[str, Any]], systems: int, rng: np.random.Generator) -> dict[str, Any]:
+    if not rows:
+        return {"pairs": 0}
+    without = [share_ahead(rows, np.arange(systems) != k) for k in range(systems)]
+    draws = rng.multinomial(systems, np.full(systems, 1 / systems), size=DRAWS)
+    shares = [share_ahead(rows, w) for w in draws]
+    return {
+        "pairs": len(rows),
+        "same_order": sum(r["retest_gap"] > 0 for r in rows),
+        "tied": sum(r["retest_gap"] == 0 for r in rows),
+        "same_order_significant": sum(r["retest_p"] < ALPHA for r in rows),
+        "reversed_significant": sum(r["reversed_p"] < ALPHA for r in rows),
+        "share": share_ahead(rows, np.ones(systems)),
+        "leave_one_out": [float(np.nanmin(without)), float(np.nanmax(without))],
+        "interval": [float(q) for q in np.nanquantile(shares, [0.025, 0.975])],
+        "median_gap": float(np.median([r["gap"] for r in rows])),
+    }
+
+
+def retest(
+    small: Board,
+    large: Board,
+    full_name: bool = False,
+    same_run: bool = False,
+    two_sided: bool = False,
+) -> dict[str, Any]:
+    """Compare systems on the small board, then again on the items only the large one has."""
+    common = [i for i in small.items if i in set(large.items)]
+    at = {item: k for k, item in enumerate(large.items)}
+    fresh = [k for item, k in at.items() if item not in set(small.items)]
+    here = [small.items.index(i) for i in common]
+    there = [at[i] for i in common]
+    pairs, agreement = [], {}
+    for i, j in shared_systems(small, large, full_name):
+        agree = float((small.score[i, here] == large.score[j, there]).mean())
+        if not same_run or agree >= 0.95:
+            pairs.append((i, j))
+            agreement[small.names[i]] = agree
+    rows = []
+    for a in range(len(pairs)):
+        for b in range(a):
+            high, low = (a, b) if small.mean[pairs[a][0]] > small.mean[pairs[b][0]] else (b, a)
+            first = small.score[pairs[high][0]] - small.score[pairs[low][0]]
+            if abs(first.mean()) < 1e-12:
+                continue
+            again = (large.score[pairs[high][1]] - large.score[pairs[low][1]])[fresh]
+            p = sign_flip(first) * (2 if two_sided else 1)
+            rows.append(
+                {
+                    "i": high,
+                    "j": low,
+                    "higher": small.names[pairs[high][0]],
+                    "lower": small.names[pairs[low][0]],
+                    "gap": float(first.mean()),
+                    "p": p,
+                    "retest_gap": float(again.mean()),
+                    "retest_p": sign_flip(again),
+                    "reversed_p": sign_flip(-again),
+                }
+            )
+    rng = np.random.default_rng(SEED)
+    clear = [r for r in rows if r["p"] < ALPHA]
+    close = [r for r in rows if r["p"] >= ALPHA]
+    return {
+        "systems": len(pairs),
+        "retest_items": len(fresh),
+        "agreement": agreement,
+        "separated": summarise(clear, len(pairs), rng),
+        "not_separated": summarise(close, len(pairs), rng),
+        "close_pairs": sorted(close, key=lambda r: r["p"]),
+        "reversed_pairs": [r for r in clear if r["retest_gap"] <= 0],
+    }
+
+
+def retests(boards: dict[str, Board]) -> list[dict[str, Any]]:
+    out = []
+    for first, second in (("verified", "test"), ("lite", "test"), ("lite", "verified")):
+        small, large = boards[f"swebench-{first}"], boards[f"swebench-{second}"]
+        entry: dict[str, Any] = {"small": small.title, "large": large.title}
+        entry["main"] = retest(small, large)
+        for name, choice in (
+            ("full folder name", {"full_name": True}),
+            ("same run only", {"same_run": True}),
+            ("two-sided", {"two_sided": True}),
+        ):
+            result = retest(small, large, **choice)
+            entry.setdefault("sensitivity", {})[name] = {
+                k: result[k] for k in ("systems", "separated", "not_separated")
+            }
+        out.append(entry)
+    return out
+
+
 # --- question 2: rank ranges ----------------------------------------------------------------
 
 
@@ -386,7 +551,8 @@ def rerun_noise(board: Board) -> dict[str, float] | None:
 
 def main() -> None:
     results: dict[str, Any] = {"seed": SEED, "boards": {}}
-    for board in load_boards():
+    boards = load_boards()
+    for board in boards:
         rng = np.random.default_rng([SEED, *board.key.encode()])
         dated = all(board.dates)
         results["boards"][board.key] = {
@@ -399,9 +565,11 @@ def main() -> None:
             "excluded": len(board.excluded),
             "ranking": ranking(board, rng),
             "records": records(board) if dated else None,
+            "public_history": public_history(board) if dated else None,
             "rerun_noise": rerun_noise(board),
         }
         print(f"done: {board.title}", flush=True)
+    results["retests"] = retests({b.key: b for b in boards})
     text = json.dumps(results, indent=1)
     (HERE / "results.json").write_text(text + "\n", encoding="utf-8", newline="\n")
 

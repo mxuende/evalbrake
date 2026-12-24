@@ -437,6 +437,7 @@
     }
    },
    "records": null,
+   "public_history": null,
    "rerun_noise": null
   },
   "arc-agi-2": {
@@ -811,6 +812,7 @@
     }
    },
    "records": null,
+   "public_history": null,
    "rerun_noise": null
   },
   "mmlu-pro": {
@@ -1199,6 +1201,7 @@
     }
    },
    "records": null,
+   "public_history": null,
    "rerun_noise": null
   },
   "multi-swe-bench": {
@@ -1569,6 +1572,11 @@
      "records": 24,
      "separated": 2
     },
+    "since_launch": {
+     "date": "2025-04-03",
+     "records": 1,
+     "separated": 1
+    },
     "separated_clustered": 1,
     "separated_without_cluster": {
      "BurntSushi__ripgrep": 1,
@@ -1611,6 +1619,57 @@
      "yhirose__cpp-httplib": 1,
      "zeromicro__go-zero": 1
     }
+   },
+   "public_history": {
+    "since": "2025-04-03",
+    "events": [
+     {
+      "date": "2025-04-27",
+      "new": "20250426_MSWE-agent_Gemini-2.5-Pro",
+      "old": "20250329_MopenHands_Claude-3.7-Sonnet",
+      "new_score": 0.10600490196078431,
+      "old_score": 0.09252450980392157,
+      "gap": 0.013480392156862746,
+      "low": -3.588316120374177e-05,
+      "high": 0.026996667474929233,
+      "p": 0.05863932655373021,
+      "verdict": "unresolved",
+      "wins": 101,
+      "losses": 79,
+      "p_clustered": 0.19848665185628162
+     },
+     {
+      "date": "2025-05-15",
+      "new": "20250426_MopenHands_Gemini-2.5-Pro",
+      "old": "20250426_MSWE-agent_Gemini-2.5-Pro",
+      "new_score": 0.14215686274509803,
+      "old_score": 0.10600490196078431,
+      "gap": 0.03615196078431373,
+      "low": 0.021167390454458104,
+      "high": 0.051136531114169353,
+      "p": 4.7126919408310473e-05,
+      "verdict": "separated",
+      "wins": 141,
+      "losses": 82,
+      "p_clustered": 0.030363360413367648
+     }
+    ],
+    "separated": 1,
+    "separated_two_sided": 1,
+    "practically_equal": 0,
+    "confirmed_steps": 1,
+    "confirmed_chain": [
+     {
+      "name": "20250329_MopenHands_Claude-3.7-Sonnet",
+      "date": "2025-04-02",
+      "score": 0.09252450980392157
+     },
+     {
+      "name": "20250426_MopenHands_Gemini-2.5-Pro",
+      "date": "2025-05-15",
+      "score": 0.14215686274509803
+     }
+    ]
    },
    "rerun_noise": null
   },
@@ -2611,6 +2670,11 @@
      "records": 20,
      "separated": 7
     },
+    "since_launch": {
+     "date": "2024-03-19",
+     "records": 15,
+     "separated": 6
+    },
     "separated_clustered": 4,
     "separated_without_cluster": {
      "astropy__astropy": 6,
@@ -2626,6 +2690,287 @@
      "sphinx-doc__sphinx": 5,
      "sympy__sympy": 5
     }
+   },
+   "public_history": {
+    "since": "2024-03-19",
+    "events": [
+     {
+      "date": "2024-04-02",
+      "new": "20240402_sweagent_gpt4",
+      "old": "20231010_rag_claude2",
+      "new_score": 0.18,
+      "old_score": 0.03,
+      "gap": 0.15,
+      "low": 0.11346355246705342,
+      "high": 0.18653644753294657,
+      "p": 9.837464176598587e-12,
+      "verdict": "separated",
+      "wins": 48,
+      "losses": 3,
+      "p_clustered": 0.00013294847261034433
+     },
+     {
+      "date": "2024-05-09",
+      "new": "20240509_amazon-q-developer-agent-20240430-dev",
+      "old": "20240402_sweagent_gpt4",
+      "new_score": 0.20333333333333334,
+      "old_score": 0.18,
+      "gap": 0.023333333333333334,
+      "low": -0.018796885104843054,
+      "high": 0.06546355177150973,
+      "p": 0.21749640256107672,
+      "verdict": "unresolved",
+      "wins": 33,
+      "losses": 26,
+      "p_clustered": 0.1397338027042708
+     },
+     {
+      "date": "2024-05-23",
+      "new": "20240523_aider",
+      "old": "20240509_amazon-q-developer-agent-20240430-dev",
+      "new_score": 0.2633333333333333,
+      "old_score": 0.20333333333333334,
+      "gap": 0.06,
+      "low": 0.014402365279712954,
+      "high": 0.10559763472028705,
+      "p": 0.02069571433695773,
+      "verdict": "separated",
+      "wins": 44,
+      "losses": 26,
+      "p_clustered": 0.004254649269888587
+     },
+     {
+      "date": "2024-06-04",
+      "new": "20240604_CodeR",
+      "old": "20240523_aider",
+      "new_score": 0.2833333333333333,
+      "old_score": 0.2633333333333333,
+      "gap": 0.02,
+      "low": -0.023206076800188272,
+      "high": 0.06320607680018828,
+      "p": 0.262886680087825,
+      "verdict": "unresolved",
+      "wins": 34,
+      "losses": 28,
+      "p_clustered": 0.3122603703341586
+     },
+     {
+      "date": "2024-06-17",
+      "new": "20240617_factory_code_droid",
+      "old": "20240604_CodeR",
+      "new_score": 0.31333333333333335,
+      "old_score": 0.2833333333333333,
+      "gap": 0.03,
+      "low": -0.015534739118119298,
+      "high": 0.0755347391181193,
+      "p": 0.1677788091170076,
+      "verdict": "unresolved",
+      "wins": 39,
+      "losses": 30,
+      "p_clustered": 0.2579475849460769
+     },
+     {
+      "date": "2024-06-22",
+      "new": "20240622_Lingma_Agent",
+      "old": "20240617_factory_code_droid",
+      "new_score": 0.33,
+      "old_score": 0.31333333333333335,
+      "gap": 0.016666666666666666,
+      "low": -0.027586849833085434,
+      "high": 0.06092018316641877,
+      "p": 0.31007238254065145,
+      "verdict": "unresolved",
+      "wins": 35,
+      "losses": 30,
+      "p_clustered": 0.25306249230891714
+     },
+     {
+      "date": "2024-06-27",
+      "new": "20240627_abanteai_mentatbot_gpt4o",
+      "old": "20240622_Lingma_Agent",
+      "new_score": 0.38,
+      "old_score": 0.33,
+      "gap": 0.05,
+      "low": 0.008080350223949734,
+      "high": 0.09191964977605027,
+      "p": 0.03372230595039449,
+      "verdict": "separated",
+      "wins": 37,
+      "losses": 22,
+      "p_clustered": 0.02663355204341123
+     },
+     {
+      "date": "2024-07-02",
+      "new": "20240702_codestory_aide_mixed",
+      "old": "20240627_abanteai_mentatbot_gpt4o",
+      "new_score": 0.43,
+      "old_score": 0.38,
+      "gap": 0.05,
+      "low": 0.00808035022394974,
+      "high": 0.09191964977605027,
+      "p": 0.03372230595039449,
+      "verdict": "separated",
+      "wins": 37,
+      "losses": 22,
+      "p_clustered": 0.16619579412977017
+     },
+     {
+      "date": "2024-11-23",
+      "new": "20241122_devlo",
+      "old": "20240702_codestory_aide_mixed",
+      "new_score": 0.47333333333333333,
+      "old_score": 0.43,
+      "gap": 0.043333333333333335,
+      "low": -6.664726207595423e-05,
+      "high": 0.08673331392874262,
+      "p": 0.06495896151127627,
+      "verdict": "unresolved",
+      "wins": 38,
+      "losses": 25,
+      "p_clustered": 0.14826231981375615
+     },
+     {
+      "date": "2024-12-02",
+      "new": "20241127_globant_codefixer_agent",
+      "old": "20241122_devlo",
+      "new_score": 0.48333333333333334,
+      "old_score": 0.47333333333333333,
+      "gap": 0.01,
+      "low": -0.034271691362266786,
+      "high": 0.05427169136226679,
+      "p": 0.4021585000966992,
+      "verdict": "unresolved",
+      "wins": 34,
+      "losses": 31,
+      "p_clustered": 0.3931616695438867
+     },
+     {
+      "date": "2025-01-07",
+      "new": "20241220_blackboxai_agent_v1",
+      "old": "20241127_globant_codefixer_agent",
+      "new_score": 0.49,
+      "old_score": 0.48333333333333334,
+      "gap": 0.006666666666666667,
+      "low": -0.03515812177606726,
+      "high": 0.048491455109400596,
+      "p": 0.4478416069447953,
+      "verdict": "unresolved",
+      "wins": 30,
+      "losses": 28,
+      "p_clustered": 0.37372025899018374
+     },
+     {
+      "date": "2025-01-20",
+      "new": "20250114_Isoform",
+      "old": "20241220_blackboxai_agent_v1",
+      "new_score": 0.55,
+      "old_score": 0.49,
+      "gap": 0.06,
+      "low": 0.020806515312905602,
+      "high": 0.0991934846870944,
+      "p": 0.008766617649542452,
+      "verdict": "separated",
+      "wins": 35,
+      "losses": 17,
+      "p_clustered": 0.04528495419379631
+     },
+     {
+      "date": "2025-05-27",
+      "new": "20250526_sweagent_claude-4-sonnet-20250514",
+      "old": "20250114_Isoform",
+      "new_score": 0.5666666666666667,
+      "old_score": 0.55,
+      "gap": 0.016666666666666666,
+      "low": -0.02620177990474012,
+      "high": 0.05953511323807345,
+      "p": 0.3044603577024143,
+      "verdict": "unresolved",
+      "wins": 33,
+      "losses": 28,
+      "p_clustered": 0.3192092419071098
+     },
+     {
+      "date": "2025-05-28",
+      "new": "20250425_Refact_Agent",
+      "old": "20250526_sweagent_claude-4-sonnet-20250514",
+      "new_score": 0.6,
+      "old_score": 0.5666666666666667,
+      "gap": 0.03333333333333333,
+      "low": -0.009798201980585876,
+      "high": 0.07646486864725255,
+      "p": 0.12642719709405537,
+      "verdict": "unresolved",
+      "wins": 36,
+      "losses": 26,
+      "p_clustered": 0.013253298480153018
+     },
+     {
+      "date": "2025-06-28",
+      "new": "20250625_ExpeRepair-v1_claude-4-sonnet-20250514",
+      "old": "20250425_Refact_Agent",
+      "new_score": 0.6033333333333334,
+      "old_score": 0.6,
+      "gap": 0.0033333333333333335,
+      "low": -0.03431998089861141,
+      "high": 0.040986647565278075,
+      "p": 0.4999999999999999,
+      "verdict": "unresolved",
+      "wins": 24,
+      "losses": 23,
+      "p_clustered": 0.4195687147864708
+     }
+    ],
+    "separated": 5,
+    "separated_two_sided": 3,
+    "practically_equal": 0,
+    "confirmed_steps": 8,
+    "confirmed_chain": [
+     {
+      "name": "20231010_rag_claude2",
+      "date": "2023-10-10",
+      "score": 0.03
+     },
+     {
+      "name": "20240402_sweagent_gpt4",
+      "date": "2024-04-02",
+      "score": 0.18
+     },
+     {
+      "name": "20240523_aider",
+      "date": "2024-05-23",
+      "score": 0.2633333333333333
+     },
+     {
+      "name": "20240617_factory_code_droid",
+      "date": "2024-06-17",
+      "score": 0.31333333333333335
+     },
+     {
+      "name": "20240627_abanteai_mentatbot_gpt4o",
+      "date": "2024-06-27",
+      "score": 0.38
+     },
+     {
+      "name": "20240702_codestory_aide_mixed",
+      "date": "2024-07-02",
+      "score": 0.43
+     },
+     {
+      "name": "20241127_globant_codefixer_agent",
+      "date": "2024-12-02",
+      "score": 0.48333333333333334
+     },
+     {
+      "name": "20250114_Isoform",
+      "date": "2025-01-20",
+      "score": 0.55
+     },
+     {
+      "name": "20250425_Refact_Agent",
+      "date": "2025-05-28",
+      "score": 0.6
+     }
+    ]
    },
    "rerun_noise": null
   },
@@ -3126,6 +3471,11 @@
      "records": 17,
      "separated": 14
     },
+    "since_launch": {
+     "date": "2023-10-10",
+     "records": 13,
+     "separated": 10
+    },
     "separated_clustered": 9,
     "separated_without_cluster": {
      "astropy__astropy": 9,
@@ -3141,6 +3491,267 @@
      "sphinx-doc__sphinx": 9,
      "sympy__sympy": 9
     }
+   },
+   "public_history": {
+    "since": "2023-10-10",
+    "events": [
+     {
+      "date": "2024-04-02",
+      "new": "20240402_sweagent_gpt4",
+      "old": "20231010_rag_claude2",
+      "new_score": 0.12467306015693112,
+      "old_score": 0.01961639058413252,
+      "gap": 0.1050566695727986,
+      "low": 0.09358790369355678,
+      "high": 0.11652543545204043,
+      "p": 5.397740435635093e-55,
+      "verdict": "separated",
+      "wins": 261,
+      "losses": 20,
+      "p_clustered": 5.44059180997003e-06
+     },
+     {
+      "date": "2024-05-09",
+      "new": "20240509_amazon-q-developer-agent-20240430-dev",
+      "old": "20240402_sweagent_gpt4",
+      "new_score": 0.13818657367044465,
+      "old_score": 0.12467306015693112,
+      "gap": 0.013513513513513514,
+      "low": 0.001245046818360799,
+      "high": 0.02578198020866623,
+      "p": 0.03974494999216053,
+      "verdict": "separated",
+      "wins": 162,
+      "losses": 131,
+      "p_clustered": 0.008794049776335161
+     },
+     {
+      "date": "2024-06-15",
+      "new": "20240615_appmap-navie_gpt4o",
+      "old": "20240509_amazon-q-developer-agent-20240430-dev",
+      "new_score": 0.14603312990409764,
+      "old_score": 0.13818657367044465,
+      "gap": 0.007846556233653008,
+      "low": -0.00461490760064983,
+      "high": 0.020308020067955845,
+      "p": 0.16398096545795598,
+      "verdict": "unresolved",
+      "wins": 160,
+      "losses": 142,
+      "p_clustered": 0.13025955492695732
+     },
+     {
+      "date": "2024-06-17",
+      "new": "20240617_factory_code_droid",
+      "old": "20240615_appmap-navie_gpt4o",
+      "new_score": 0.1926765475152572,
+      "old_score": 0.14603312990409764,
+      "gap": 0.046643417611159546,
+      "low": 0.03472746105010213,
+      "high": 0.05855937417221696,
+      "p": 7.738817313171854e-11,
+      "verdict": "separated",
+      "wins": 194,
+      "losses": 87,
+      "p_clustered": 1.231323211233215e-05
+     },
+     {
+      "date": "2024-07-21",
+      "new": "20240721_amazon-q-developer-agent-20240719-dev",
+      "old": "20240617_factory_code_droid",
+      "new_score": 0.1974716652136007,
+      "old_score": 0.1926765475152572,
+      "gap": 0.004795117698343505,
+      "low": -0.007688793710574691,
+      "high": 0.0172790291072617,
+      "p": 0.28285589237755965,
+      "verdict": "practically equal",
+      "wins": 157,
+      "losses": 146,
+      "p_clustered": 0.23104179337253047
+     },
+     {
+      "date": "2024-08-20",
+      "new": "20240820_honeycomb",
+      "old": "20240721_amazon-q-developer-agent-20240719-dev",
+      "new_score": 0.22057541412380122,
+      "old_score": 0.1974716652136007,
+      "gap": 0.023103748910200523,
+      "low": 0.01056169937893349,
+      "high": 0.035645798441467556,
+      "p": 0.0014690004596561263,
+      "verdict": "separated",
+      "wins": 180,
+      "losses": 127,
+      "p_clustered": 0.0008188563839573925
+     },
+     {
+      "date": "2024-12-04",
+      "new": "20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "old": "20240820_honeycomb",
+      "new_score": 0.2938099389712293,
+      "old_score": 0.22057541412380122,
+      "gap": 0.07323452484742807,
+      "low": 0.059556077955208384,
+      "high": 0.08691297173964775,
+      "p": 9.497921351082806e-19,
+      "verdict": "separated",
+      "wins": 272,
+      "losses": 104,
+      "p_clustered": 6.788593048221922e-05
+     },
+     {
+      "date": "2025-02-01",
+      "new": "20250131_amazon-q-developer-agent-20241202-dev",
+      "old": "20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "new_score": 0.2999128160418483,
+      "old_score": 0.2938099389712293,
+      "gap": 0.006102877070619006,
+      "low": -0.006193515456475483,
+      "high": 0.018399269597713496,
+      "p": 0.22420065618069523,
+      "verdict": "practically equal",
+      "wins": 154,
+      "losses": 140,
+      "p_clustered": 0.22806960627538925
+     },
+     {
+      "date": "2025-03-06",
+      "new": "20250227_sweagent-claude-3-7-20250219",
+      "old": "20250131_amazon-q-developer-agent-20241202-dev",
+      "new_score": 0.33827375762859635,
+      "old_score": 0.2999128160418483,
+      "gap": 0.03836094158674804,
+      "low": 0.025279846158658713,
+      "high": 0.05144203701483737,
+      "p": 9.110551706446507e-07,
+      "verdict": "separated",
+      "wins": 212,
+      "losses": 124,
+      "p_clustered": 0.0002515518009053436
+     },
+     {
+      "date": "2025-05-23",
+      "new": "20250522_amazon-q-developer-agent-20250405-dev",
+      "old": "20250227_sweagent-claude-3-7-20250219",
+      "new_score": 0.3709677419354839,
+      "old_score": 0.33827375762859635,
+      "gap": 0.03269398430688753,
+      "low": 0.0210280542213063,
+      "high": 0.044359914392468766,
+      "p": 2.5932530280137335e-06,
+      "verdict": "separated",
+      "wins": 171,
+      "losses": 96,
+      "p_clustered": 0.0006300741696014442
+     },
+     {
+      "date": "2025-06-18",
+      "new": "20250605_atlassian-rovo-dev",
+      "old": "20250522_amazon-q-developer-agent-20250405-dev",
+      "new_score": 0.4197907585004359,
+      "old_score": 0.3709677419354839,
+      "gap": 0.04882301656495205,
+      "low": 0.036682040611555666,
+      "high": 0.06096399251834843,
+      "p": 2.4089766374205098e-11,
+      "verdict": "separated",
+      "wins": 202,
+      "losses": 90,
+      "p_clustered": 3.0340637133813095e-06
+     },
+     {
+      "date": "2025-11-20",
+      "new": "20251027_salesforce_SAGE",
+      "old": "20250605_atlassian-rovo-dev",
+      "new_score": 0.44245858761987794,
+      "old_score": 0.4197907585004359,
+      "gap": 0.022667829119442023,
+      "low": 0.009272029288071974,
+      "high": 0.03606362895081207,
+      "p": 0.0031641215228931908,
+      "verdict": "separated",
+      "wins": 201,
+      "losses": 149,
+      "p_clustered": 0.11765599938193776
+     },
+     {
+      "date": "2026-01-25",
+      "new": "20251219_sonar-foundation-agent_claude-opus-4-5",
+      "old": "20251027_salesforce_SAGE",
+      "new_score": 0.52615518744551,
+      "old_score": 0.44245858761987794,
+      "gap": 0.08369659982563209,
+      "low": 0.07001375985259353,
+      "high": 0.09737943979867064,
+      "p": 6.00085587049999e-24,
+      "verdict": "separated",
+      "wins": 286,
+      "losses": 94,
+      "p_clustered": 0.00032364348957710995
+     }
+    ],
+    "separated": 10,
+    "separated_two_sided": 9,
+    "practically_equal": 2,
+    "confirmed_steps": 10,
+    "confirmed_chain": [
+     {
+      "name": "20231010_rag_claude2",
+      "date": "2023-10-10",
+      "score": 0.01961639058413252
+     },
+     {
+      "name": "20240402_sweagent_gpt4",
+      "date": "2024-04-02",
+      "score": 0.12467306015693112
+     },
+     {
+      "name": "20240509_amazon-q-developer-agent-20240430-dev",
+      "date": "2024-05-09",
+      "score": 0.13818657367044465
+     },
+     {
+      "name": "20240617_factory_code_droid",
+      "date": "2024-06-17",
+      "score": 0.1926765475152572
+     },
+     {
+      "name": "20240820_honeycomb",
+      "date": "2024-08-20",
+      "score": 0.22057541412380122
+     },
+     {
+      "name": "20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "date": "2024-12-04",
+      "score": 0.2938099389712293
+     },
+     {
+      "name": "20250227_sweagent-claude-3-7-20250219",
+      "date": "2025-03-06",
+      "score": 0.33827375762859635
+     },
+     {
+      "name": "20250522_amazon-q-developer-agent-20250405-dev",
+      "date": "2025-05-23",
+      "score": 0.3709677419354839
+     },
+     {
+      "name": "20250605_atlassian-rovo-dev",
+      "date": "2025-06-18",
+      "score": 0.4197907585004359
+     },
+     {
+      "name": "20251027_salesforce_SAGE",
+      "date": "2025-11-20",
+      "score": 0.44245858761987794
+     },
+     {
+      "name": "20251219_sonar-foundation-agent_claude-opus-4-5",
+      "date": "2026-01-25",
+      "score": 0.52615518744551
+     }
+    ]
    },
    "rerun_noise": null
   },
@@ -5119,6 +5730,342 @@
      "sympy__sympy": 7
     }
    },
+   "public_history": {
+    "since": "2024-08-13",
+    "events": [
+     {
+      "date": "2024-08-20",
+      "new": "20240820_honeycomb",
+      "old": "20240721_amazon-q-developer-agent-20240719-dev",
+      "new_score": 0.406,
+      "old_score": 0.388,
+      "gap": 0.018,
+      "low": -0.015720188285298645,
+      "high": 0.051720188285298646,
+      "p": 0.21755724744615035,
+      "verdict": "unresolved",
+      "wins": 57,
+      "losses": 48,
+      "p_clustered": 0.10615288194819517
+     },
+     {
+      "date": "2024-08-24",
+      "new": "20240824_gru",
+      "old": "20240820_honeycomb",
+      "new_score": 0.452,
+      "old_score": 0.406,
+      "gap": 0.046,
+      "low": 0.01023445301827744,
+      "high": 0.08176554698172256,
+      "p": 0.02163413128730436,
+      "verdict": "separated",
+      "wins": 71,
+      "losses": 48,
+      "p_clustered": 0.02357957788706429
+     },
+     {
+      "date": "2024-10-15",
+      "new": "20240924_solver",
+      "old": "20240824_gru",
+      "new_score": 0.454,
+      "old_score": 0.452,
+      "gap": 0.002,
+      "low": -0.029415686248830696,
+      "high": 0.0334156862488307,
+      "p": 0.5000000000000004,
+      "verdict": "unresolved",
+      "wins": 46,
+      "losses": 45,
+      "p_clustered": 0.4606144402110095
+     },
+     {
+      "date": "2024-10-22",
+      "new": "20241022_tools_claude-3-5-sonnet-updated",
+      "old": "20240924_solver",
+      "new_score": 0.49,
+      "old_score": 0.454,
+      "gap": 0.036,
+      "low": 0.0035060082137572945,
+      "high": 0.0684939917862427,
+      "p": 0.04270529455640222,
+      "verdict": "separated",
+      "wins": 58,
+      "losses": 40,
+      "p_clustered": 0.006609535278128461
+     },
+     {
+      "date": "2024-10-30",
+      "new": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "old": "20241022_tools_claude-3-5-sonnet-updated",
+      "new_score": 0.53,
+      "old_score": 0.49,
+      "gap": 0.04,
+      "low": 0.007199046888084183,
+      "high": 0.07280095311191581,
+      "p": 0.028443966820490395,
+      "verdict": "separated",
+      "wins": 60,
+      "losses": 40,
+      "p_clustered": 0.007924210185890214
+     },
+     {
+      "date": "2024-11-11",
+      "new": "20241108_devlo",
+      "old": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "new_score": 0.542,
+      "old_score": 0.53,
+      "gap": 0.012,
+      "low": -0.018170608147532984,
+      "high": 0.042170608147532984,
+      "p": 0.2928233973606128,
+      "verdict": "unresolved",
+      "wins": 45,
+      "losses": 39,
+      "p_clustered": 0.1429861103088485
+     },
+     {
+      "date": "2024-12-02",
+      "new": "20241202_amazon-q-developer-agent-20241202-dev",
+      "old": "20241108_devlo",
+      "new_score": 0.55,
+      "old_score": 0.542,
+      "gap": 0.008,
+      "low": -0.022177796931772714,
+      "high": 0.038177796931772714,
+      "p": 0.37182209305260194,
+      "verdict": "unresolved",
+      "wins": 44,
+      "losses": 40,
+      "p_clustered": 0.3360671150583541
+     },
+     {
+      "date": "2025-01-07",
+      "new": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+      "old": "20241202_amazon-q-developer-agent-20241202-dev",
+      "new_score": 0.622,
+      "old_score": 0.55,
+      "gap": 0.072,
+      "low": 0.043024992927183967,
+      "high": 0.10097500707281602,
+      "p": 3.505286989959981e-05,
+      "verdict": "separated",
+      "wins": 58,
+      "losses": 22,
+      "p_clustered": 0.0042846817402553234
+     },
+     {
+      "date": "2025-01-12",
+      "new": "20250110_blackboxai_agent_v1.1",
+      "old": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+      "new_score": 0.628,
+      "old_score": 0.622,
+      "gap": 0.006,
+      "low": -0.026096027420107692,
+      "high": 0.03809602742010769,
+      "p": 0.4187780353645368,
+      "verdict": "unresolved",
+      "wins": 49,
+      "losses": 46,
+      "p_clustered": 0.37027194994740154
+     },
+     {
+      "date": "2025-01-19",
+      "new": "20250117_wandb_programmer_o1_crosscheck5",
+      "old": "20250110_blackboxai_agent_v1.1",
+      "new_score": 0.646,
+      "old_score": 0.628,
+      "gap": 0.018,
+      "low": -0.014741049899125013,
+      "high": 0.05074104989912501,
+      "p": 0.21076167180788485,
+      "verdict": "unresolved",
+      "wins": 54,
+      "losses": 45,
+      "p_clustered": 0.16677254210435977
+     },
+     {
+      "date": "2025-03-26",
+      "new": "20250316_augment_agent_v0",
+      "old": "20250117_wandb_programmer_o1_crosscheck5",
+      "new_score": 0.654,
+      "old_score": 0.646,
+      "gap": 0.008,
+      "low": -0.022888227433570482,
+      "high": 0.03888822743357048,
+      "p": 0.3746645016011401,
+      "verdict": "unresolved",
+      "wins": 46,
+      "losses": 42,
+      "p_clustered": 0.30733626180687484
+     },
+     {
+      "date": "2025-05-11",
+      "new": "20250415_openhands",
+      "old": "20250316_augment_agent_v0",
+      "new_score": 0.658,
+      "old_score": 0.654,
+      "gap": 0.004,
+      "low": -0.024708768590588764,
+      "high": 0.032708768590588765,
+      "p": 0.45438846263774635,
+      "verdict": "unresolved",
+      "wins": 39,
+      "losses": 37,
+      "p_clustered": 0.4190675153170785
+     },
+     {
+      "date": "2025-05-21",
+      "new": "20250516_cortexa_o3",
+      "old": "20250415_openhands",
+      "new_score": 0.682,
+      "old_score": 0.658,
+      "gap": 0.024,
+      "low": -0.006131759075932157,
+      "high": 0.05413175907593216,
+      "p": 0.11493220348456015,
+      "verdict": "unresolved",
+      "wins": 48,
+      "losses": 36,
+      "p_clustered": 0.06184483126053974
+     },
+     {
+      "date": "2025-05-27",
+      "new": "20250522_tools_claude-4-opus",
+      "old": "20250516_cortexa_o3",
+      "new_score": 0.732,
+      "old_score": 0.682,
+      "gap": 0.05,
+      "low": 0.020589935757337856,
+      "high": 0.07941006424266214,
+      "p": 0.003637751018154246,
+      "verdict": "separated",
+      "wins": 53,
+      "losses": 28,
+      "p_clustered": 0.000237292897999315
+     },
+     {
+      "date": "2025-06-18",
+      "new": "20250603_Refact_Agent_claude-4-sonnet",
+      "old": "20250522_tools_claude-4-opus",
+      "new_score": 0.744,
+      "old_score": 0.732,
+      "gap": 0.012,
+      "low": -0.01553950823503672,
+      "high": 0.03953950823503672,
+      "p": 0.2752062559112356,
+      "verdict": "unresolved",
+      "wins": 38,
+      "losses": 32,
+      "p_clustered": 0.2825570277540098
+     },
+     {
+      "date": "2025-06-19",
+      "new": "20250612_trae",
+      "old": "20250603_Refact_Agent_claude-4-sonnet",
+      "new_score": 0.752,
+      "old_score": 0.744,
+      "gap": 0.008,
+      "low": -0.016637720335425786,
+      "high": 0.032637720335425786,
+      "p": 0.3444398803616697,
+      "verdict": "unresolved",
+      "wins": 30,
+      "losses": 26,
+      "p_clustered": 0.34070810588361355
+     },
+     {
+      "date": "2025-08-25",
+      "new": "20250804_epam-ai-run-claude-4-sonnet",
+      "old": "20250612_trae",
+      "new_score": 0.768,
+      "old_score": 0.752,
+      "gap": 0.016,
+      "low": -0.007257285263668915,
+      "high": 0.039257285263668916,
+      "p": 0.16111816017877345,
+      "verdict": "unresolved",
+      "wins": 29,
+      "losses": 21,
+      "p_clustered": 0.14647290355573228
+     },
+     {
+      "date": "2025-10-01",
+      "new": "20250928_trae_doubao_seed_code",
+      "old": "20250804_epam-ai-run-claude-4-sonnet",
+      "new_score": 0.788,
+      "old_score": 0.768,
+      "gap": 0.02,
+      "low": -0.006305161147691377,
+      "high": 0.04630516114769138,
+      "p": 0.13021773828832678,
+      "verdict": "unresolved",
+      "wins": 37,
+      "losses": 27,
+      "p_clustered": 0.15908167055342115
+     },
+     {
+      "date": "2026-01-25",
+      "new": "20251205_sonar-foundation-agent_claude-opus-4-5",
+      "old": "20250928_trae_doubao_seed_code",
+      "new_score": 0.792,
+      "old_score": 0.788,
+      "gap": 0.004,
+      "low": -0.02234471284698279,
+      "high": 0.03034471284698279,
+      "p": 0.4503266231260167,
+      "verdict": "unresolved",
+      "wins": 33,
+      "losses": 31,
+      "p_clustered": 0.4269366194661649
+     }
+    ],
+    "separated": 5,
+    "separated_two_sided": 3,
+    "practically_equal": 0,
+    "confirmed_steps": 7,
+    "confirmed_chain": [
+     {
+      "name": "20240721_amazon-q-developer-agent-20240719-dev",
+      "date": "2024-07-21",
+      "score": 0.388
+     },
+     {
+      "name": "20240824_gru",
+      "date": "2024-08-24",
+      "score": 0.452
+     },
+     {
+      "name": "20241022_tools_claude-3-5-sonnet-updated",
+      "date": "2024-10-22",
+      "score": 0.49
+     },
+     {
+      "name": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "date": "2024-10-30",
+      "score": 0.53
+     },
+     {
+      "name": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+      "date": "2025-01-07",
+      "score": 0.622
+     },
+     {
+      "name": "20250316_augment_agent_v0",
+      "date": "2025-03-26",
+      "score": 0.654
+     },
+     {
+      "name": "20250522_tools_claude-4-opus",
+      "date": "2025-05-27",
+      "score": 0.732
+     },
+     {
+      "name": "20250804_epam-ai-run-claude-4-sonnet",
+      "date": "2025-08-25",
+      "score": 0.768
+     }
+    ]
+   },
    "rerun_noise": null
   },
   "terminal-bench": {
@@ -5900,7 +6847,141 @@
     "every_submission": {
      "records": 11,
      "separated": 1
+    },
+    "since_launch": {
+     "date": "2025-11-07",
+     "records": 11,
+     "separated": 1
     }
+   },
+   "public_history": {
+    "since": "2026-02-06",
+    "events": [
+     {
+      "date": "2026-02-06",
+      "new": "Simple-Codex__GPT-5.3-Codex",
+      "old": "Droid__Claude-Opus-4.6",
+      "new_score": 0.746067415730337,
+      "old_score": 0.698876404494382,
+      "gap": 0.04719101123595506,
+      "low": -0.008701929122609586,
+      "high": 0.1030839515945197,
+      "p": 0.09539790655253455,
+      "verdict": "unresolved",
+      "wins": 22,
+      "losses": 14
+     },
+     {
+      "date": "2026-02-23",
+      "new": "Terminus-KIRA__Gemini-3.1-Pro-Preview",
+      "old": "Simple-Codex__GPT-5.3-Codex",
+      "new_score": 0.748314606741573,
+      "old_score": 0.746067415730337,
+      "gap": 0.0022471910112359553,
+      "low": -0.043129865116309916,
+      "high": 0.04762424713878182,
+      "p": 0.5,
+      "verdict": "unresolved",
+      "wins": 19,
+      "losses": 21
+     },
+     {
+      "date": "2026-02-24",
+      "new": "Droid__GPT-5.3-Codex",
+      "old": "Terminus-KIRA__Gemini-3.1-Pro-Preview",
+      "new_score": 0.7730337078651686,
+      "old_score": 0.748314606741573,
+      "gap": 0.024719101123595502,
+      "low": -0.02105998197548256,
+      "high": 0.07049818422267357,
+      "p": 0.21322778903413564,
+      "verdict": "unresolved",
+      "wins": 22,
+      "losses": 11
+     },
+     {
+      "date": "2026-03-02",
+      "new": "Forge__Gemini-3.1-Pro-Preview",
+      "old": "Droid__GPT-5.3-Codex",
+      "new_score": 0.7842696629213485,
+      "old_score": 0.7730337078651686,
+      "gap": 0.011235955056179773,
+      "low": -0.05258505901175668,
+      "high": 0.07505696912411623,
+      "p": 0.40913112039561383,
+      "verdict": "unresolved",
+      "wins": 18,
+      "losses": 17
+     },
+     {
+      "date": "2026-03-12",
+      "new": "OB-1_GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6",
+      "old": "Forge__Gemini-3.1-Pro-Preview",
+      "new_score": 0.8247191011235956,
+      "old_score": 0.7842696629213485,
+      "gap": 0.040449438202247195,
+      "low": -0.015234743152616331,
+      "high": 0.09613361955711072,
+      "p": 0.132962167263031,
+      "verdict": "unresolved",
+      "wins": 14,
+      "losses": 11
+     },
+     {
+      "date": "2026-05-14",
+      "new": "LemonHarness_GPT-5.3-CodeX",
+      "old": "OB-1_GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6",
+      "new_score": 0.8449438202247191,
+      "old_score": 0.8247191011235956,
+      "gap": 0.0202247191011236,
+      "low": -0.03314413767276299,
+      "high": 0.0735935758750102,
+      "p": 0.2921820720657706,
+      "verdict": "unresolved",
+      "wins": 13,
+      "losses": 22
+     },
+     {
+      "date": "2026-05-15",
+      "new": "vix__claude-opus-4-7",
+      "old": "LemonHarness_GPT-5.3-CodeX",
+      "new_score": 0.898876404494382,
+      "old_score": 0.8449438202247191,
+      "gap": 0.05393258426966292,
+      "low": 0.0019492493783156983,
+      "high": 0.10591591916101015,
+      "p": 0.053042008362353954,
+      "verdict": "unresolved",
+      "wins": 29,
+      "losses": 12
+     }
+    ],
+    "separated": 0,
+    "separated_two_sided": 0,
+    "practically_equal": 0,
+    "confirmed_steps": 3,
+    "confirmed_chain": [
+     {
+      "name": "Droid__Claude-Opus-4.6",
+      "date": "2026-02-05",
+      "score": 0.698876404494382
+     },
+     {
+      "name": "Droid__GPT-5.3-Codex",
+      "date": "2026-02-24",
+      "score": 0.7730337078651686
+     },
+     {
+      "name": "OB-1_GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6",
+      "date": "2026-03-12",
+      "score": 0.8247191011235956
+     },
+     {
+      "name": "vix__claude-opus-4-7",
+      "date": "2026-05-15",
+      "score": 0.898876404494382
+     }
+    ]
    },
    "rerun_noise": {
     "systems": 66,
@@ -5909,5 +6990,1872 @@
     "median_rerun_share": 0.10351227756825715
    }
   }
- }
+ },
+ "retests": [
+  {
+   "small": "SWE-bench Verified",
+   "large": "SWE-bench Test",
+   "main": {
+    "systems": 22,
+    "retest_items": 1794,
+    "agreement": {
+     "20231010_rag_claude2": 0.996,
+     "20231010_rag_gpt35": 1.0,
+     "20231010_rag_swellama13b": 1.0,
+     "20231010_rag_swellama7b": 1.0,
+     "20240402_rag_claude3opus": 1.0,
+     "20240402_rag_gpt4": 1.0,
+     "20240402_sweagent_claude3opus": 1.0,
+     "20240402_sweagent_gpt4": 1.0,
+     "20240509_amazon-q-developer-agent-20240430-dev": 1.0,
+     "20240615_appmap-navie_gpt4o": 1.0,
+     "20240617_factory_code_droid": 0.998,
+     "20240620_sweagent_claude3.5sonnet": 1.0,
+     "20240628_autocoderover-v20240620": 1.0,
+     "20240721_amazon-q-developer-agent-20240719-dev": 1.0,
+     "20240728_sweagent_gpt4o": 1.0,
+     "20240820_honeycomb": 1.0,
+     "20241029_OpenHands-CodeAct-2.1-sonnet-20241022": 0.974,
+     "20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022": 0.864,
+     "20241202_amazon-q-developer-agent-20241202-dev": 0.934,
+     "20250405_amazon-q-developer-agent-20250405-dev": 0.958,
+     "20250902_atlassian-rovo-dev": 0.894,
+     "20251205_sonar-foundation-agent_claude-opus-4-5": 0.992
+    },
+    "separated": {
+     "pairs": 211,
+     "same_order": 210,
+     "tied": 0,
+     "same_order_significant": 209,
+     "reversed_significant": 0,
+     "share": 0.995260663507109,
+     "leave_one_out": [
+      0.9947368421052631,
+      1.0
+     ],
+     "interval": [
+      0.9705882352941176,
+      1.0
+     ],
+     "median_gap": 0.268
+    },
+    "not_separated": {
+     "pairs": 20,
+     "same_order": 17,
+     "tied": 0,
+     "same_order_significant": 8,
+     "reversed_significant": 0,
+     "share": 0.85,
+     "leave_one_out": [
+      0.8235294117647058,
+      0.8888888888888888
+     ],
+     "interval": [
+      0.5555555555555556,
+      1.0
+     ],
+     "median_gap": 0.017
+    },
+    "close_pairs": [
+     {
+      "i": 15,
+      "j": 10,
+      "higher": "20240820_honeycomb",
+      "lower": "20240617_factory_code_droid",
+      "gap": 0.036,
+      "p": 0.053891139827377095,
+      "retest_gap": 0.02508361204013378,
+      "retest_p": 0.0007369487619493937,
+      "reversed_p": 0.9995590088496622
+     },
+     {
+      "i": 5,
+      "j": 2,
+      "higher": "20240402_rag_gpt4",
+      "lower": "20231010_rag_swellama13b",
+      "gap": 0.016,
+      "p": 0.057659149169921875,
+      "retest_gap": 0.0033444816053511705,
+      "retest_p": 0.14313936233520508,
+      "reversed_p": 0.9330997467041016
+     },
+     {
+      "i": 21,
+      "j": 20,
+      "higher": "20251205_sonar-foundation-agent_claude-opus-4-5",
+      "lower": "20250902_atlassian-rovo-dev",
+      "gap": 0.024,
+      "p": 0.06683711768205261,
+      "retest_gap": 0.11204013377926421,
+      "retest_p": 1.8752030840208286e-34,
+      "reversed_p": 1.0
+     },
+     {
+      "i": 8,
+      "j": 7,
+      "higher": "20240509_amazon-q-developer-agent-20240430-dev",
+      "lower": "20240402_sweagent_gpt4",
+      "gap": 0.032,
+      "p": 0.07239116966502518,
+      "retest_gap": 0.008361204013377926,
+      "retest_p": 0.152964821650571,
+      "reversed_p": 0.8790448347778653
+     },
+     {
+      "i": 10,
+      "j": 11,
+      "higher": "20240617_factory_code_droid",
+      "lower": "20240620_sweagent_claude3.5sonnet",
+      "gap": 0.034,
+      "p": 0.07274326021725258,
+      "retest_gap": 0.005574136008918618,
+      "retest_p": 0.2692520001141885,
+      "reversed_p": 0.7739189283771948
+     },
+     {
+      "i": 5,
+      "j": 3,
+      "higher": "20240402_rag_gpt4",
+      "lower": "20231010_rag_swellama7b",
+      "gap": 0.014,
+      "p": 0.08353424072265625,
+      "retest_gap": 0.0039018952062430325,
+      "retest_p": 0.11476147174835205,
+      "reversed_p": 0.9461239278316498
+     },
+     {
+      "i": 3,
+      "j": 1,
+      "higher": "20231010_rag_swellama7b",
+      "lower": "20231010_rag_gpt35",
+      "gap": 0.01,
+      "p": 0.08984375,
+      "retest_gap": 0.0039018952062430325,
+      "retest_p": 0.03271484375,
+      "reversed_p": 0.994140625
+     },
+     {
+      "i": 9,
+      "j": 14,
+      "higher": "20240615_appmap-navie_gpt4o",
+      "lower": "20240728_sweagent_gpt4o",
+      "gap": 0.03,
+      "p": 0.09574796756014058,
+      "retest_gap": 0.02508361204013378,
+      "retest_p": 0.0005091667086332501,
+      "reversed_p": 0.9997052337893478
+     },
+     {
+      "i": 0,
+      "j": 5,
+      "higher": "20231010_rag_claude2",
+      "lower": "20240402_rag_gpt4",
+      "gap": 0.016,
+      "p": 0.10024421103298667,
+      "retest_gap": 0.0039018952062430325,
+      "retest_p": 0.132465448230505,
+      "reversed_p": 0.9319770261645317
+     },
+     {
+      "i": 8,
+      "j": 14,
+      "higher": "20240509_amazon-q-developer-agent-20240430-dev",
+      "lower": "20240728_sweagent_gpt4o",
+      "gap": 0.024,
+      "p": 0.13800694624625084,
+      "retest_gap": 0.016722408026755852,
+      "retest_p": 0.020018595806699777,
+      "reversed_p": 0.9859372963835368
+     },
+     {
+      "i": 2,
+      "j": 1,
+      "higher": "20231010_rag_swellama13b",
+      "lower": "20231010_rag_gpt35",
+      "gap": 0.008,
+      "p": 0.14453125,
+      "retest_gap": 0.004459308807134894,
+      "retest_p": 0.0107421875,
+      "reversed_p": 0.9990234375
+     },
+     {
+      "i": 18,
+      "j": 16,
+      "higher": "20241202_amazon-q-developer-agent-20241202-dev",
+      "lower": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "gap": 0.02,
+      "p": 0.1714165597103941,
+      "retest_gap": 0.004459308807134894,
+      "retest_p": 0.31619514565821644,
+      "reversed_p": 0.7307479998858115
+     },
+     {
+      "i": 15,
+      "j": 12,
+      "higher": "20240820_honeycomb",
+      "lower": "20240628_autocoderover-v20240620",
+      "gap": 0.022,
+      "p": 0.17556268487771606,
+      "retest_gap": 0.03511705685618729,
+      "retest_p": 1.1342434750835752e-05,
+      "reversed_p": 0.9999939397205232
+     },
+     {
+      "i": 15,
+      "j": 13,
+      "higher": "20240820_honeycomb",
+      "lower": "20240721_amazon-q-developer-agent-20240719-dev",
+      "gap": 0.018,
+      "p": 0.21755724744615035,
+      "retest_gap": 0.024526198439241916,
+      "retest_p": 0.001199439441867147,
+      "reversed_p": 0.9992590137994889
+     },
+     {
+      "i": 13,
+      "j": 10,
+      "higher": "20240721_amazon-q-developer-agent-20240719-dev",
+      "lower": "20240617_factory_code_droid",
+      "gap": 0.018,
+      "p": 0.22984569366277677,
+      "retest_gap": 0.0005574136008918618,
+      "retest_p": 0.5000000000000002,
+      "reversed_p": 0.5584251536292832
+     },
+     {
+      "i": 12,
+      "j": 10,
+      "higher": "20240628_autocoderover-v20240620",
+      "lower": "20240617_factory_code_droid",
+      "gap": 0.014,
+      "p": 0.2791971455827956,
+      "retest_gap": -0.010033444816053512,
+      "retest_p": 0.9183008840163033,
+      "reversed_p": 0.10623414675772042
+     },
+     {
+      "i": 14,
+      "j": 7,
+      "higher": "20240728_sweagent_gpt4o",
+      "lower": "20240402_sweagent_gpt4",
+      "gap": 0.008,
+      "p": 0.37182209305260194,
+      "retest_gap": -0.008361204013377926,
+      "retest_p": 0.8964100763703886,
+      "reversed_p": 0.1349105760461704
+     },
+     {
+      "i": 9,
+      "j": 8,
+      "higher": "20240615_appmap-navie_gpt4o",
+      "lower": "20240509_amazon-q-developer-agent-20240430-dev",
+      "gap": 0.006,
+      "p": 0.4211910492538719,
+      "retest_gap": 0.008361204013377926,
+      "retest_p": 0.16170589694981685,
+      "reversed_p": 0.8704832263913798
+     },
+     {
+      "i": 13,
+      "j": 12,
+      "higher": "20240721_amazon-q-developer-agent-20240719-dev",
+      "lower": "20240628_autocoderover-v20240620",
+      "gap": 0.004,
+      "p": 0.4617005187972985,
+      "retest_gap": 0.010590858416945374,
+      "retest_p": 0.10539995477259505,
+      "reversed_p": 0.9178291083985317
+     },
+     {
+      "i": 3,
+      "j": 2,
+      "higher": "20231010_rag_swellama7b",
+      "lower": "20231010_rag_swellama13b",
+      "gap": 0.002,
+      "p": 0.5,
+      "retest_gap": -0.0005574136008918618,
+      "retest_p": 0.70947265625,
+      "reversed_p": 0.5
+     }
+    ],
+    "reversed_pairs": [
+     {
+      "i": 12,
+      "j": 11,
+      "higher": "20240628_autocoderover-v20240620",
+      "lower": "20240620_sweagent_claude3.5sonnet",
+      "gap": 0.048,
+      "p": 0.016894087735912923,
+      "retest_gap": -0.004459308807134894,
+      "retest_p": 0.723510391627449,
+      "reversed_p": 0.32224375123821275
+     }
+    ]
+   },
+   "sensitivity": {
+    "full folder name": {
+     "systems": 16,
+     "separated": {
+      "pairs": 102,
+      "same_order": 101,
+      "tied": 0,
+      "same_order_significant": 100,
+      "reversed_significant": 0,
+      "share": 0.9901960784313726,
+      "leave_one_out": [
+       0.9885057471264368,
+       1.0
+      ],
+      "interval": [
+       0.9428434065934066,
+       1.0
+      ],
+      "median_gap": 0.2
+     },
+     "not_separated": {
+      "pairs": 18,
+      "same_order": 15,
+      "tied": 0,
+      "same_order_significant": 7,
+      "reversed_significant": 0,
+      "share": 0.8333333333333334,
+      "leave_one_out": [
+       0.8,
+       0.875
+      ],
+      "interval": [
+       0.5237577639751553,
+       1.0
+      ],
+      "median_gap": 0.016
+     }
+    },
+    "same run only": {
+     "systems": 19,
+     "separated": {
+      "pairs": 153,
+      "same_order": 152,
+      "tied": 0,
+      "same_order_significant": 151,
+      "reversed_significant": 0,
+      "share": 0.9934640522875817,
+      "leave_one_out": [
+       0.9925925925925926,
+       1.0
+      ],
+      "interval": [
+       0.9602649006622517,
+       1.0
+      ],
+      "median_gap": 0.248
+     },
+     "not_separated": {
+      "pairs": 18,
+      "same_order": 15,
+      "tied": 0,
+      "same_order_significant": 7,
+      "reversed_significant": 0,
+      "share": 0.8333333333333334,
+      "leave_one_out": [
+       0.8,
+       0.875
+      ],
+      "interval": [
+       0.5226190476190478,
+       1.0
+      ],
+      "median_gap": 0.016
+     }
+    },
+    "two-sided": {
+     "systems": 22,
+     "separated": {
+      "pairs": 210,
+      "same_order": 209,
+      "tied": 0,
+      "same_order_significant": 208,
+      "reversed_significant": 0,
+      "share": 0.9952380952380953,
+      "leave_one_out": [
+       0.9947089947089947,
+       1.0
+      ],
+      "interval": [
+       0.9704433497536946,
+       1.0
+      ],
+      "median_gap": 0.269
+     },
+     "not_separated": {
+      "pairs": 21,
+      "same_order": 18,
+      "tied": 0,
+      "same_order_significant": 9,
+      "reversed_significant": 0,
+      "share": 0.8571428571428571,
+      "leave_one_out": [
+       0.8333333333333334,
+       0.8888888888888888
+      ],
+      "interval": [
+       0.5789473684210527,
+       1.0
+      ],
+      "median_gap": 0.018
+     }
+    }
+   }
+  },
+  {
+   "small": "SWE-bench Lite",
+   "large": "SWE-bench Test",
+   "main": {
+    "systems": 17,
+    "retest_items": 1994,
+    "agreement": {
+     "20231010_rag_claude2": 0.9966666666666667,
+     "20231010_rag_gpt35": 1.0,
+     "20231010_rag_swellama13b": 0.9966666666666667,
+     "20231010_rag_swellama7b": 1.0,
+     "20240402_rag_claude3opus": 1.0,
+     "20240402_rag_gpt4": 1.0,
+     "20240402_sweagent_claude3opus": 0.9233333333333333,
+     "20240402_sweagent_gpt4": 1.0,
+     "20240509_amazon-q-developer-agent-20240430-dev": 1.0,
+     "20240615_appmap-navie_gpt4o": 0.86,
+     "20240617_factory_code_droid": 0.88,
+     "20240620_sweagent_claude3.5sonnet": 1.0,
+     "20240621_autocoderover-v20240620": 0.8833333333333333,
+     "20240721_amazon-q-developer-agent-20240719-dev": 1.0,
+     "20240728_sweagent_gpt4o": 1.0,
+     "20240820_honeycomb": 1.0,
+     "20241025_OpenHands-CodeAct-2.1-sonnet-20241022": 0.9966666666666667
+    },
+    "separated": {
+     "pairs": 114,
+     "same_order": 113,
+     "tied": 0,
+     "same_order_significant": 111,
+     "reversed_significant": 0,
+     "share": 0.9912280701754386,
+     "leave_one_out": [
+      0.9897959183673469,
+      1.0
+     ],
+     "interval": [
+      0.9487179487179487,
+      1.0
+     ],
+     "median_gap": 0.18
+    },
+    "not_separated": {
+     "pairs": 22,
+     "same_order": 18,
+     "tied": 1,
+     "same_order_significant": 13,
+     "reversed_significant": 0,
+     "share": 0.8181818181818182,
+     "leave_one_out": [
+      0.7777777777777778,
+      0.9
+     ],
+     "interval": [
+      0.45454545454545453,
+      1.0
+     ],
+     "median_gap": 0.015
+    },
+    "close_pairs": [
+     {
+      "i": 0,
+      "j": 2,
+      "higher": "20231010_rag_claude2",
+      "lower": "20231010_rag_swellama13b",
+      "gap": 0.02,
+      "p": 0.072998046875,
+      "retest_gap": 0.011534603811434303,
+      "retest_p": 0.0003030533156334059,
+      "reversed_p": 0.9999149224126995
+     },
+     {
+      "i": 9,
+      "j": 7,
+      "higher": "20240615_appmap-navie_gpt4o",
+      "lower": "20240402_sweagent_gpt4",
+      "gap": 0.03666666666666667,
+      "p": 0.08038980090599424,
+      "retest_gap": 0.022066198595787363,
+      "retest_p": 0.001670778634104141,
+      "reversed_p": 0.9989365348870243
+     },
+     {
+      "i": 9,
+      "j": 14,
+      "higher": "20240615_appmap-navie_gpt4o",
+      "lower": "20240728_sweagent_gpt4o",
+      "gap": 0.03333333333333333,
+      "p": 0.10131937553227033,
+      "retest_gap": 0.028084252758274825,
+      "retest_p": 0.0001927607941896889,
+      "reversed_p": 0.9998834281672211
+     },
+     {
+      "i": 5,
+      "j": 2,
+      "higher": "20240402_rag_gpt4",
+      "lower": "20231010_rag_swellama13b",
+      "gap": 0.016666666666666666,
+      "p": 0.11328125,
+      "retest_gap": 0.0050150451354062184,
+      "retest_p": 0.055092082591727376,
+      "reversed_p": 0.9749487701337785
+     },
+     {
+      "i": 0,
+      "j": 3,
+      "higher": "20231010_rag_claude2",
+      "lower": "20231010_rag_swellama7b",
+      "gap": 0.016666666666666666,
+      "p": 0.1334228515625,
+      "retest_gap": 0.011534603811434303,
+      "retest_p": 0.0002154285211872775,
+      "reversed_p": 0.9999438892868966
+     },
+     {
+      "i": 16,
+      "j": 15,
+      "higher": "20241025_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "lower": "20240820_honeycomb",
+      "gap": 0.03333333333333333,
+      "p": 0.140989460896828,
+      "retest_gap": 0.07873620862587763,
+      "retest_p": 4.010333928421341e-20,
+      "reversed_p": 1.0
+     },
+     {
+      "i": 4,
+      "j": 5,
+      "higher": "20240402_rag_claude3opus",
+      "lower": "20240402_rag_gpt4",
+      "gap": 0.016666666666666666,
+      "p": 0.15087890624999997,
+      "retest_gap": 0.026078234704112337,
+      "retest_p": 6.42193676369889e-11,
+      "reversed_p": 0.9999999999908662
+     },
+     {
+      "i": 3,
+      "j": 1,
+      "higher": "20231010_rag_swellama7b",
+      "lower": "20231010_rag_gpt35",
+      "gap": 0.01,
+      "p": 0.1875,
+      "retest_gap": 0.004513540621865597,
+      "retest_p": 0.017578125,
+      "reversed_p": 0.996307373046875
+     },
+     {
+      "i": 4,
+      "j": 0,
+      "higher": "20240402_rag_claude3opus",
+      "lower": "20231010_rag_claude2",
+      "gap": 0.013333333333333334,
+      "p": 0.19384765625,
+      "retest_gap": 0.019558676028084254,
+      "retest_p": 8.46791560793005e-06,
+      "reversed_p": 0.9999971718925525
+     },
+     {
+      "i": 5,
+      "j": 3,
+      "higher": "20240402_rag_gpt4",
+      "lower": "20231010_rag_swellama7b",
+      "gap": 0.013333333333333334,
+      "p": 0.19384765625,
+      "retest_gap": 0.0050150451354062184,
+      "retest_p": 0.055092082591727376,
+      "reversed_p": 0.9749487701337785
+     },
+     {
+      "i": 11,
+      "j": 8,
+      "higher": "20240620_sweagent_claude3.5sonnet",
+      "lower": "20240509_amazon-q-developer-agent-20240430-dev",
+      "gap": 0.02666666666666667,
+      "p": 0.1945262302738964,
+      "retest_gap": 0.04563691073219659,
+      "retest_p": 7.118356056602006e-08,
+      "reversed_p": 0.9999999629781596
+     },
+     {
+      "i": 8,
+      "j": 7,
+      "higher": "20240509_amazon-q-developer-agent-20240430-dev",
+      "lower": "20240402_sweagent_gpt4",
+      "gap": 0.023333333333333334,
+      "p": 0.21749640256107672,
+      "retest_gap": 0.012036108324974924,
+      "retest_p": 0.06626084824551724,
+      "reversed_p": 0.9490042829836146
+     },
+     {
+      "i": 8,
+      "j": 14,
+      "higher": "20240509_amazon-q-developer-agent-20240430-dev",
+      "lower": "20240728_sweagent_gpt4o",
+      "gap": 0.02,
+      "p": 0.25947900159482595,
+      "retest_gap": 0.01805416248746239,
+      "retest_p": 0.012127888435407038,
+      "reversed_p": 0.9913974254009555
+     },
+     {
+      "i": 2,
+      "j": 1,
+      "higher": "20231010_rag_swellama13b",
+      "lower": "20231010_rag_gpt35",
+      "gap": 0.006666666666666667,
+      "p": 0.3125,
+      "retest_gap": 0.004513540621865597,
+      "retest_p": 0.01123046875,
+      "reversed_p": 0.998291015625
+     },
+     {
+      "i": 10,
+      "j": 13,
+      "higher": "20240617_factory_code_droid",
+      "lower": "20240721_amazon-q-developer-agent-20240719-dev",
+      "gap": 0.016666666666666666,
+      "p": 0.31270341447082417,
+      "retest_gap": -0.007021063189568706,
+      "retest_p": 0.830548657001619,
+      "reversed_p": 0.20362005005346273
+     },
+     {
+      "i": 9,
+      "j": 8,
+      "higher": "20240615_appmap-navie_gpt4o",
+      "lower": "20240509_amazon-q-developer-agent-20240430-dev",
+      "gap": 0.013333333333333334,
+      "p": 0.3494417138100029,
+      "retest_gap": 0.010030090270812437,
+      "retest_p": 0.10901037041432489,
+      "reversed_p": 0.9133431449725026
+     },
+     {
+      "i": 11,
+      "j": 9,
+      "higher": "20240620_sweagent_claude3.5sonnet",
+      "lower": "20240615_appmap-navie_gpt4o",
+      "gap": 0.013333333333333334,
+      "p": 0.3601013861764306,
+      "retest_gap": 0.03560682046138415,
+      "retest_p": 7.087309518090347e-06,
+      "reversed_p": 0.9999960295837637
+     },
+     {
+      "i": 12,
+      "j": 13,
+      "higher": "20240621_autocoderover-v20240620",
+      "lower": "20240721_amazon-q-developer-agent-20240719-dev",
+      "gap": 0.01,
+      "p": 0.40359734568351235,
+      "retest_gap": -0.01053159478435306,
+      "retest_p": 0.9167507979253431,
+      "reversed_p": 0.10426309131339567
+     },
+     {
+      "i": 10,
+      "j": 12,
+      "higher": "20240617_factory_code_droid",
+      "lower": "20240621_autocoderover-v20240620",
+      "gap": 0.006666666666666667,
+      "p": 0.4510792500483497,
+      "retest_gap": 0.003510531594784353,
+      "retest_p": 0.3465506396355959,
+      "reversed_p": 0.7006333201946179
+     },
+     {
+      "i": 0,
+      "j": 5,
+      "higher": "20231010_rag_claude2",
+      "lower": "20240402_rag_gpt4",
+      "gap": 0.0033333333333333335,
+      "p": 0.4999999999999999,
+      "retest_gap": 0.006519558676028084,
+      "retest_p": 0.03622713008127221,
+      "reversed_p": 0.9821510982224027
+     },
+     {
+      "i": 14,
+      "j": 7,
+      "higher": "20240728_sweagent_gpt4o",
+      "lower": "20240402_sweagent_gpt4",
+      "gap": 0.0033333333333333335,
+      "p": 0.4999999999999999,
+      "retest_gap": -0.006018054162487462,
+      "retest_p": 0.8222074118170022,
+      "reversed_p": 0.21722318993711337
+     },
+     {
+      "i": 3,
+      "j": 2,
+      "higher": "20231010_rag_swellama7b",
+      "lower": "20231010_rag_swellama13b",
+      "gap": 0.0033333333333333335,
+      "p": 0.5,
+      "retest_gap": 0.0,
+      "retest_p": 0.604736328125,
+      "reversed_p": 0.604736328125
+     }
+    ],
+    "reversed_pairs": [
+     {
+      "i": 12,
+      "j": 11,
+      "higher": "20240621_autocoderover-v20240620",
+      "lower": "20240620_sweagent_claude3.5sonnet",
+      "gap": 0.07666666666666666,
+      "p": 0.002959216626309653,
+      "retest_gap": -0.0020060180541624875,
+      "retest_p": 0.6162234860400031,
+      "reversed_p": 0.42961933184481443
+     }
+    ]
+   },
+   "sensitivity": {
+    "full folder name": {
+     "systems": 15,
+     "separated": {
+      "pairs": 86,
+      "same_order": 86,
+      "tied": 0,
+      "same_order_significant": 84,
+      "reversed_significant": 0,
+      "share": 1.0,
+      "leave_one_out": [
+       1.0,
+       1.0
+      ],
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "median_gap": 0.17333333333333334
+     },
+     "not_separated": {
+      "pairs": 19,
+      "same_order": 16,
+      "tied": 1,
+      "same_order_significant": 12,
+      "reversed_significant": 0,
+      "share": 0.8421052631578947,
+      "leave_one_out": [
+       0.8,
+       0.8888888888888888
+      ],
+      "interval": [
+       0.41163101604278074,
+       1.0
+      ],
+      "median_gap": 0.016666666666666666
+     }
+    },
+    "same run only": {
+     "systems": 13,
+     "separated": {
+      "pairs": 63,
+      "same_order": 63,
+      "tied": 0,
+      "same_order_significant": 62,
+      "reversed_significant": 0,
+      "share": 1.0,
+      "leave_one_out": [
+       1.0,
+       1.0
+      ],
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "median_gap": 0.18666666666666668
+     },
+     "not_separated": {
+      "pairs": 15,
+      "same_order": 13,
+      "tied": 1,
+      "same_order_significant": 10,
+      "reversed_significant": 0,
+      "share": 0.8666666666666667,
+      "leave_one_out": [
+       0.8181818181818182,
+       0.9230769230769231
+      ],
+      "interval": [
+       0.5,
+       1.0
+      ],
+      "median_gap": 0.016666666666666666
+     }
+    },
+    "two-sided": {
+     "systems": 17,
+     "separated": {
+      "pairs": 112,
+      "same_order": 111,
+      "tied": 0,
+      "same_order_significant": 109,
+      "reversed_significant": 0,
+      "share": 0.9910714285714286,
+      "leave_one_out": [
+       0.9895833333333334,
+       1.0
+      ],
+      "interval": [
+       0.9473567768979971,
+       1.0
+      ],
+      "median_gap": 0.18
+     },
+     "not_separated": {
+      "pairs": 24,
+      "same_order": 20,
+      "tied": 1,
+      "same_order_significant": 15,
+      "reversed_significant": 0,
+      "share": 0.8333333333333334,
+      "leave_one_out": [
+       0.8,
+       0.9090909090909091
+      ],
+      "interval": [
+       0.5,
+       1.0
+      ],
+      "median_gap": 0.016666666666666666
+     }
+    }
+   }
+  },
+  {
+   "small": "SWE-bench Lite",
+   "large": "SWE-bench Verified",
+   "main": {
+    "systems": 34,
+    "retest_items": 407,
+    "agreement": {
+     "20231010_rag_claude2": 1.0,
+     "20231010_rag_gpt35": 1.0,
+     "20231010_rag_swellama13b": 1.0,
+     "20231010_rag_swellama7b": 1.0,
+     "20240402_rag_claude3opus": 1.0,
+     "20240402_rag_gpt4": 1.0,
+     "20240402_sweagent_claude3opus": 0.8494623655913979,
+     "20240402_sweagent_gpt4": 1.0,
+     "20240509_amazon-q-developer-agent-20240430-dev": 1.0,
+     "20240612_MASAI_gpt4o": 0.7849462365591398,
+     "20240615_appmap-navie_gpt4o": 0.8172043010752689,
+     "20240617_factory_code_droid": 0.8172043010752689,
+     "20240620_sweagent_claude3.5sonnet": 1.0,
+     "20240621_autocoderover-v20240620": 0.8064516129032258,
+     "20240721_amazon-q-developer-agent-20240719-dev": 1.0,
+     "20240728_sweagent_gpt4o": 1.0,
+     "20240811_gru": 0.8494623655913979,
+     "20240820_honeycomb": 1.0,
+     "20240912_marscode-agent-dev": 0.8279569892473119,
+     "20241025_OpenHands-CodeAct-2.1-sonnet-20241022": 0.8924731182795699,
+     "20241028_agentless-1.5_gpt4o": 0.8817204301075269,
+     "20241030_composio_swekit": 1.0,
+     "20241113_navie-2-gpt4o-sonnet": 1.0,
+     "20241122_devlo": 0.8924731182795699,
+     "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128": 0.978494623655914,
+     "20241202_agentless-1.5_claude-3.5-sonnet-20241022": 0.946236559139785,
+     "20241208_gru": 1.0,
+     "20250214_agentless_lite_o3_mini": 0.8387096774193549,
+     "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor": 0.989247311827957,
+     "20250425_Refact_Agent": 0.9139784946236559,
+     "20250526_sweagent_claude-4-sonnet-20250514": 0.9354838709677419,
+     "20250627_agentless_MCTS-Refine-7B": 0.7634408602150538,
+     "20250901_entroPO_R2E_QwenCoder30BA3B": 0.8064516129032258,
+     "20250901_entroPO_R2E_QwenCoder30BA3B_tts": 0.8817204301075269
+    },
+    "separated": {
+     "pairs": 487,
+     "same_order": 486,
+     "tied": 0,
+     "same_order_significant": 470,
+     "reversed_significant": 0,
+     "share": 0.997946611909651,
+     "leave_one_out": [
+      0.9977973568281938,
+      1.0
+     ],
+     "interval": [
+      0.9874213836477987,
+      1.0
+     ],
+     "median_gap": 0.19333333333333333
+    },
+    "not_separated": {
+     "pairs": 74,
+     "same_order": 61,
+     "tied": 2,
+     "same_order_significant": 27,
+     "reversed_significant": 2,
+     "share": 0.8243243243243243,
+     "leave_one_out": [
+      0.8059701492537313,
+      0.855072463768116
+     ],
+     "interval": [
+      0.6533265306122449,
+      0.9649122807017544
+     ],
+     "median_gap": 0.021666666666666667
+    },
+    "close_pairs": [
+     {
+      "i": 28,
+      "j": 8,
+      "higher": "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+      "lower": "20240509_amazon-q-developer-agent-20240430-dev",
+      "gap": 0.043333333333333335,
+      "p": 0.05558055955199673,
+      "retest_gap": 0.0687960687960688,
+      "retest_p": 0.002539217906414905,
+      "reversed_p": 0.9987063455215394
+     },
+     {
+      "i": 16,
+      "j": 11,
+      "higher": "20240811_gru",
+      "lower": "20240617_factory_code_droid",
+      "gap": 0.043333333333333335,
+      "p": 0.061865721269046076,
+      "retest_gap": 0.09336609336609336,
+      "retest_p": 3.828536465524171e-05,
+      "reversed_p": 0.9999851677353874
+     },
+     {
+      "i": 32,
+      "j": 25,
+      "higher": "20250901_entroPO_R2E_QwenCoder30BA3B",
+      "lower": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+      "gap": 0.043333333333333335,
+      "p": 0.061865721269046076,
+      "retest_gap": 0.009828009828009828,
+      "retest_p": 0.37182209305260194,
+      "reversed_p": 0.7071766026393872
+     },
+     {
+      "i": 28,
+      "j": 24,
+      "higher": "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+      "lower": "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+      "gap": 0.013333333333333334,
+      "p": 0.0625,
+      "retest_gap": 0.029484029484029485,
+      "retest_p": 0.000244140625,
+      "reversed_p": 1.0
+     },
+     {
+      "i": 22,
+      "j": 11,
+      "higher": "20241113_navie-2-gpt4o-sonnet",
+      "lower": "20240617_factory_code_droid",
+      "gap": 0.04666666666666667,
+      "p": 0.06769255264971544,
+      "retest_gap": 0.11056511056511056,
+      "retest_p": 1.386556866090844e-05,
+      "reversed_p": 0.9999942692006261
+     },
+     {
+      "i": 9,
+      "j": 12,
+      "higher": "20240612_MASAI_gpt4o",
+      "lower": "20240620_sweagent_claude3.5sonnet",
+      "gap": 0.043333333333333335,
+      "p": 0.0710356897131878,
+      "retest_gap": -0.0171990171990172,
+      "retest_p": 0.8071652899403602,
+      "reversed_p": 0.25771286594195036
+     },
+     {
+      "i": 0,
+      "j": 2,
+      "higher": "20231010_rag_claude2",
+      "lower": "20231010_rag_swellama13b",
+      "gap": 0.02,
+      "p": 0.072998046875,
+      "retest_gap": 0.02457002457002457,
+      "retest_p": 0.01544189453125,
+      "reversed_p": 0.9962310791015625
+     },
+     {
+      "i": 9,
+      "j": 24,
+      "higher": "20240612_MASAI_gpt4o",
+      "lower": "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+      "gap": 0.04,
+      "p": 0.0775009520016303,
+      "retest_gap": 0.019656019656019656,
+      "retest_p": 0.22787063971895619,
+      "reversed_p": 0.83130048157344
+     },
+     {
+      "i": 10,
+      "j": 7,
+      "higher": "20240615_appmap-navie_gpt4o",
+      "lower": "20240402_sweagent_gpt4",
+      "gap": 0.03666666666666667,
+      "p": 0.08038980090599424,
+      "retest_gap": 0.051597051597051594,
+      "retest_p": 0.011016729382411059,
+      "reversed_p": 0.9941636394878085
+     },
+     {
+      "i": 32,
+      "j": 21,
+      "higher": "20250901_entroPO_R2E_QwenCoder30BA3B",
+      "lower": "20241030_composio_swekit",
+      "gap": 0.04,
+      "p": 0.08094070276279881,
+      "retest_gap": 0.036855036855036855,
+      "retest_p": 0.06192652973090074,
+      "reversed_p": 0.9607901875920962
+     },
+     {
+      "i": 11,
+      "j": 9,
+      "higher": "20240617_factory_code_droid",
+      "lower": "20240612_MASAI_gpt4o",
+      "gap": 0.04,
+      "p": 0.0909050272677967,
+      "retest_gap": 0.03931203931203931,
+      "retest_p": 0.05261267562847198,
+      "reversed_p": 0.9669237012693054
+     },
+     {
+      "i": 22,
+      "j": 20,
+      "higher": "20241113_navie-2-gpt4o-sonnet",
+      "lower": "20241028_agentless-1.5_gpt4o",
+      "gap": 0.04,
+      "p": 0.0909050272677967,
+      "retest_gap": 0.08353808353808354,
+      "retest_p": 0.0005543104439056693,
+      "reversed_p": 0.9997328579050099
+     },
+     {
+      "i": 16,
+      "j": 20,
+      "higher": "20240811_gru",
+      "lower": "20241028_agentless-1.5_gpt4o",
+      "gap": 0.03666666666666667,
+      "p": 0.09242524120820922,
+      "retest_gap": 0.06633906633906633,
+      "retest_p": 0.001399526938638812,
+      "reversed_p": 0.9993683865644761
+     },
+     {
+      "i": 26,
+      "j": 32,
+      "higher": "20241208_gru",
+      "lower": "20250901_entroPO_R2E_QwenCoder30BA3B",
+      "gap": 0.03666666666666667,
+      "p": 0.09242524120820922,
+      "retest_gap": 0.02457002457002457,
+      "retest_p": 0.16306708559599145,
+      "reversed_p": 0.8850677965154399
+     },
+     {
+      "i": 8,
+      "j": 31,
+      "higher": "20240509_amazon-q-developer-agent-20240430-dev",
+      "lower": "20250627_agentless_MCTS-Refine-7B",
+      "gap": 0.04,
+      "p": 0.09410810151151383,
+      "retest_gap": 0.056511056511056514,
+      "retest_p": 0.014841107315813324,
+      "reversed_p": 0.9911954715660453
+     },
+     {
+      "i": 10,
+      "j": 15,
+      "higher": "20240615_appmap-navie_gpt4o",
+      "lower": "20240728_sweagent_gpt4o",
+      "gap": 0.03333333333333333,
+      "p": 0.10131937553227033,
+      "retest_gap": 0.044226044226044224,
+      "retest_p": 0.03467302184253222,
+      "reversed_p": 0.9788946941887979
+     },
+     {
+      "i": 18,
+      "j": 16,
+      "higher": "20240912_marscode-agent-dev",
+      "lower": "20240811_gru",
+      "gap": 0.03666666666666667,
+      "p": 0.1072695970040892,
+      "retest_gap": 0.029484029484029485,
+      "retest_p": 0.1256610517374271,
+      "reversed_p": 0.9125080507685192
+     },
+     {
+      "i": 13,
+      "j": 9,
+      "higher": "20240621_autocoderover-v20240620",
+      "lower": "20240612_MASAI_gpt4o",
+      "gap": 0.03333333333333333,
+      "p": 0.11016424708830547,
+      "retest_gap": 0.05896805896805897,
+      "retest_p": 0.003952590013929892,
+      "reversed_p": 0.9980818821241927
+     },
+     {
+      "i": 5,
+      "j": 2,
+      "higher": "20240402_rag_gpt4",
+      "lower": "20231010_rag_swellama13b",
+      "gap": 0.016666666666666666,
+      "p": 0.11328125,
+      "retest_gap": 0.012285012285012284,
+      "retest_p": 0.15087890624999997,
+      "reversed_p": 0.940765380859375
+     },
+     {
+      "i": 22,
+      "j": 27,
+      "higher": "20241113_navie-2-gpt4o-sonnet",
+      "lower": "20250214_agentless_lite_o3_mini",
+      "gap": 0.03666666666666667,
+      "p": 0.11420011267664851,
+      "retest_gap": 0.051597051597051594,
+      "retest_p": 0.026333890649312155,
+      "reversed_p": 0.9835266698500865
+     },
+     {
+      "i": 18,
+      "j": 22,
+      "higher": "20240912_marscode-agent-dev",
+      "lower": "20241113_navie-2-gpt4o-sonnet",
+      "gap": 0.03333333333333333,
+      "p": 0.12642719709405537,
+      "retest_gap": 0.012285012285012284,
+      "retest_p": 0.34087125295909276,
+      "reversed_p": 0.7308029868539161
+     },
+     {
+      "i": 29,
+      "j": 30,
+      "higher": "20250425_Refact_Agent",
+      "lower": "20250526_sweagent_claude-4-sonnet-20250514",
+      "gap": 0.03333333333333333,
+      "p": 0.12642719709405537,
+      "retest_gap": 0.0343980343980344,
+      "retest_p": 0.04347444986495551,
+      "reversed_p": 0.9760298379641665
+     },
+     {
+      "i": 16,
+      "j": 27,
+      "higher": "20240811_gru",
+      "lower": "20250214_agentless_lite_o3_mini",
+      "gap": 0.03333333333333333,
+      "p": 0.13021773828832678,
+      "retest_gap": 0.0343980343980344,
+      "retest_p": 0.0988949315340417,
+      "reversed_p": 0.931450597121983
+     },
+     {
+      "i": 0,
+      "j": 3,
+      "higher": "20231010_rag_claude2",
+      "lower": "20231010_rag_swellama7b",
+      "gap": 0.016666666666666666,
+      "p": 0.1334228515625,
+      "retest_gap": 0.022113022113022112,
+      "retest_p": 0.0245208740234375,
+      "reversed_p": 0.9936370849609375
+     },
+     {
+      "i": 32,
+      "j": 19,
+      "higher": "20250901_entroPO_R2E_QwenCoder30BA3B",
+      "lower": "20241025_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "gap": 0.03333333333333333,
+      "p": 0.13749519808550026,
+      "retest_gap": 0.009828009828009828,
+      "retest_p": 0.3773258748052492,
+      "reversed_p": 0.6987938611519247
+     },
+     {
+      "i": 19,
+      "j": 17,
+      "higher": "20241025_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "lower": "20240820_honeycomb",
+      "gap": 0.03333333333333333,
+      "p": 0.140989460896828,
+      "retest_gap": 0.11056511056511056,
+      "retest_p": 6.576836573096098e-06,
+      "reversed_p": 0.9999974741771988
+     },
+     {
+      "i": 28,
+      "j": 10,
+      "higher": "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+      "lower": "20240615_appmap-navie_gpt4o",
+      "gap": 0.03,
+      "p": 0.14462187355451026,
+      "retest_gap": 0.051597051597051594,
+      "retest_p": 0.01772479743975955,
+      "reversed_p": 0.9897078954808128
+     },
+     {
+      "i": 24,
+      "j": 8,
+      "higher": "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+      "lower": "20240509_amazon-q-developer-agent-20240430-dev",
+      "gap": 0.03,
+      "p": 0.14879760414221435,
+      "retest_gap": 0.03931203931203931,
+      "retest_p": 0.06068555648621446,
+      "reversed_p": 0.960512225999459
+     },
+     {
+      "i": 4,
+      "j": 5,
+      "higher": "20240402_rag_claude3opus",
+      "lower": "20240402_rag_gpt4",
+      "gap": 0.016666666666666666,
+      "p": 0.15087890624999997,
+      "retest_gap": 0.04176904176904177,
+      "retest_p": 0.0004552602767944336,
+      "reversed_p": 0.9999217391014099
+     },
+     {
+      "i": 17,
+      "j": 16,
+      "higher": "20240820_honeycomb",
+      "lower": "20240811_gru",
+      "gap": 0.02666666666666667,
+      "p": 0.179071650903069,
+      "retest_gap": -0.056511056511056514,
+      "retest_p": 0.9928051834964522,
+      "reversed_p": 0.01249536829629902
+     },
+     {
+      "i": 9,
+      "j": 28,
+      "higher": "20240612_MASAI_gpt4o",
+      "lower": "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+      "gap": 0.02666666666666667,
+      "p": 0.179071650903069,
+      "retest_gap": -0.009828009828009828,
+      "retest_p": 0.70285585242653,
+      "reversed_p": 0.3746645016011401
+     },
+     {
+      "i": 33,
+      "j": 23,
+      "higher": "20250901_entroPO_R2E_QwenCoder30BA3B_tts",
+      "lower": "20241122_devlo",
+      "gap": 0.023333333333333334,
+      "p": 0.1801888264678837,
+      "retest_gap": 0.06388206388206388,
+      "retest_p": 0.004022964066612547,
+      "reversed_p": 0.9979174429920877
+     },
+     {
+      "i": 21,
+      "j": 17,
+      "higher": "20241030_composio_swekit",
+      "lower": "20240820_honeycomb",
+      "gap": 0.02666666666666667,
+      "p": 0.18314700335164552,
+      "retest_gap": 0.08353808353808354,
+      "retest_p": 0.00013322554348601753,
+      "reversed_p": 0.9999464261582076
+     },
+     {
+      "i": 3,
+      "j": 1,
+      "higher": "20231010_rag_swellama7b",
+      "lower": "20231010_rag_gpt35",
+      "gap": 0.01,
+      "p": 0.1875,
+      "retest_gap": 0.012285012285012284,
+      "retest_p": 0.0625,
+      "reversed_p": 0.9921875
+     },
+     {
+      "i": 27,
+      "j": 14,
+      "higher": "20250214_agentless_lite_o3_mini",
+      "lower": "20240721_amazon-q-developer-agent-20240719-dev",
+      "gap": 0.02666666666666667,
+      "p": 0.19086639739666886,
+      "retest_gap": 0.03194103194103194,
+      "retest_p": 0.11381307855502343,
+      "reversed_p": 0.9204651740593812
+     },
+     {
+      "i": 4,
+      "j": 0,
+      "higher": "20240402_rag_claude3opus",
+      "lower": "20231010_rag_claude2",
+      "gap": 0.013333333333333334,
+      "p": 0.19384765625,
+      "retest_gap": 0.029484029484029485,
+      "retest_p": 0.017849069088697433,
+      "reversed_p": 0.9937295243144035
+     },
+     {
+      "i": 5,
+      "j": 3,
+      "higher": "20240402_rag_gpt4",
+      "lower": "20231010_rag_swellama7b",
+      "gap": 0.013333333333333334,
+      "p": 0.19384765625,
+      "retest_gap": 0.009828009828009828,
+      "retest_p": 0.21197509765625,
+      "reversed_p": 0.91021728515625
+     },
+     {
+      "i": 12,
+      "j": 8,
+      "higher": "20240620_sweagent_claude3.5sonnet",
+      "lower": "20240509_amazon-q-developer-agent-20240430-dev",
+      "gap": 0.02666666666666667,
+      "p": 0.1945262302738964,
+      "retest_gap": 0.07616707616707617,
+      "retest_p": 0.0007582565972286104,
+      "reversed_p": 0.9996473292738536
+     },
+     {
+      "i": 23,
+      "j": 32,
+      "higher": "20241122_devlo",
+      "lower": "20250901_entroPO_R2E_QwenCoder30BA3B",
+      "gap": 0.023333333333333334,
+      "p": 0.21352142825162762,
+      "retest_gap": 0.007371007371007371,
+      "retest_p": 0.41421163708244996,
+      "reversed_p": 0.6676772547933933
+     },
+     {
+      "i": 8,
+      "j": 7,
+      "higher": "20240509_amazon-q-developer-agent-20240430-dev",
+      "lower": "20240402_sweagent_gpt4",
+      "gap": 0.023333333333333334,
+      "p": 0.21749640256107672,
+      "retest_gap": 0.0343980343980344,
+      "retest_p": 0.07533760381315192,
+      "reversed_p": 0.9514845443513504
+     },
+     {
+      "i": 25,
+      "j": 17,
+      "higher": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+      "lower": "20240820_honeycomb",
+      "gap": 0.023333333333333334,
+      "p": 0.21749640256107672,
+      "retest_gap": 0.11056511056511056,
+      "retest_p": 3.4503495428862435e-06,
+      "reversed_p": 0.9999987579369303
+     },
+     {
+      "i": 19,
+      "j": 18,
+      "higher": "20241025_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "lower": "20240912_marscode-agent-dev",
+      "gap": 0.023333333333333334,
+      "p": 0.22498126814511127,
+      "retest_gap": 0.02457002457002457,
+      "retest_p": 0.15715328993196853,
+      "reversed_p": 0.8907409802606481
+     },
+     {
+      "i": 14,
+      "j": 9,
+      "higher": "20240721_amazon-q-developer-agent-20240719-dev",
+      "lower": "20240612_MASAI_gpt4o",
+      "gap": 0.023333333333333334,
+      "p": 0.22851039270529488,
+      "retest_gap": 0.06633906633906633,
+      "retest_p": 0.002506799450073193,
+      "reversed_p": 0.998760290103092
+     },
+     {
+      "i": 20,
+      "j": 14,
+      "higher": "20241028_agentless-1.5_gpt4o",
+      "lower": "20240721_amazon-q-developer-agent-20240719-dev",
+      "gap": 0.023333333333333334,
+      "p": 0.22851039270529488,
+      "retest_gap": 0.0,
+      "retest_p": 0.5410384663421282,
+      "reversed_p": 0.5410384663421282
+     },
+     {
+      "i": 17,
+      "j": 22,
+      "higher": "20240820_honeycomb",
+      "lower": "20241113_navie-2-gpt4o-sonnet",
+      "gap": 0.023333333333333334,
+      "p": 0.23190880894843469,
+      "retest_gap": -0.07371007371007371,
+      "retest_p": 0.99865765097936,
+      "reversed_p": 0.002511759166741348
+     },
+     {
+      "i": 15,
+      "j": 31,
+      "higher": "20240728_sweagent_gpt4o",
+      "lower": "20250627_agentless_MCTS-Refine-7B",
+      "gap": 0.02,
+      "p": 0.25220188001141275,
+      "retest_gap": 0.029484029484029485,
+      "retest_p": 0.13073471814319382,
+      "reversed_p": 0.9078570635598175
+     },
+     {
+      "i": 8,
+      "j": 15,
+      "higher": "20240509_amazon-q-developer-agent-20240430-dev",
+      "lower": "20240728_sweagent_gpt4o",
+      "gap": 0.02,
+      "p": 0.25947900159482595,
+      "retest_gap": 0.02702702702702703,
+      "retest_p": 0.12715233307385,
+      "reversed_p": 0.9144695132230443
+     },
+     {
+      "i": 24,
+      "j": 10,
+      "higher": "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+      "lower": "20240615_appmap-navie_gpt4o",
+      "gap": 0.016666666666666666,
+      "p": 0.2950266658883177,
+      "retest_gap": 0.022113022113022112,
+      "retest_p": 0.1982850790727584,
+      "reversed_p": 0.8554519596519694
+     },
+     {
+      "i": 7,
+      "j": 31,
+      "higher": "20240402_sweagent_gpt4",
+      "lower": "20250627_agentless_MCTS-Refine-7B",
+      "gap": 0.016666666666666666,
+      "p": 0.2950266658883177,
+      "retest_gap": 0.022113022113022112,
+      "retest_p": 0.21076167180788485,
+      "reversed_p": 0.8425600544811886
+     },
+     {
+      "i": 21,
+      "j": 18,
+      "higher": "20241030_composio_swekit",
+      "lower": "20240912_marscode-agent-dev",
+      "gap": 0.016666666666666666,
+      "p": 0.3014616006285752,
+      "retest_gap": -0.002457002457002457,
+      "retest_p": 0.5867976377754036,
+      "reversed_p": 0.49999999999999944
+     },
+     {
+      "i": 28,
+      "j": 12,
+      "higher": "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+      "lower": "20240620_sweagent_claude3.5sonnet",
+      "gap": 0.016666666666666666,
+      "p": 0.3044603577024143,
+      "retest_gap": -0.007371007371007371,
+      "retest_p": 0.6575706113927983,
+      "reversed_p": 0.4196068309220416
+     },
+     {
+      "i": 2,
+      "j": 1,
+      "higher": "20231010_rag_swellama13b",
+      "lower": "20231010_rag_gpt35",
+      "gap": 0.006666666666666667,
+      "p": 0.3125,
+      "retest_gap": 0.009828009828009828,
+      "retest_p": 0.109375,
+      "reversed_p": 0.984375
+     },
+     {
+      "i": 11,
+      "j": 14,
+      "higher": "20240617_factory_code_droid",
+      "lower": "20240721_amazon-q-developer-agent-20240719-dev",
+      "gap": 0.016666666666666666,
+      "p": 0.31270341447082417,
+      "retest_gap": -0.02702702702702703,
+      "retest_p": 0.8934234995155461,
+      "reversed_p": 0.149865848448515
+     },
+     {
+      "i": 27,
+      "j": 13,
+      "higher": "20250214_agentless_lite_o3_mini",
+      "lower": "20240621_autocoderover-v20240620",
+      "gap": 0.016666666666666666,
+      "p": 0.31998646587697127,
+      "retest_gap": 0.03931203931203931,
+      "retest_p": 0.07047814410615393,
+      "reversed_p": 0.9524781626002958
+     },
+     {
+      "i": 20,
+      "j": 13,
+      "higher": "20241028_agentless-1.5_gpt4o",
+      "lower": "20240621_autocoderover-v20240620",
+      "gap": 0.013333333333333334,
+      "p": 0.3327329060383094,
+      "retest_gap": 0.007371007371007371,
+      "retest_p": 0.41107212122609316,
+      "reversed_p": 0.67351781224177
+     },
+     {
+      "i": 25,
+      "j": 18,
+      "higher": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+      "lower": "20240912_marscode-agent-dev",
+      "gap": 0.013333333333333334,
+      "p": 0.3359055168826828,
+      "retest_gap": 0.02457002457002457,
+      "retest_p": 0.1659171772999578,
+      "reversed_p": 0.8823100688944724
+     },
+     {
+      "i": 10,
+      "j": 8,
+      "higher": "20240615_appmap-navie_gpt4o",
+      "lower": "20240509_amazon-q-developer-agent-20240430-dev",
+      "gap": 0.013333333333333334,
+      "p": 0.3494417138100029,
+      "retest_gap": 0.0171990171990172,
+      "retest_p": 0.24139427842201067,
+      "reversed_p": 0.8254090809147059
+     },
+     {
+      "i": 26,
+      "j": 23,
+      "higher": "20241208_gru",
+      "lower": "20241122_devlo",
+      "gap": 0.013333333333333334,
+      "p": 0.3494417138100029,
+      "retest_gap": 0.0171990171990172,
+      "retest_p": 0.22851039270529488,
+      "reversed_p": 0.8394579321575022
+     },
+     {
+      "i": 12,
+      "j": 10,
+      "higher": "20240620_sweagent_claude3.5sonnet",
+      "lower": "20240615_appmap-navie_gpt4o",
+      "gap": 0.013333333333333334,
+      "p": 0.3601013861764306,
+      "retest_gap": 0.05896805896805897,
+      "retest_p": 0.00801013739444999,
+      "reversed_p": 0.9956095345965124
+     },
+     {
+      "i": 19,
+      "j": 25,
+      "higher": "20241025_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "lower": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+      "gap": 0.01,
+      "p": 0.39385309483502157,
+      "retest_gap": 0.0,
+      "retest_p": 0.5414797401737643,
+      "reversed_p": 0.5414797401737643
+     },
+     {
+      "i": 33,
+      "j": 26,
+      "higher": "20250901_entroPO_R2E_QwenCoder30BA3B_tts",
+      "lower": "20241208_gru",
+      "gap": 0.01,
+      "p": 0.39385309483502157,
+      "retest_gap": 0.04668304668304668,
+      "retest_p": 0.02788916382686716,
+      "reversed_p": 0.9832916391989512
+     },
+     {
+      "i": 18,
+      "j": 17,
+      "higher": "20240912_marscode-agent-dev",
+      "lower": "20240820_honeycomb",
+      "gap": 0.01,
+      "p": 0.40065324625203314,
+      "retest_gap": 0.085995085995086,
+      "retest_p": 0.00036378528933667315,
+      "reversed_p": 0.9998295010993565
+     },
+     {
+      "i": 27,
+      "j": 11,
+      "higher": "20250214_agentless_lite_o3_mini",
+      "lower": "20240617_factory_code_droid",
+      "gap": 0.01,
+      "p": 0.40065324625203314,
+      "retest_gap": 0.05896805896805897,
+      "retest_p": 0.012510674995949534,
+      "reversed_p": 0.9926102947414808
+     },
+     {
+      "i": 13,
+      "j": 14,
+      "higher": "20240621_autocoderover-v20240620",
+      "lower": "20240721_amazon-q-developer-agent-20240719-dev",
+      "gap": 0.01,
+      "p": 0.40359734568351235,
+      "retest_gap": -0.007371007371007371,
+      "retest_p": 0.6715037662068212,
+      "reversed_p": 0.4121566075526041
+     },
+     {
+      "i": 19,
+      "j": 21,
+      "higher": "20241025_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "lower": "20241030_composio_swekit",
+      "gap": 0.006666666666666667,
+      "p": 0.4438624136703915,
+      "retest_gap": 0.02702702702702703,
+      "retest_p": 0.1445480403480306,
+      "reversed_p": 0.8984415906317522
+     },
+     {
+      "i": 11,
+      "j": 13,
+      "higher": "20240617_factory_code_droid",
+      "lower": "20240621_autocoderover-v20240620",
+      "gap": 0.006666666666666667,
+      "p": 0.4510792500483497,
+      "retest_gap": -0.019656019656019656,
+      "retest_p": 0.8428467100680315,
+      "reversed_p": 0.21702112767273937
+     },
+     {
+      "i": 20,
+      "j": 11,
+      "higher": "20241028_agentless-1.5_gpt4o",
+      "lower": "20240617_factory_code_droid",
+      "gap": 0.006666666666666667,
+      "p": 0.4510792500483497,
+      "retest_gap": 0.02702702702702703,
+      "retest_p": 0.136134472986024,
+      "reversed_p": 0.9062700660169036
+     },
+     {
+      "i": 0,
+      "j": 5,
+      "higher": "20231010_rag_claude2",
+      "lower": "20240402_rag_gpt4",
+      "gap": 0.0033333333333333335,
+      "p": 0.4999999999999999,
+      "retest_gap": 0.012285012285012284,
+      "retest_p": 0.19165515899658203,
+      "reversed_p": 0.9053764343261719
+     },
+     {
+      "i": 15,
+      "j": 7,
+      "higher": "20240728_sweagent_gpt4o",
+      "lower": "20240402_sweagent_gpt4",
+      "gap": 0.0033333333333333335,
+      "p": 0.4999999999999999,
+      "retest_gap": 0.007371007371007371,
+      "retest_p": 0.40065324625203314,
+      "reversed_p": 0.6926724921172691
+     },
+     {
+      "i": 24,
+      "j": 12,
+      "higher": "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+      "lower": "20240620_sweagent_claude3.5sonnet",
+      "gap": 0.0033333333333333335,
+      "p": 0.4999999999999999,
+      "retest_gap": -0.036855036855036855,
+      "retest_p": 0.94454082516968,
+      "reversed_p": 0.08163963092571393
+     },
+     {
+      "i": 3,
+      "j": 2,
+      "higher": "20231010_rag_swellama7b",
+      "lower": "20231010_rag_swellama13b",
+      "gap": 0.0033333333333333335,
+      "p": 0.5,
+      "retest_gap": 0.002457002457002457,
+      "retest_p": 0.5,
+      "reversed_p": 0.8125
+     },
+     {
+      "i": 22,
+      "j": 16,
+      "higher": "20241113_navie-2-gpt4o-sonnet",
+      "lower": "20240811_gru",
+      "gap": 0.0033333333333333335,
+      "p": 0.5,
+      "retest_gap": 0.0171990171990172,
+      "retest_p": 0.26250739364621334,
+      "reversed_p": 0.8017149209272416
+     },
+     {
+      "i": 21,
+      "j": 25,
+      "higher": "20241030_composio_swekit",
+      "lower": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+      "gap": 0.0033333333333333335,
+      "p": 0.5,
+      "retest_gap": -0.02702702702702703,
+      "retest_p": 0.9089616265295785,
+      "reversed_p": 0.13320615483566015
+     },
+     {
+      "i": 27,
+      "j": 20,
+      "higher": "20250214_agentless_lite_o3_mini",
+      "lower": "20241028_agentless-1.5_gpt4o",
+      "gap": 0.0033333333333333335,
+      "p": 0.5000000000000001,
+      "retest_gap": 0.03194103194103194,
+      "retest_p": 0.11381307855502343,
+      "reversed_p": 0.9204651740593812
+     }
+    ],
+    "reversed_pairs": [
+     {
+      "i": 17,
+      "j": 27,
+      "higher": "20240820_honeycomb",
+      "lower": "20250214_agentless_lite_o3_mini",
+      "gap": 0.06,
+      "p": 0.022185460004012846,
+      "retest_gap": -0.022113022113022112,
+      "retest_p": 0.8203208680474446,
+      "reversed_p": 0.23174408831138193
+     }
+    ]
+   },
+   "sensitivity": {
+    "full folder name": {
+     "systems": 25,
+     "separated": {
+      "pairs": 257,
+      "same_order": 256,
+      "tied": 0,
+      "same_order_significant": 249,
+      "reversed_significant": 0,
+      "share": 0.9961089494163424,
+      "leave_one_out": [
+       0.9957081545064378,
+       1.0
+      ],
+      "interval": [
+       0.9762845849802372,
+       1.0
+      ],
+      "median_gap": 0.18666666666666668
+     },
+     "not_separated": {
+      "pairs": 43,
+      "same_order": 37,
+      "tied": 1,
+      "same_order_significant": 16,
+      "reversed_significant": 0,
+      "share": 0.8604651162790697,
+      "leave_one_out": [
+       0.8333333333333334,
+       0.9210526315789473
+      ],
+      "interval": [
+       0.6278955768353853,
+       1.0
+      ],
+      "median_gap": 0.016666666666666666
+     }
+    },
+    "same run only": {
+     "systems": 17,
+     "separated": {
+      "pairs": 115,
+      "same_order": 115,
+      "tied": 0,
+      "same_order_significant": 113,
+      "reversed_significant": 0,
+      "share": 1.0,
+      "leave_one_out": [
+       1.0,
+       1.0
+      ],
+      "interval": [
+       1.0,
+       1.0
+      ],
+      "median_gap": 0.2
+     },
+     "not_separated": {
+      "pairs": 21,
+      "same_order": 18,
+      "tied": 0,
+      "same_order_significant": 8,
+      "reversed_significant": 1,
+      "share": 0.8571428571428571,
+      "leave_one_out": [
+       0.8125,
+       0.9444444444444444
+      ],
+      "interval": [
+       0.4613636363636364,
+       1.0
+      ],
+      "median_gap": 0.016666666666666666
+     }
+    },
+    "two-sided": {
+     "systems": 34,
+     "separated": {
+      "pairs": 475,
+      "same_order": 474,
+      "tied": 0,
+      "same_order_significant": 461,
+      "reversed_significant": 0,
+      "share": 0.9978947368421053,
+      "leave_one_out": [
+       0.9977426636568849,
+       1.0
+      ],
+      "interval": [
+       0.9872604688982247,
+       1.0
+      ],
+      "median_gap": 0.2
+     },
+     "not_separated": {
+      "pairs": 86,
+      "same_order": 73,
+      "tied": 2,
+      "same_order_significant": 36,
+      "reversed_significant": 2,
+      "share": 0.8488372093023255,
+      "leave_one_out": [
+       0.8354430379746836,
+       0.875
+      ],
+      "interval": [
+       0.702694658944659,
+       0.9687580541237114
+      ],
+      "median_gap": 0.023333333333333334
+     }
+    }
+   }
+  }
+ ]
 }

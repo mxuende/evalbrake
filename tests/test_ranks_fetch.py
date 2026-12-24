@@ -304,6 +304,7 @@ def test_save_clusters_and_private_licence(tmp_path: Path, monkeypatch: pytest.M
             {
                 "name": "s",
                 "date": "2025-01-01",
+                "published": None,
                 "passes": [1, 0.5],
                 "tries": [1, 2],
             }

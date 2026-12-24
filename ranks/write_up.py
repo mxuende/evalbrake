@@ -9,6 +9,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 import matplotlib
@@ -28,7 +29,8 @@ def read(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-BOARDS: dict[str, Any] = read(HERE / "results.json")["boards"]
+RESULTS = read(HERE / "results.json")
+BOARDS: dict[str, Any] = RESULTS["boards"]
 CHECK = read(HERE / "crosscheck.json")
 SOURCES = read(HERE / "sources.json")
 DATED = sorted((b for b in BOARDS.values() if b["records"]), key=lambda b: b["items"])
@@ -63,10 +65,19 @@ def total(key: str) -> int:
 
 
 RECORDS, SEPARATED = total("events"), total("separated")
+PUBLIC = [e for b in DATED for e in b["public_history"]["events"]]
+CLEAR = sum(e["verdict"] == "separated" for e in PUBLIC)
+RETEST = RESULTS["retests"][0]["main"]  # SWE-bench Verified, tested again on the rest of Test
+CLOSE = RETEST["not_separated"]
 
 
 def pct(x: float, digits: int = 1) -> str:
     return f"{100 * x:.{digits}f}%"
+
+
+def almost(x: float) -> str:
+    """A percentage that does not round 99.5% up to 100%."""
+    return pct(x, 1 if 0.985 < x < 1 else 0)
 
 
 def short(name: str) -> str:
@@ -106,36 +117,45 @@ def tile(ax: plt.Axes, x: float, y: float, proven: bool) -> None:
 
 
 def figure_records() -> None:
-    longest = max(len(b["records"]["events"]) for b in DATED)
-    pitch, left = 2.0, -8.4
-    width, height = longest + 4.6 - left, pitch * len(DATED) + 4.4
+    longest = max(len(b["public_history"]["events"]) for b in DATED)
+    pitch, left = 1.7, -6.9
+    width, height = longest + 4.4 - left, pitch * len(DATED) + 5.6
     fig, ax = plt.subplots(figsize=(10.4, 10.4 * height / width))
     for row, b in enumerate(DATED):
-        y, events = -pitch * row, b["records"]["events"]
+        y, events = -pitch * row, b["public_history"]["events"]
         ax.text(-0.5, y + 0.02, b["title"], ha="right", va="bottom", fontsize=13)
         ax.text(-0.5, y - 0.06, f"{b['items']:,} tasks", ha="right", va="top", color=MUTED)
         for i, e in enumerate(events):
             tile(ax, i, y, e["verdict"] == "separated")
-        label = f"{b['records']['separated']} of {len(events)}"
+        label = f"{b['public_history']['separated']} of {len(events)}"
         ax.text(len(events) + 0.4, y, label, va="center", fontsize=13, fontweight="semibold")
-    title = f"{RECORDS} new No. 1s. Only {SEPARATED} clearly beat the old one."
-    ax.text(left, 3.6, title, fontsize=21, fontweight="bold", va="center")
-    tile(ax, left - 0.1, 2.0, True)
-    ax.text(left + 1, 2.0, "clearly better than the old No. 1", va="center", fontsize=12)
-    tile(ax, 6, 2.0, False)
-    ax.text(7.1, 2.0, "too close to call on the board's own tasks", va="center", fontsize=12)
+    title = (
+        f"{len(PUBLIC)} new No. 1s: {CLEAR} proven better, {len(PUBLIC) - CLEAR} too close to call"
+    )
+    ax.text(left, 3.2, title, fontsize=20, fontweight="bold", va="center")
+    tile(ax, left - 0.1, 1.75, True)
+    ax.text(left + 0.9, 1.75, "clearly better than the old No. 1", va="center", fontsize=12)
+    tile(ax, 4.2, 1.75, False)
+    ax.text(5.2, 1.75, "too close to call on the board's own tasks", va="center", fontsize=12)
+    foot = (
+        "Too close to call is not wrong. Where close pairs could be tested on "
+        f"{RETEST['retest_items']:,} other tasks,\nthe one ahead stayed ahead in "
+        f"{CLOSE['same_order']} of {CLOSE['pairs']}."
+    )
+    ax.text(left, -pitch * len(DATED) + 0.1, foot, va="top", fontsize=12.5, linespacing=1.4)
     ax.set_xlim(left, left + width)
-    ax.set_ylim(4.4 - height, 4.4)
+    ax.set_ylim(3.9 - height, 3.9)
     ax.set_aspect("equal")
     ax.axis("off")
     save(fig, "records.svg")
 
 
 def figure_history() -> None:
-    boards = [b for b in DATED if len(b["records"]["events"]) > 1]
+    boards = [b for b in DATED if len(b["public_history"]["events"]) > 2]
     fig, axes = plt.subplots(1, len(boards), figsize=(3.3 * len(boards), 3.7), sharey=True)
     for ax, b in zip(axes, boards, strict=True):
-        events, chain = b["records"]["events"], b["records"]["confirmed_chain"]
+        history = b["public_history"]
+        events, chain = history["events"], history["confirmed_chain"]
         days = [date.fromisoformat(chain[0]["date"])]
         scores = [100 * events[0]["old_score"]]
         for e in events:
@@ -215,28 +235,104 @@ def board_table() -> str:
     return table(["Board", "Licence", "Systems", "Excluded", "Items", "Item groups"], rows)
 
 
+def public_table() -> str:
+    rows = []
+    for b in DATED:
+        h = b["public_history"]
+        n = len(h["events"])
+        close = n - h["separated"] - h["practically_equal"]
+        rows.append(
+            [b["title"], f"{b['items']:,}", h["since"], n, f"**{h['separated']}**"]
+            + [str(x) for x in (h["practically_equal"], close, h["confirmed_steps"])]
+        )
+    equal = sum(b["public_history"]["practically_equal"] for b in DATED)
+    rows.append(
+        ["**All**", "", "", len(PUBLIC), f"**{CLEAR}**", equal, len(PUBLIC) - CLEAR - equal, ""]
+    )
+    head = ["Board", "Items", "Counted from", "Records", "Separated", "Practically equal"]
+    return table([*head, "Unresolved", "Confirmed steps"], rows)
+
+
+def counts_table() -> str:
+    live = [b["records"]["since_launch"] for b in DATED]
+    after, clear = sum(x["records"] for x in live), sum(x["separated"] for x in live)
+    rows = [
+        ["Submission dates, everything (fixed in advance)", RECORDS, SEPARATED],
+        ["Submission dates, from each board's launch on", after, clear],
+        ["**Publication dates, from the launch on (headline)**", len(PUBLIC), CLEAR],
+    ]
+    return table(
+        ["How records are counted", "Records", "Separated", "Share"],
+        [[name, n, k, pct(k / n, 0)] for name, n, k in rows],
+    )
+
+
 def record_table() -> str:
     rows = []
     for b in DATED:
         r = b["records"]
         n = len(r["events"])
+        equal = r["practically_equal"]
         rows.append(
-            [
-                b["title"],
-                f"{b['items']:,}",
-                n,
-                f"**{r['separated']}**",
-                r["practically_equal"],
-                n - r["separated"] - r["practically_equal"],
-                r["confirmed_steps"],
-            ]
+            [b["title"], n, r["separated"], equal, n - r["separated"] - equal, r["confirmed_steps"]]
         )
-    equal, steps = total("practically_equal"), total("confirmed_steps")
-    rows.append(
-        ["**All**", "", RECORDS, f"**{SEPARATED}**", equal, RECORDS - SEPARATED - equal, steps]
-    )
-    head = ["Board", "Items", "Records", "Separated", "Practically equal", "Unresolved"]
-    return table([*head, "Confirmed steps"], rows)
+    equal = total("practically_equal")
+    rows.append(["**All**", RECORDS, SEPARATED, equal, RECORDS - SEPARATED - equal, ""])
+    head = ["Board", "Records", "Separated", "Practically equal", "Unresolved", "Confirmed steps"]
+    return table(head, rows)
+
+
+def retest_table() -> str:
+    rows = []
+    for t in RESULTS["retests"]:
+        for group, label in (("separated", "separated"), ("not_separated", "not separated")):
+            g = t["main"][group]
+            loo = " to ".join(almost(x) for x in g["leave_one_out"])
+            interval = " to ".join(almost(x) for x in g["interval"])
+            rows.append(
+                [
+                    f"{t['small']} → {t['large']}",
+                    t["main"]["systems"],
+                    f"{t['main']['retest_items']:,}",
+                    label,
+                    f"**{g['same_order']} of {g['pairs']}** ({almost(g['share'])})",
+                    loo,
+                    interval,
+                    g["same_order_significant"],
+                    g["reversed_significant"],
+                ]
+            )
+    head = ["First → retest", "Systems", "New tasks", "On the small board", "Same order"]
+    head += ["One system left out", "95% interval", "Significant", "Significantly reversed"]
+    return table(head, rows)
+
+
+def retest_sensitivity() -> str:
+    rows = []
+    for t in RESULTS["retests"]:
+        for name, x in t["sensitivity"].items():
+            clear, close = (
+                f"{x[g]['same_order']} of {x[g]['pairs']}" for g in ("separated", "not_separated")
+            )
+            rows.append([f"{t['small']} → {t['large']}", name, x["systems"], clear, close])
+    head = ["First → retest", "Choice", "Systems", "Separated: same order"]
+    return table([*head, "Not separated: same order"], rows)
+
+
+def close_pairs_table() -> str:
+    rows = [
+        [
+            short(r["higher"]),
+            short(r["lower"]),
+            f"{100 * r['gap']:+.1f}",
+            p_value(r["p"]),
+            f"{100 * r['retest_gap']:+.1f}",
+            p_value(r["retest_p"]),
+        ]
+        for r in RETEST["close_pairs"]
+    ]
+    head = ["Ahead on Verified", "Behind", "Gap, pts", "p", "Gap on new tasks, pts"]
+    return table([*head, "p on new tasks"], rows)
 
 
 def robustness_table() -> str:
@@ -303,9 +399,9 @@ def appendix_records() -> str:
                 p_value(e["p"]),
                 e["verdict"],
             ]
-            for e in b["records"]["events"]
+            for e in b["public_history"]["events"]
         ]
-        head = ["Date", "New leader", "Score, %", "90% interval, pts", "p", "Verdict"]
+        head = ["Public since", "New leader", "Score, %", "90% interval, pts", "p", "Verdict"]
         parts.append(f"### {b['title']}\n\n{table(head, rows)}")
     return "\n\n".join(parts)
 
@@ -336,15 +432,11 @@ def deviations() -> str:
 def report() -> str:
     verified, test = BOARDS["swebench-verified"], BOARDS["swebench-test"]
     terminal, mmlu = BOARDS["terminal-bench"], BOARDS["mmlu-pro"]
-    vr, tr = verified["records"], terminal["records"]
+    vr = verified["records"]
     launch, noise = vr["since_launch"], terminal["rerun_noise"]
-    chain = vr["confirmed_chain"]
     systems = sum(b["systems"] for b in BOARDS.values())
-    neighbours = sum(b["ranking"]["neighbours"] for b in EVERY)
-    apart = sum(b["ranking"]["neighbours_separated"] for b in EVERY)
     errors = [b["ranking"]["simultaneous_error"] for b in EVERY]
     clustered = [b["records"] for b in DATED if "separated_clustered" in b["records"]]
-    test_records = len(test["records"]["events"])
     fallback = [b["title"] for b in EVERY if not b["ranking"]["method"].startswith("max-T")]
     guard = (
         f"It failed on {len(fallback)} of {len(EVERY)} boards ({', '.join(fallback)}), so exact tests with Holm are "
@@ -355,35 +447,61 @@ def report() -> str:
     booted = [k for k, b in BOARDS.items() if b["title"] not in fallback]
     same = sum(CHECK["boards"][k]["same_ranges"] for k in booted)
     compared = sum(BOARDS[k]["systems"] for k in booted)
+    in_2025 = [e for e in vr["events"] if e["date"].startswith("2025")]
+    gaps = [e["gap"] for e in PUBLIC if e["verdict"] != "separated"]
+    record_gap = 100 * median(gaps)
+    pairs = {(p["higher"], p["lower"]) for p in RETEST["close_pairs"]}
+    open_records = [e for e in verified["public_history"]["events"] if e["verdict"] != "separated"]
+    direct = sum((e["new"], e["old"]) in pairs for e in open_records)
+    lite, other = (t["main"]["not_separated"] for t in RESULTS["retests"][1:])
+    clear = [t["main"]["separated"] for t in RESULTS["retests"]]
     return f"""<!-- Generated by ranks/write_up.py from ranks/results.json. Do not edit. -->
 # How much of an AI leaderboard ranking is real?
 
 **Summary.** We took the public per-item results of {len(BOARDS)} AI benchmarks ({systems} entries) and asked what
-their rankings can support. On the {len(DATED)} boards with submission dates, the top score was beaten
-{RECORDS} times. In {SEPARATED} cases ({pct(SEPARATED / RECORDS, 0)}) the new leader is statistically separated from the one it
-replaced. In the other {RECORDS - SEPARATED} the board's own tasks cannot tell the two apart. Progress over
-longer stretches is real: on SWE-bench Verified, {vr["confirmed_steps"]} successive steps, each separated from the last,
-lead from {pct(chain[0]["score"])} to {pct(chain[-1]["score"])}. Of {neighbours} pairs of neighbours across all rankings, {apart} are separated.
+their rankings can support. On the {len(DATED)} boards with dates, a new best result was published {len(PUBLIC)} times after the board was
+launched. In {CLEAR} cases ({pct(CLEAR / len(PUBLIC), 0)}) the new leader is statistically separated from the one it replaced; in the other
+{len(PUBLIC) - CLEAR} the board's own tasks cannot tell the two apart.
 
-![Every record on five leaderboards, marked by whether it is separated from the previous one](img/records.svg)
+That is a statement about evidence, not about who is better. Where systems on SWE-bench Verified had also been run on
+{RETEST["retest_items"]:,} other tasks, the order held for {RETEST["separated"]["same_order"]} of {RETEST["separated"]["pairs"]} separated pairs, and still for {CLOSE["same_order"]} of {CLOSE["pairs"]} pairs that were not
+separated. So a small lead usually points the right way, but it is weak evidence taken alone. The retest covers few and mostly older
+systems.
 
-"Not separated" means the benchmark cannot tell. It does not mean the systems are equally good.
+![Every public record on five leaderboards, marked by whether it is separated from the previous one](img/records.svg)
 
 ## 1. Question and prior work
 
-Uncertainty in leaderboard ranks is well studied. We build on it and do not claim it as ours:
+When a record is broken, do the published results separate the new leader from the old one? And if they do not, is the new
+leader still ahead on other tasks?
 
-| Work | What it does |
+**An earlier version of this report said that we had found no previous count over time. That was wrong.** The studies below
+came first. We read their texts, except Zobel (1998), which we know from the account in Sanderson and Zobel (2005).
+
+| Records and top ranks over time | What they did | How ours differs |
+|---|---|---|
+| [Card et al. 2020](https://arxiv.org/abs/2010.06595), appendix D | Took 143 SQuAD 2.0 submissions in time order against the best before them. 19 had enough power judging by validation data, and 14 of those were significantly better on the test data; so were 3 of the other 124. | They ask how large a test set must be, which we do not. One board of 2020; ours are five agent boards. |
+| [Lin et al. 2021](https://arxiv.org/abs/2102.12887) | Tested the ten successive leaders of MS MARCO document ranking. Each was compared with the *first* one, and the last two with each other. Not significant until the fifth. | We compare every leader with the one it replaced. They study how the metric itself hides differences, which we do not. |
+| [Xu et al. 2026](https://arxiv.org/abs/2611.22227), "SOTA or Luck?" | Found that SWE-bench Verified's top score rose 13 times in 2025 and that 7 rises were smaller than the estimated selection bias. Rank intervals and tiers for 14 benchmarks. | They correct scores for the winner's curse, which we do not. They do not test each new leader against the old one. By submission date we also count {len(in_2025)} rises in 2025. |
+| [Dong et al. 2026](https://arxiv.org/abs/2611.13541) | Tiers in the top ten of SWE-bench Verified over time: three in September 2024, one or two since March 2025. | They track the top ten, we track the leader. They also study wrong verdicts of the tests, which we do not. |
+
+| Repeating a comparison on other items | What they did |
+|---|---|
+| Zobel 1998, in [Sanderson and Zobel 2005](https://doi.org/10.1145/1076034.1076064) | Compared 61 search systems on 25 topics and again on 25 others. Pairs that were significant by a t-test kept their order in 97% to 98% of cases. The later paper repeats this at several sizes. |
+| [Recht et al. 2019](https://arxiv.org/abs/1902.10811) | Built new test sets for ImageNet and CIFAR-10. Accuracy fell, the order of models was almost exactly preserved. |
+
+| Uncertainty of one ranking | What it does |
 |---|---|
 | [Neuhof and Benjamini, 2606.08679](https://arxiv.org/abs/2606.08679) and [2607.16259](https://arxiv.org/abs/2607.16259) | confidence intervals for leaderboard ranks |
 | [Khosravi and Huo, 2609.32211](https://arxiv.org/abs/2609.32211); [Gao et al., 2609.32248](https://arxiv.org/abs/2609.32248) | anytime-valid versions |
 | [Kotawala, 2605.30315](https://arxiv.org/abs/2605.30315) | paired resolution diagnostics |
 | [Position paper, 2605.17273](https://arxiv.org/abs/2605.17273) | assumptions behind top-model claims, ten boards |
 | [SWE-bench audit, 2609.17394](https://arxiv.org/abs/2609.17394) | neighbouring ranks: 0 of 29 separated on Verified, 14 of 23 on Test |
+| [Yarlagadda, blog post](https://dev.to/lokesh_yarlagadda_014ce3d/i-ran-an-exact-paired-test-on-27-public-leaderboards-84-of-adjacent-ranks-cant-be-told-apart-4e6g) | exact tests for neighbours on 27 boards: 854 of 1,016 not separated |
 
-All of these look at a ranking at one moment. We found no earlier count of what happens over time:
-**when a record is broken, do the published results separate the new leader from the old one?** Our search was a
-handful of queries, not a systematic review.
+**What is left for us** is an application, not a method: every public record on five current agent boards tested against the one it
+replaced, in the order in which entries really became public, and a check of the close calls on tasks the small board does not
+contain. Our search was a few dozen queries, not a systematic review, and it has missed relevant work once already.
 
 ## 2. Data
 
@@ -401,7 +519,7 @@ rank ranges only.
 The [protocol](../ranks/PROTOCOL.md) was committed before the scores were analysed, except for SWE-bench Verified,
 whose scores we already knew. The git history is the only evidence of that.
 
-**Records.** Walk through the submission dates. The best entry of a day breaks the record if it scores strictly
+**Records.** Walk through the dates. The best entry of a day breaks the record if it scores strictly
 above everything earlier. Compare it with the entry it replaced, item by item:
 
 - *separated*: exact one-sided paired test, p < 0.05 (McNemar for pass/fail, sign-flip otherwise);
@@ -422,22 +540,43 @@ set in advance was 7%. {guard}
 tier's leader. Members of one tier are not thereby equal, and the last member of a tier need not differ from
 the first of the next.
 
+**Public history.** An entry counts from the day it was committed to the board's public repository, and a record counts only once the
+board itself was public. This was added after the first results were known (deviation 8).
+
+**Retest.** SWE-bench Verified (500 tasks) and Lite (300) are subsets of SWE-bench Test (2,294). For systems on both, we repeat each
+comparison on the Test tasks that the small board does not contain. Also added later, and not blind (deviation 9).
+
 ## 4. Records
+
+{public_table()}
+
+- **More items, firmer records.** Terminal-Bench ({terminal["items"]} tasks) separates {terminal["public_history"]["separated"]} of {len(terminal["public_history"]["events"])}. SWE-bench Test
+  ({test["items"]:,} tasks) separates {test["public_history"]["separated"]} of {len(test["public_history"]["events"])}. This is a pattern across few boards, which differ in more than size.
+- **Progress is real.** Where a single record proves little, several together do: the blue points in the figure below are steps that are
+  each clearly above the last.
+
+![Public record history with confirmed steps](img/record-history.svg)
+
+### Why the headline is not the number we fixed in advance
+
+{counts_table()}
+
+The protocol counted by submission date. That includes events nobody could have seen. SWE-bench Verified was announced on
+{launch["date"]} and earlier entries were filled in. Several entries were submitted early but published after a better one. On
+Terminal-Bench, the first "leader" in the data had 42.7%, while an [archived copy](https://web.archive.org/web/20260111075016/https://www.tbench.ai/leaderboard/terminal-bench/2.0) of the website
+shows it at rank 34 and 64.9% at the top: the website also ranks entries without public per-task results. That event was the only separated
+record of that board. The share of separated records is about the same under all three counts.
+
+As a check, we read the history of the SWE-bench website itself. Every leader it displayed from the launch on is among ours. It is updated in batches and
+skipped some leaders that the repository had for a few days.
+
+### The count fixed in advance
 
 {record_table()}
 
-- **More items, firmer records.** Terminal-Bench ({terminal["items"]} tasks) separates {tr["separated"]} of {len(tr["events"])}. SWE-bench Test
-  ({test["items"]:,} tasks) separates {test["records"]["separated"]} of {test_records}. This is a pattern across few boards, which differ in more than size.
-- **Progress is real.** Where a single record proves little, several together do. Blue points below are the
-  confirmed steps.
-- **Before launch.** SWE-bench Verified was announced on {launch["date"]}, and earlier entries were filled in from older
-  runs. From that date on, {launch["separated"]} of {launch["records"]} records are separated.
-
-![Record history with confirmed steps](img/record-history.svg)
-
 ### Do the choices matter?
 
-Separated records under other choices:
+Separated records under other choices, by submission date:
 
 {robustness_table()}
 
@@ -446,7 +585,38 @@ With few repositories that test is itself approximate, and it can come out above
 No choice separates more than half of the records: two-sided gives {total("separated_two_sided")} of {RECORDS}, Holm within each board
 {total("separated_holm")}. On the {len(clustered)} boards with repositories, clustering gives {sum(r["separated_clustered"] for r in clustered)} instead of {sum(r["separated"] for r in clustered)}.
 
-## 5. Rank ranges and tiers
+## 5. Retest: do close calls hold up?
+
+{retest_table()}
+
+"Significant" counts pairs in which the same system is again ahead with p < 0.05 on the new tasks.
+
+- **Separated pairs held up almost without exception**: {sum(g["same_order"] for g in clear)} of {sum(g["pairs"] for g in clear)} over the three comparisons.
+- **Pairs that were not separated mostly held up too**, in {pct(min(CLOSE["share"], lite["share"], other["share"]), 0)} to {pct(max(CLOSE["share"], lite["share"], other["share"]), 0)} of cases, clearly less often. On the larger set,
+  {CLOSE["same_order_significant"]} of the {CLOSE["pairs"]} Verified pairs become significant in the same direction and {CLOSE["reversed_significant"]} in the opposite one. For those, "not
+  separated" meant too few tasks, not too little difference.
+- **Small leads can also be wrong.** On Lite against Verified, {other["reversed_significant"]} pairs are significantly reversed.
+
+How far this goes:
+
+- **Few systems.** The {CLOSE["pairs"]} close pairs share {RETEST["systems"]} systems and are not independent. The 95% interval from resampling systems is
+  {pct(CLOSE["interval"][0], 0)} to {pct(CLOSE["interval"][1], 0)}, and for Lite against Test it includes 50%. The direction is likely, the percentage is not precise.
+- **Not the same systems as the records.** Most are from 2023 and 2024, some with scores below 5%. The gaps are similar: {100 * CLOSE["median_gap"]:.1f} points
+  (median) for these pairs, {record_gap:.1f} for unseparated public records. But a record holder is picked *because* its score was the highest so
+  far, which favours luck, and pairs here are not picked that way. Records may hold up less often. Only {direct} of the {len(open_records)} unseparated public
+  records on Verified could be retested directly (honeycomb over Amazon Q, 2024): it held up, significantly.
+- **Different difficulty.** Verified was filtered by people for clear, solvable tasks; the rest of Test was not, and scores there are lower. A
+  changed order can reflect that instead of chance.
+- **Different runs.** Some systems have uploads that disagree on tasks both boards share, so they come from separate runs. "Same run only" below
+  drops systems with less than 95% agreement.
+
+{retest_sensitivity()}
+
+The close pairs on SWE-bench Verified:
+
+{close_pairs_table()}
+
+## 6. Rank ranges and tiers
 
 {ranking_table()}
 
@@ -474,13 +644,15 @@ moves the score by about {100 * noise["median_rerun_sd"]:.1f} points (one standa
 {100 * noise["median_total_sd"]:.1f} points. Rerunning alone therefore accounts for {pct(noise["median_rerun_share"], 0)} of the variance; the rest needs more tasks,
 not more runs.
 
-## 6. Independent recomputation
+## 7. Independent recomputation
 
 [crosscheck.py](../ranks/crosscheck.py) repeats the work without sharing code, without numpy and without a bootstrap, using
 exact integer arithmetic. It found {len(CHECK["mismatches"]) or "no"} mismatches in:
 
 - {CHECK["published_totals_checked"]} totals that ARC Prize and Multi-SWE-bench publish themselves;
-- all {RECORDS} records, their p-values and verdicts, and all confirmed steps;
+- all {RECORDS} records by submission date, their p-values and verdicts, and all confirmed steps;
+- the public history: {len(PUBLIC)} records, {CLEAR} separated, and its confirmed steps;
+- all retest counts, with the matching of systems written a second time;
 - the scores of all {systems} entries and the number of possible leaders under exact tests with Holm.
 
 On the {len(booted)} boards that use the bootstrap, the exact method is a different test and rank ranges need not coincide. They are
@@ -489,26 +661,28 @@ identical for {same} of {compared} entries and overlap for all of them.
 The cross-check earned its keep. In the first full run it disagreed with ARC Prize on two totals, and following that up led to a
 wrong rule for unanswered inputs and an outdated data file (deviations 3 and 6).
 
-## 7. Limits
+## 8. Limits
 
 - **Only sampling of items is measured**: would the order survive a fresh set of similar tasks? Contamination,
   cheating, cost and usefulness are outside this study.
-- **Not separated is not equal.** Only {total("practically_equal")} of {RECORDS} records are shown to be practically equal.
-- **A lenient test can still be wrong.** With {RECORDS} tests at 5%, a few separated records may be chance.
+- **Not separated is neither equal nor wrong.** Only {total("practically_equal")} of {RECORDS} records are shown to be practically equal, and in section 5
+  most small leads pointed the right way.
+- **A lenient test can still be wrong.** With {len(PUBLIC)} tests at 5%, a few separated records may be chance.
 - **Leaders are selected.** The top of a list is partly luck, which favours the new leader and is not corrected here.
-- **Records depend on dates.** Dates come from folder names and last trials, not from the day a result was made
-  public. Withdrawn entries are invisible.
+- **The public history has gaps.** Entries in the oldest commit of the SWE-bench repository (October 2024) keep their submission
+  date. Withdrawn entries are invisible. The Terminal-Bench website also ranked entries without per-task data after February 2026, such as
+  Codex CLI with GPT-5.5 at 82.0% in April, so some of its real leaders are missing here.
 - **Entries are not independent.** Many share a model or scaffold. That affects how far the count generalises,
   not the paired tests.
 - **One run per entry** on every board except Terminal-Bench, so run-to-run noise is part of each result.
 - **{len(DATED)} dated boards, all about coding or terminal work.** They were chosen because they publish per-item results,
   which most boards do not.
 
-## 8. Deviations from the protocol
+## 9. Deviations from the protocol
 
 {deviations()}
 
-## 9. Reproduce
+## 10. Reproduce
 
 ```
 uv sync
@@ -519,7 +693,7 @@ This downloads the pinned sources (several GB of traffic, mostly ARC and Termina
 analysis and the cross-check, and regenerates this page, its figures and the numbers in the README. It stops at any mismatch. A
 [weekly workflow](../.github/workflows/update-ranks.yml) does the same with current data and opens a pull request.
 
-## Appendix A. Every record
+## Appendix A. Every record in the public history
 
 {appendix_records()}
 
@@ -530,23 +704,38 @@ analysis and the cross-check, and regenerates this page, its figures and the num
 
 
 def readme_parts() -> dict[str, str]:
-    alt = f"{RECORDS} new No. 1s on AI leaderboards, {SEPARATED} clearly better than the one before"
+    unclear = len(PUBLIC) - CLEAR
+    alt = f"{len(PUBLIC)} new No. 1s on AI leaderboards: {CLEAR} proven better, {unclear} too close to call"
     first = f"""![{alt}](docs/img/records.svg)
 
-**On five public AI leaderboards, the top spot changed hands {RECORDS} times. In {RECORDS - SEPARATED} of those, the board's own results
-cannot tell the new leader from the old one.**"""
+**On five public AI leaderboards, a new best result was published {len(PUBLIC)} times. In {unclear} of those, the board's own tasks are too few to prove
+it better than the old one. Unproven does not mean wrong: in a small check, close pairs of systems were compared again on
+{RETEST["retest_items"]:,} other tasks, and the one ahead stayed ahead in {CLOSE["same_order"]} of {CLOSE["pairs"]}.**"""
     rows = [
         [
             b["title"],
             f"{b['items']:,}",
-            len(b["records"]["events"]),
-            f"**{b['records']['separated']}**",
-            b["records"]["confirmed_steps"],
+            len(b["public_history"]["events"]),
+            f"**{b['public_history']['separated']}**",
+            b["public_history"]["confirmed_steps"],
         ]
         for b in DATED
     ]
     head = ["Leaderboard", "Tasks", "New No. 1s", "Clearly better than the last", "Confirmed steps"]
-    return {"ranks": first, "table": table(head, rows)}
+    again = RESULTS["retests"]
+    held = [
+        [
+            f"{t['small']}, on {t['main']['retest_items']:,} other tasks of {t['large']}",
+            t["main"]["systems"],
+        ]
+        + [
+            f"{t['main'][g]['same_order']} of {t['main'][g]['pairs']}"
+            for g in ("separated", "not_separated")
+        ]
+        for t in again
+    ]
+    title = ["Same order on new tasks", "Systems", "Clear differences", "Close calls"]
+    return {"ranks": first, "table": table(head, rows), "retest": table(title, held)}
 
 
 def update_readme() -> None:

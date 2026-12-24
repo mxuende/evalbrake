@@ -3,13 +3,15 @@
     uv run python ranks/crosscheck.py
 
 Shares nothing with analyze.py except the input matrices. All tests here are exact and use integer
-arithmetic: no floating-point p-values, no bootstrap, no numpy. Three things are checked:
+arithmetic: no floating-point p-values, no bootstrap, no numpy. Five things are checked:
 
 1. the matrices against totals the boards publish themselves;
 2. every record, its p-value and verdict, and the confirmed steps;
 3. the rank ranges, against exact tests with Holm. The study's primary method is a bootstrap, so
    here the two may differ; the size of the disagreement is reported, and it is an error only if
-   the exact method separates pairs that contradict the primary one in direction.
+   the exact method separates pairs that contradict the primary one in direction;
+4. the public history, and its leaders against those the website of SWE-bench displayed;
+5. the retests on other tasks.
 
 Writes the outcome to ranks/crosscheck.json and exits 1 on any mismatch.
 """
@@ -18,6 +20,8 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
+from datetime import date
 from fractions import Fraction
 from functools import cache
 from itertools import groupby
@@ -136,10 +140,106 @@ def published_totals() -> tuple[int, list[str]]:
     return checked, problems
 
 
+def check_public_history(boards: dict[str, dict], study: dict) -> list[str]:
+    """Replay publication day by day, keeping the best entry seen so far."""
+    problems = []
+    shown = json.loads((HERE / "displayed_leaders.json").read_text(encoding="utf-8"))
+    for key, claimed in study["boards"].items():
+        history = claimed["public_history"]
+        if not history:
+            continue
+        names, _, rows = load(boards[key]["path"])
+        public = [s["published"] or s["date"] for s in boards[key]["body"]["systems"]]
+        found = [e for e in records(names, public, rows) if public[e[0]] >= history["since"]]
+        if [(names[a], names[b]) for a, b in found] != [
+            (e["new"], e["old"]) for e in history["events"]
+        ]:
+            problems.append(f"{key}: different public history")
+        separated = sum(one_sided(rows[a], rows[b]) < LEVEL for a, b in found)
+        if separated != history["separated"]:
+            problems.append(f"{key}: {separated} public records separated")
+        steps, last = 0, found[0][1]
+        for challenger, _ in found:
+            if one_sided(rows[challenger], rows[last]) < LEVEL:
+                steps, last = steps + 1, challenger
+        if steps != history["confirmed_steps"]:
+            problems.append(f"{key}: {steps} public confirmed steps")
+        displayed = shown.get(key.removeprefix("swebench-")) if "swebench" in key else None
+        note = ""
+        if displayed:
+            total = dict(zip(names, map(sum, rows), strict=True))
+            ours = {total[names[i]] for pair in found for i in pair}
+            seen = {d["entry"] for d in displayed if d["day"] >= history["since"]}
+            extra = sorted(e for e in seen if total.get(e) not in ours)
+            if extra:
+                problems.append(f"{key}: the website displayed other leaders: {extra}")
+            note = f"; all {len(seen)} leaders displayed by the website are among ours"
+        print(f"{claimed['title']}: public history {len(found)}, {separated} separated{note}")
+    return problems
+
+
+def plain(name: str) -> tuple[str, int]:
+    """Name without its date, and the date as a day count."""
+    year, month, day = int(name[:4]), int(name[4:6]), int(name[6:8])
+    return name[9:].lower(), date(year, month, day).toordinal()
+
+
+def check_retests(boards: dict[str, dict], study: dict) -> list[str]:
+    problems = []
+    for claimed in study["retests"]:
+        by_title = {b["body"]["title"]: b for b in boards.values()}
+        small, large = claimed["small"], claimed["large"]
+        names, _, rows = load(by_title[small]["path"])
+        others, _, more = load(by_title[large]["path"])
+        old = set(by_title[small]["body"]["items"])
+        where = [k for k, i in enumerate(by_title[large]["body"]["items"]) if i not in old]
+        # Closest dates first; every entry is used once.
+        options = sorted(
+            (abs(plain(a)[1] - plain(b)[1]), i, j)
+            for i, a in enumerate(names)
+            for j, b in enumerate(others)
+            if plain(a)[0] == plain(b)[0]
+        )
+        match: dict[int, int] = {}
+        for _, i, j in options:
+            if i not in match and j not in match.values():
+                match[i] = j
+        tally: Counter[str] = Counter()
+        for a in match:
+            for b in match:
+                if sum(rows[a]) <= sum(rows[b]):
+                    continue
+                group = "separated" if one_sided(rows[a], rows[b]) < LEVEL else "not_separated"
+                x, y = ([more[match[s]][k] for k in where] for s in (a, b))
+                tally[f"{group} pairs"] += 1
+                tally[f"{group} same_order"] += sum(x) > sum(y)
+                tally[f"{group} same_order_significant"] += one_sided(x, y) < LEVEL
+                tally[f"{group} reversed_significant"] += one_sided(y, x) < LEVEL
+        main = claimed["main"]
+        if len(match) != main["systems"] or len(where) != main["retest_items"]:
+            problems.append(f"retest {small}: {len(match)} systems, {len(where)} items")
+        for name, count in tally.items():
+            group, field = name.split()
+            if main[group][field] != count:
+                problems.append(f"retest {small}: {name} = {count}")
+        print(
+            f"retest {small} on {large}: {len(match)} systems; order kept in "
+            f"{tally['separated same_order']} of {tally['separated pairs']} separated pairs, "
+            f"{tally['not_separated same_order']} of {tally['not_separated pairs']} others"
+        )
+    return problems
+
+
 def main() -> int:
-    study = json.loads((HERE / "results.json").read_text(encoding="utf-8"))["boards"]
+    everything = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    study = everything["boards"]
     totals, problems = published_totals() if (HERE / ".cache").exists() else (0, [])
     boards = {}
+    files = {
+        path.stem: {"path": path, "body": json.loads(path.read_text(encoding="utf-8"))}
+        for path in (HERE / "data").rglob("*.json")
+    }
+    problems += check_public_history(files, everything) + check_retests(files, everything)
     for path in sorted((HERE / "data").rglob("*.json")):
         names, dates, rows = load(path)
         claimed = study[path.stem]

@@ -36,6 +36,7 @@ class System:
     passes: list[float]
     tries: list[int]
     date: str | None = None
+    published: str | None = None  #: day it appeared in the public repository, if known
 
 
 @dataclass
@@ -83,6 +84,74 @@ def checkout(name: str, source: dict[str, Any]) -> Path:
                 raise
     (where / ".done").write_text(commit)
     return where
+
+
+def history(name: str, source: dict[str, Any]) -> Path:
+    """The commit history of a source, without any file contents."""
+    where, commit = CACHE / "history" / name, source["commit"]
+    if not where.exists():
+        where.mkdir(parents=True)
+        git("init", "-q", "--bare", cwd=where)
+        git("remote", "add", "origin", source["url"], cwd=where)
+        git("config", "remote.origin.promisor", "true", cwd=where)
+        git("config", "remote.origin.partialclonefilter", "blob:none", cwd=where)
+    git("fetch", "-q", "--filter=blob:none", "origin", commit, cwd=where)
+    return where
+
+
+def publication_days(repo: Path, commit: str, depth: int) -> dict[str, str]:
+    """When each folder ``depth`` levels down was first committed.
+
+    Folders in the oldest commit are left out: they may have been public for longer.
+    """
+    log = git(
+        *("log", "--reverse", "--no-renames", "--root", "--diff-filter=A", "--name-only"),
+        *("--format=@%cI", commit),
+        cwd=repo,
+    )
+    days: dict[str, str] = {}
+    day, commits = "", 0
+    for line in log.splitlines():
+        if line.startswith("@"):
+            day, commits = line[1:11], commits + 1
+        elif line.count("/") >= depth:
+            days.setdefault("/".join(line.split("/")[:depth]), day if commits > 1 else "")
+    return {folder: day for folder, day in days.items() if day}
+
+
+def add_publication_days(board: Board, days: dict[str, str]) -> None:
+    split = board.name.removeprefix("swebench-") if board.source == "swebench" else ""
+    for system in board.systems:
+        found = [d for f, d in days.items() if f.endswith("/" + system.name) and split in f]
+        # Multi-SWE-bench has one folder per language; the entry is complete with the last one.
+        system.published = max(found, default=None)
+
+
+def displayed_leaders(repo: Path, commit: str) -> dict[str, list[dict[str, str]]]:
+    """Who swebench.com showed at the top, from the history of the website's own data file."""
+    leaders: dict[str, list[dict[str, str]]] = {"verified": [], "lite": [], "test": []}
+    for path in ("template/data.json", "data/leaderboards.json"):
+        for line in git(
+            "log", "--reverse", "--format=%H %cI", commit, "--", path, cwd=repo
+        ).splitlines():
+            version, day = line.split()
+            try:
+                body = json.loads(git("show", f"{version}:{path}", cwd=repo))
+            except (SystemExit, json.JSONDecodeError):
+                continue  # the commit that deleted the file, or a broken one
+            boards = body.get("leaderboards", body) if isinstance(body, dict) else body
+            if isinstance(boards, dict):
+                boards = [{"name": k, "results": v} for k, v in boards.items()]
+            for board in boards:
+                shown = leaders.get(str(board.get("name")).lower())
+                rows = [r for r in board.get("results") or [] if r.get("folder")]
+                rows = [r for r in rows if 0 < float(r.get("resolved") or 0) <= 100]
+                if shown is None or not rows:
+                    continue
+                top = max(rows, key=lambda r: float(r["resolved"]))
+                if not shown or shown[-1]["entry"] != top["folder"]:
+                    shown.append({"day": day[:10], "entry": top["folder"]})
+    return leaders
 
 
 def read(path: Path) -> Any:
@@ -331,6 +400,7 @@ def save(board: Board, source: dict[str, Any]) -> None:
             {
                 "name": s.name,
                 "date": s.date,
+                "published": s.published,
                 "passes": [number(p) for p in s.passes],
                 "tries": s.tries[0] if len(set(s.tries)) == 1 else s.tries,
             }
@@ -358,7 +428,7 @@ def main() -> None:
     if args.update:
         for source in [
             *sources.values(),
-            *(s["answers"] for s in sources.values() if "answers" in s),
+            *(s[part] for s in sources.values() for part in ("answers", "site") if part in s),
         ]:
             source["commit"] = git("ls-remote", source["url"], "HEAD").split()[0]
         text = json.dumps(sources, indent=2, ensure_ascii=False)
@@ -366,8 +436,18 @@ def main() -> None:
     for name, source in sources.items():
         if "answers" in source:
             checkout(f"{name}-answers", source["answers"])
+        days = {}
+        if "entry_depth" in source:
+            repo = history(name, source)
+            days = publication_days(repo, source["commit"], source["entry_depth"])
         for board in READERS[name](checkout(name, source)):
+            add_publication_days(board, days)
             save(board, source)
+        if "site" in source:
+            site = history(f"{name}-site", source["site"])
+            shown = displayed_leaders(site, source["site"]["commit"])
+            text = json.dumps(shown, indent=1) + "\n"
+            (HERE / "displayed_leaders.json").write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

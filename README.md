@@ -1,14 +1,15 @@
 # evalbrake: is that AI score difference real?
 
 <!-- ranks:start -->
-![70 new No. 1s on AI leaderboards, 25 clearly better than the one before](docs/img/records.svg)
+![56 new No. 1s on AI leaderboards: 21 proven better, 35 too close to call](docs/img/records.svg)
 
-**On five public AI leaderboards, the top spot changed hands 70 times. In 45 of those, the board's own results
-cannot tell the new leader from the old one.**
+**On five public AI leaderboards, a new best result was published 56 times. In 35 of those, the board's own tasks are too few to prove
+it better than the old one. Unproven does not mean wrong: in a small check, close pairs of systems were compared again on
+1,794 other tasks, and the one ahead stayed ahead in 17 of 20.**
 <!-- ranks:end -->
 
-That does not make the two equal, and it does not mean there is no progress: over longer stretches the gains are clear.
-It means one new record, taken alone, often proves little. [Method, results and limits](#the-leaderboard-study) are below.
+One new record, taken alone, is weak evidence. Several together are not: over longer stretches the progress is clear.
+[Method, results and limits](#the-leaderboard-study) are below.
 
 The same question comes up whenever you change a prompt or a model and the eval score moves. This repository also holds
 the tool built for that: **evalbrake** compares two versions case by case and stops paying as soon as the answer is proven.
@@ -104,31 +105,52 @@ every case from the 20th on. A [second implementation](studies/verify.py) with a
 
 ## The leaderboard study
 
-**Question.** When a benchmark record is broken, do the published results separate the new leader from the old one?
+**Question.** When a leaderboard record is broken, do the published results separate the new leader from the old one? If not, is the new
+leader still ahead on other tasks?
 
 **Method.** We used public results for every single task and compared each new leader with the one it replaced on the same tasks, with an
-exact test. The [protocol](ranks/PROTOCOL.md) was committed before the analysis (the scores of SWE-bench Verified were already known);
-later changes are listed in it. The test is lenient
-towards the boards.
+exact test that is lenient towards the boards. Entries count from the day they became public. The [protocol](ranks/PROTOCOL.md) was
+committed before the first analysis (the scores of SWE-bench Verified were already known). Counting by publication date and the retest were
+added later and are listed there as deviations.
 
 <!-- table:start -->
 | Leaderboard | Tasks | New No. 1s | Clearly better than the last | Confirmed steps |
 | --- | --- | --- | --- | --- |
-| Terminal-Bench 2.0 | 89 | 11 | **1** | 4 |
-| SWE-bench Lite | 300 | 15 | **6** | 8 |
-| SWE-bench Verified | 500 | 30 | **7** | 12 |
-| Multi-SWE-bench | 1,632 | 1 | **1** | 1 |
+| Terminal-Bench 2.0 | 89 | 7 | **0** | 3 |
+| SWE-bench Lite | 300 | 15 | **5** | 8 |
+| SWE-bench Verified | 500 | 19 | **5** | 7 |
+| Multi-SWE-bench | 1,632 | 2 | **1** | 1 |
 | SWE-bench Test | 2,294 | 13 | **10** | 10 |
 <!-- table:end -->
 
 *Confirmed steps* are records clearly above the previous confirmed one: small gains that add up to real progress.
 
-Eight boards also get [rank ranges and tiers](docs/leaderboard-report.md#5-rank-ranges-and-tiers): how high and how low each system could really
+SWE-bench Verified and Lite are small parts of larger task sets. For systems that ran on both, we repeated the comparison on the tasks the small
+board does not contain:
+
+<!-- retest:start -->
+| Same order on new tasks | Systems | Clear differences | Close calls |
+| --- | --- | --- | --- |
+| SWE-bench Verified, on 1,794 other tasks of SWE-bench Test | 22 | 210 of 211 | 17 of 20 |
+| SWE-bench Lite, on 1,994 other tasks of SWE-bench Test | 17 | 113 of 114 | 18 of 22 |
+| SWE-bench Lite, on 407 other tasks of SWE-bench Verified | 34 | 486 of 487 | 61 of 74 |
+<!-- retest:end -->
+
+Eight boards also get [rank ranges and tiers](docs/leaderboard-report.md#6-rank-ranges-and-tiers): how high and how low each system could really
 stand.
 
-**Limits.** Three of the five boards belong to the SWE-bench family and share tasks. All five are about coding or terminal work. The study
-measures luck in the choice of tasks, not contamination or usefulness. Rank uncertainty itself is
-[well studied](docs/leaderboard-report.md#1-question-and-prior-work); we found no earlier count over time, after a limited search.
+**What was known before.** Others tested successive leaders on [SQuAD 2.0](https://arxiv.org/abs/2010.06595) (2020) and
+[MS MARCO](https://arxiv.org/abs/2102.12887) (2021), compared the 2025 rises on SWE-bench Verified with
+[selection bias](https://arxiv.org/abs/2611.22227) (2026), and repeated comparisons on new items as early as 1998. Our methods are not new. We add
+five current agent boards, real publication order, and the retest of close calls. [What each study did, and what we did
+not do](docs/leaderboard-report.md#1-question-and-prior-work).
+
+**Limits.** The retest has few, mostly older systems, and its pairs overlap, so the percentages are rough. Record holders are picked for
+their high score, so their leads may hold up less often. Three of the five boards belong to the SWE-bench family and share tasks. All five are about
+coding or terminal work. The study measures luck in the choice of tasks, not contamination or usefulness.
+
+The count fixed in the protocol, by submission date, was 70 records with 25 separated. It includes entries that were filled in later and
+never led in public, so [the report explains](docs/leaderboard-report.md#why-the-headline-is-not-the-number-we-fixed-in-advance) why it is not the headline.
 
 **Read on.** [Full report](docs/leaderboard-report.md) · [Protocol](ranks/PROTOCOL.md) · [Data](ranks/data)
 
