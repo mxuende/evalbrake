@@ -163,6 +163,13 @@ def by_time(solved: np.ndarray, rng: np.random.Generator) -> dict[str, Any]:
     mean = 100 * solved.mean((1, 2))
     near = (np.abs(mean[None] - mean[:, None]) <= 5) & ~np.eye(systems, dtype=bool)
     share = flips(first, second, tasks, 2)
+    drops = float(below(second - first, tasks, 2).mean())
+    by_chance = []
+    for _ in range(DRAWS):
+        mixed = rng.permuted(solved, axis=2).sum(1).T
+        a, b = (mixed[[p[k] for p in pairs]] for k in (0, 1))
+        by_chance.append(below(b - a, tasks, 2).mean())
+    chance = np.array(by_chance)
     ps = []
     for s in range(systems):
         shuffled = rng.permuted(np.broadcast_to(solved[s], (DRAWS, tasks, RUNS)), axis=2).sum(1)
@@ -171,6 +178,9 @@ def by_time(solved: np.ndarray, rng: np.random.Generator) -> dict[str, Any]:
     adjusted = np.maximum.accumulate(np.sort(p) * (systems - np.arange(systems)))
     return {
         "self": {str(x): float(below(second - first, tasks, x).mean()) for x in (2, 5)},
+        "self at 2, random order": [float(q) for q in np.quantile(chance, [0.025, 0.5, 0.975])],
+        "self at 2, p two-sided": 2
+        * min(float(np.mean(chance <= drops)), float(np.mean(chance >= drops))),
         "flips at most 5": weighted(share, near, np.ones_like(share)),
         "no shared leader": new_leader(first, second, rng)["no shared leader"],
         "mean score by run": [float(m) for m in 100 * score.mean(1) / tasks],
@@ -300,7 +310,25 @@ def redraw(b: np.ndarray, c: np.ndarray, draws: int, rng: np.random.Generator) -
     return (rng.random(task.shape) < pc).astype(float) - (rng.random(task.shape) < pb)
 
 
-def summary(results: dict[str, Verdicts], truth: np.ndarray, on_line: bool = False) -> Any:
+def summary(
+    results: dict[str, Verdicts],
+    truth: np.ndarray,
+    who: tuple[np.ndarray, ...],
+    rng: np.random.Generator,
+    on_line: bool = False,
+) -> Any:
+    """Shares over all comparisons; intervals resample systems, as in part A."""
+    size = max(int(w.max()) for w in who) + 1
+    weight = np.ones((DRAWS, len(truth)), dtype=np.float32)
+    for row in weight:
+        drawn = np.bincount(rng.integers(0, size, size), minlength=size)
+        for w in who:
+            row *= drawn[w]
+    weight /= weight.sum(1, keepdims=True)
+
+    def interval(event: np.ndarray) -> list[float]:
+        return [float(q) for q in np.quantile(weight @ event.astype(np.float32), [0.025, 0.975])]
+
     out = {}
     for name, (verdict, used) in results.items():
         wrong = (verdict != 0) & (verdict != truth)
@@ -311,6 +339,8 @@ def summary(results: dict[str, Verdicts], truth: np.ndarray, on_line: bool = Fal
             "undecided": 1 - decided,
             "mean pairs": float(used.mean()),
             "median pairs": float(np.median(used)),
+            "wrong interval": interval(wrong),
+            "undecided interval": interval(verdict == 0),
         }
         if on_line:
             row = {"pass": float((verdict == 1).mean()), "fail": float((verdict == -1).mean())}
@@ -321,9 +351,9 @@ def summary(results: dict[str, Verdicts], truth: np.ndarray, on_line: bool = Fal
 
 def draw_pairs(
     world: World, systems: int, wanted: Callable[[np.ndarray], np.ndarray], n: int, rng: Any
-) -> tuple[np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, tuple[np.ndarray, np.ndarray]]:
     """``n`` random ordered pairs whose true difference in points satisfies ``wanted``."""
-    kept_b, kept_c, have = [], [], 0
+    kept_b, kept_c, kept_i, kept_j, have = [], [], [], [], 0
     while have < n:
         i = rng.integers(0, systems, 4000)
         j = (i + rng.integers(1, systems, 4000)) % systems
@@ -331,8 +361,11 @@ def draw_pairs(
         ok = wanted(100 * (c.mean(1) - b.mean(1)))
         kept_b.append(b[ok])
         kept_c.append(c[ok])
+        kept_i.append(i[ok])
+        kept_j.append(j[ok])
         have += int(ok.sum())
-    return np.concatenate(kept_b)[:n], np.concatenate(kept_c)[:n]
+    b, c, i, j = (np.concatenate(kept)[:n] for kept in (kept_b, kept_c, kept_i, kept_j))
+    return b, c, (i, j)
 
 
 def part_b(world: World, systems: int, rng: np.random.Generator) -> dict[str, Any]:
@@ -340,9 +373,9 @@ def part_b(world: World, systems: int, rng: np.random.Generator) -> dict[str, An
     margin = np.full(PER_GROUP, MARGIN)
 
     def run(wanted: Callable[[np.ndarray], np.ndarray]) -> Any:
-        b, c = draw_pairs(world, systems, wanted, PER_GROUP, rng)
+        b, c, who = draw_pairs(world, systems, wanted, PER_GROUP, rng)
         truth = np.where(c.mean(1) - b.mean(1) >= -MARGIN, 1, -1)
-        return summary(compare(b, c, margin, rng), truth)
+        return summary(compare(b, c, margin, rng), truth, who, rng)
 
     for name, (low, high) in DISTANCES.items():
         out["by distance"][name] = run(
@@ -353,18 +386,37 @@ def part_b(world: World, systems: int, rng: np.random.Generator) -> dict[str, An
             out["by gap"][name] = run(
                 lambda g, low=low, high=high: (abs(g) >= low) & (abs(g) < high)
             )
-    same = world(rng.integers(0, systems, PER_GROUP))
-    ones = np.ones(PER_GROUP, int)
-    out["nothing changed"] = summary(compare(same, same, margin, rng), ones)
-    b, c = draw_pairs(world, systems, lambda g: (g < 0) & (g > -10), 2 * PER_GROUP, rng)
+    one = rng.integers(0, systems, PER_GROUP)
+    same, right = world(one), np.ones(PER_GROUP, int)
+    out["nothing changed"] = summary(compare(same, same, margin, rng), right, (one,), rng)
+    b, c, who = draw_pairs(world, systems, lambda g: (g < 0) & (g > -10), 2 * PER_GROUP, rng)
     line = b.mean(1) - c.mean(1)
-    out["on the line"] = summary(compare(b, c, line, rng), np.zeros(len(b)), on_line=True)
+    neither = np.zeros(len(b))
+    out["on the line"] = summary(compare(b, c, line, rng), neither, who, rng, on_line=True)
+    return out
+
+
+def wider_margins(world: World, systems: int, rng: np.random.Generator) -> dict[str, Any]:
+    """Clearing a system that did not change, for other tolerated drops."""
+    one = rng.integers(0, systems, PER_GROUP)
+    same, right = world(one), np.ones(PER_GROUP, int)
+    keep = (
+        "1 full run",
+        "3 full runs, one test",
+        "reruns mode, up to 5x",
+        "reruns mode, up to 10x",
+    )
+    out = {}
+    for points in (2, 3, 5, 10):
+        margin = np.full(PER_GROUP, points / 100)
+        rows = summary(compare(same, same, margin, rng), right, (one,), rng)
+        out[str(points)] = {name: rows[name] for name in keep}
     return out
 
 
 def forecasts(world: World, systems: int, rng: np.random.Generator) -> dict[str, Any]:
     """Undecided after five suites' worth: compare the forecast with what it then takes."""
-    b, c = draw_pairs(world, systems, lambda g: (abs(g + 2) >= 1) & (abs(g + 2) < 8), 2000, rng)
+    b, c, _ = draw_pairs(world, systems, lambda g: (abs(g + 2) >= 1) & (abs(g + 2) < 8), 2000, rng)
     n, most = 5 * b.shape[1], 100 * b.shape[1]
     ratios, unfinished, total, silent = [], 0, 0, 0
     for at in range(0, len(b), 250):
@@ -482,6 +534,7 @@ def main() -> None:
         result["b"][name] |= part_b(world, systems, r)
         if name == "main":
             result["b"][name]["forecast"] = forecasts(world, systems, r)
+            result["b"][name]["wider margins"] = wider_margins(world, systems, r)
         print(f"part B, {name}: done", flush=True)
     result["recorded runs last"] = recorded_life(tasks, rng[8])
     text = json.dumps(result, indent=1, ensure_ascii=False)

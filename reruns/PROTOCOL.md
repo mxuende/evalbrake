@@ -136,3 +136,11 @@ Submissions were not run side by side, so differences between two systems includ
 
 1. **Nothing changed** (added before part B was run). A further 5,000 comparisons of a system with itself: true difference zero, margin 2.
    This is the most common use of such a gate, and the groups above contain only different systems.
+
+Added after the first full run had been seen:
+
+2. **Intervals in part B.** They were missing from the plan. They resample systems, as in part A.
+3. **Separate uploads.** For the 20 systems with five separate uploads, reruns differed less than random runs of the same systems
+   (24% against 31% dropped more than 2 points). We added a comparison with runs shuffled within tasks, to see whether chance explains it.
+4. **Wider margins.** With a 2-point margin most comparisons of an unchanged system stay undecided. We added margins of 3, 5 and 10 points
+   for that case, to show users what is realistic.

@@ -1,0 +1,3757 @@
+{
+ "commit": "572b2614be2c0cb2527e14f5b1e4026f1072e6c1",
+ "systems": 66,
+ "agents": 45,
+ "tasks": 89,
+ "ungraded share": 0.02271024855294518,
+ "a": {
+  "systems": 66,
+  "self": {
+   "0": {
+    "share": 0.437069696969697,
+    "interval": [
+     0.4220446590909091,
+     0.4458123484848484
+    ],
+    "interval_by_agent": [
+     0.4212369969278034,
+     0.4461776226551227
+    ],
+    "range": [
+     0.0,
+     0.4456,
+     0.46585
+    ]
+   },
+   "1": {
+    "share": 0.437069696969697,
+    "interval": [
+     0.42198439393939396,
+     0.44582806818181825
+    ],
+    "interval_by_agent": [
+     0.4211724596774194,
+     0.44614221754541433
+    ],
+    "range": [
+     0.0,
+     0.4456,
+     0.46585
+    ]
+   },
+   "2": {
+    "share": 0.33003106060606063,
+    "interval": [
+     0.31640886363636367,
+     0.33994742424242425
+    ],
+    "interval_by_agent": [
+     0.31524428091397855,
+     0.34198810863714224
+    ],
+    "range": [
+     0.0,
+     0.339125,
+     0.39585
+    ]
+   },
+   "5": {
+    "share": 0.10323636363636364,
+    "interval": [
+     0.09367638257575757,
+     0.11235236742424243
+    ],
+    "interval_by_agent": [
+     0.09065466363916255,
+     0.11460867803030302
+    ],
+    "range": [
+     0.0,
+     0.103975,
+     0.21005
+    ]
+   }
+  },
+  "self_sd_points": 2.867176352096739,
+  "flips": {
+   "2": {
+    "at most 5": {
+     "pairs": 736,
+     "share": 0.37181834239130435,
+     "interval": [
+      0.35370488075344475,
+      0.3948555596153846
+     ],
+     "interval_by_agent": [
+      0.3511565329197374,
+      0.3974154312859989
+     ]
+    },
+    "under 2": {
+     "pairs": 294,
+     "share": 0.47099030612244897,
+     "interval": [
+      0.4557749449355487,
+      0.4847449289529915
+     ],
+     "interval_by_agent": [
+      0.453782658542208,
+      0.48585328738262906
+     ]
+    },
+    "2 to 5": {
+     "pairs": 442,
+     "share": 0.3058532805429864,
+     "interval": [
+      0.2843614820983811,
+      0.326146333502435
+     ],
+     "interval_by_agent": [
+      0.28393680471124627,
+      0.3278389392306541
+     ]
+    },
+    "5 to 10": {
+     "pairs": 686,
+     "share": 0.06746545189504373,
+     "interval": [
+      0.05514529655393836,
+      0.08186441817551224
+     ],
+     "interval_by_agent": [
+      0.053407081522950095,
+      0.08179240911989798
+     ]
+    },
+    "10 and more": {
+     "pairs": 2868,
+     "share": 0.0006610006973500697,
+     "interval": [
+      0.00035196458686320416,
+      0.001106059249321671
+     ],
+     "interval_by_agent": [
+      0.0003568640814991535,
+      0.0011846596501186185
+     ]
+    }
+   },
+   "0": {
+    "at most 5": {
+     "pairs": 736,
+     "share": 0.39161677989130433
+    },
+    "under 2": {
+     "pairs": 294,
+     "share": 0.5350018707482993
+    },
+    "2 to 5": {
+     "pairs": 442,
+     "share": 0.2962429864253393
+    },
+    "5 to 10": {
+     "pairs": 686,
+     "share": 0.05043731778425655
+    },
+    "10 and more": {
+     "pairs": 2868,
+     "share": 0.00038561715481171547
+    }
+   },
+   "5": {
+    "at most 5": {
+     "pairs": 736,
+     "share": 0.21845360054347826
+    },
+    "under 2": {
+     "pairs": 294,
+     "share": 0.1626784013605442
+    },
+    "2 to 5": {
+     "pairs": 442,
+     "share": 0.2555529411764706
+    },
+    "5 to 10": {
+     "pairs": 686,
+     "share": 0.19576647230320698
+    },
+    "10 and more": {
+     "pairs": 2868,
+     "share": 0.0052953277545327755
+    }
+   }
+  },
+  "leader": {
+   "no shared leader": 0.34395,
+   "ties broken at random": 0.46965,
+   "one system left out": [
+    0.13345,
+    0.35895
+   ],
+   "ever first": 15,
+   "most often first": 0.79735
+  }
+ },
+ "checks": {
+  "in order of time": {
+   "self": {
+    "2": 0.3181818181818182,
+    "5": 0.10606060606060606
+   },
+   "self at 2, random order": [
+    0.3090909090909091,
+    0.3303030303030303,
+    0.35
+   ],
+   "self at 2, p two-sided": 0.303,
+   "flips at most 5": 0.3622282608695652,
+   "no shared leader": 0.2,
+   "mean score by run": [
+    62.59788900238338,
+    62.22335716717739,
+    61.899897854954034,
+    61.04868913857678,
+    62.240381341504936
+   ],
+   "spread beyond chance": {
+    "p under 0.05": 10,
+    "after Holm": 4,
+    "expected by chance": 3.3000000000000003
+   }
+  },
+  "separate uploads": {
+   "systems": 20,
+   "self": {
+    "2": 0.2375,
+    "5": 0.0425
+   },
+   "self at 2, random order": [
+    0.27,
+    0.31,
+    0.345
+   ],
+   "self at 2, p two-sided": 0.001,
+   "flips at most 5": 0.2984848484848485,
+   "no shared leader": 0.7,
+   "mean score by run": [
+    72.52808988764045,
+    73.70786516853931,
+    73.76404494382024,
+    72.75280898876404,
+    73.37078651685393
+   ],
+   "spread beyond chance": {
+    "p under 0.05": 1,
+    "after Holm": 0,
+    "expected by chance": 1.0
+   },
+   "same systems, random runs": {
+    "systems": 20,
+    "self": {
+     "0": {
+      "share": 0.41830249999999997
+     },
+     "1": {
+      "share": 0.41830249999999997
+     },
+     "2": {
+      "share": 0.30954499999999996
+     },
+     "5": {
+      "share": 0.08691499999999999
+     }
+    },
+    "self_sd_points": 2.670112003099789,
+    "flips": {
+     "2": {
+      "at most 5": {
+       "pairs": 132,
+       "share": 0.3590897727272727
+      },
+      "under 2": {
+       "pairs": 42,
+       "share": 0.4634857142857143
+      },
+      "2 to 5": {
+       "pairs": 90,
+       "share": 0.31037166666666666
+      },
+      "5 to 10": {
+       "pairs": 114,
+       "share": 0.0697328947368421
+      },
+      "10 and more": {
+       "pairs": 134,
+       "share": 0.0008999999999999999
+      }
+     }
+    },
+    "leader": {
+     "no shared leader": 0.5856,
+     "ties broken at random": 0.71165
+    }
+   }
+  },
+  "under 1% ungraded": {
+   "systems": 37,
+   "self": {
+    "0": {
+     "share": 0.43998783783783774
+    },
+    "1": {
+     "share": 0.43998783783783774
+    },
+    "2": {
+     "share": 0.3253310810810811
+    },
+    "5": {
+     "share": 0.09063108108108109
+    }
+   },
+   "self_sd_points": 2.7556162526194123,
+   "flips": {
+    "2": {
+     "at most 5": {
+      "pairs": 346,
+      "share": 0.3602229768786127
+     },
+     "under 2": {
+      "pairs": 132,
+      "share": 0.46194015151515155
+     },
+     "2 to 5": {
+      "pairs": 214,
+      "share": 0.2974815420560748
+     },
+     "5 to 10": {
+      "pairs": 310,
+      "share": 0.06126032258064516
+     },
+     "10 and more": {
+      "pairs": 676,
+      "share": 0.0007309171597633136
+     }
+    }
+   },
+   "leader": {
+    "no shared leader": 0.35765,
+    "ties broken at random": 0.48675
+   }
+  },
+  "gap from other runs": {
+   "at most 5": 0.323756680466433
+  }
+ },
+ "b": {
+  "main": {
+   "disagreement": {
+    "data": 0.14865509022812395,
+    "world": 0.14883660108445965,
+    "mean score in data": 0.6200204290091931,
+    "mean score in world": 0.6190804005641057
+   },
+   "by distance": {
+    "under 1": {
+     "1 full run": {
+      "wrong": 0.451,
+      "wrong if decided": 0.451,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.42862691059708596,
+       0.4753175966441631
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.4088,
+      "wrong if decided": 0.4088,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.38282558023929597,
+       0.43457683026790617
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0344,
+      "wrong if decided": 0.31103074141048825,
+      "undecided": 0.8894,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.025540249748155476,
+       0.0439840605482459
+      ],
+      "undecided interval": [
+       0.874943345785141,
+       0.9033240765333176
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.3878,
+      "wrong if decided": 0.3878,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.36481938064098357,
+       0.41092939078807833
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0304,
+      "wrong if decided": 0.2558922558922559,
+      "undecided": 0.8812,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.022230677120387555,
+       0.03915090337395667
+      ],
+      "undecided interval": [
+       0.8666520550847053,
+       0.8954703211784363
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.451,
+      "wrong if decided": 0.451,
+      "undecided": 0.0,
+      "mean pairs": 82.1804,
+      "median pairs": 87.0,
+      "wrong interval": [
+       0.4282804764807224,
+       0.4755682952702045
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0118,
+      "wrong if decided": 0.3224043715846994,
+      "undecided": 0.9634,
+      "mean pairs": 260.709,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.006695773429237306,
+       0.018851522449404
+      ],
+      "undecided interval": [
+       0.9547737777233124,
+       0.9715002238750458
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0136,
+      "wrong if decided": 0.32850241545893716,
+      "undecided": 0.9586,
+      "mean pairs": 431.6766,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.008274471154436469,
+       0.02055833013728261
+      ],
+      "undecided interval": [
+       0.9489483177661896,
+       0.9677055925130844
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0142,
+      "wrong if decided": 0.3021276595744681,
+      "undecided": 0.953,
+      "mean pairs": 856.7936,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.008884091791696847,
+       0.02108273822814226
+      ],
+      "undecided interval": [
+       0.9428431659936904,
+       0.9625263243913651
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.001,
+      "wrong if decided": 0.35714285714285715,
+      "undecided": 0.9972,
+      "mean pairs": 444.466,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0028683566779363883
+      ],
+      "undecided interval": [
+       0.9947064459323883,
+       0.999146020412445
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0012,
+      "wrong if decided": 0.2727272727272727,
+      "undecided": 0.9956,
+      "mean pairs": 887.8818,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0,
+       0.003366541641298679
+      ],
+      "undecided interval": [
+       0.9922385573387146,
+       0.9983678579330444
+      ]
+     }
+    },
+    "1 to 3": {
+     "1 full run": {
+      "wrong": 0.3076,
+      "wrong if decided": 0.3076,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.28396849185228346,
+       0.3341136813163757
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.19,
+      "wrong if decided": 0.19,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.16918875351548196,
+       0.21165179461240768
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.008,
+      "wrong if decided": 0.0333889816360601,
+      "undecided": 0.7604,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.004126764903776348,
+       0.012924901070073247
+      ],
+      "undecided interval": [
+       0.7351999789476394,
+       0.7830324098467827
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.1406,
+      "wrong if decided": 0.1406,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.11869960930198431,
+       0.1624857660382986
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0046,
+      "wrong if decided": 0.013880506940253471,
+      "undecided": 0.6686000000000001,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0018538205476943403,
+       0.007876221765764056
+      ],
+      "undecided interval": [
+       0.635439395904541,
+       0.6974756821990014
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.3076,
+      "wrong if decided": 0.3076,
+      "undecided": 0.0,
+      "mean pairs": 81.0842,
+      "median pairs": 87.0,
+      "wrong interval": [
+       0.28375755473971365,
+       0.3346285104751587
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.008,
+      "wrong if decided": 0.13793103448275862,
+      "undecided": 0.942,
+      "mean pairs": 257.1798,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.004040497809182852,
+       0.013224674342200156
+      ],
+      "undecided interval": [
+       0.9301129043102264,
+       0.9524657845497131
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.008,
+      "wrong if decided": 0.09975062344139651,
+      "undecided": 0.9198,
+      "mean pairs": 422.8838,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.004040497809182852,
+       0.013224674342200156
+      ],
+      "undecided interval": [
+       0.9063474327325821,
+       0.933204610645771
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0084,
+      "wrong if decided": 0.06851549755301795,
+      "undecided": 0.8774,
+      "mean pairs": 823.3574,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.00434760395437479,
+       0.01374972071498632
+      ],
+      "undecided interval": [
+       0.8630316942930222,
+       0.8920651227235794
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.9828,
+      "mean pairs": 442.4902,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.975722186267376,
+       0.9889018952846527
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.9538,
+      "mean pairs": 874.7454,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.9392386019229889,
+       0.9659507170319557
+      ]
+     }
+    },
+    "3 to 8": {
+     "1 full run": {
+      "wrong": 0.0948,
+      "wrong if decided": 0.0948,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.08057757373899221,
+       0.11048601996153591
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.0232,
+      "wrong if decided": 0.0232,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.016226460644975304,
+       0.03121740831993519
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0005428881650380022,
+      "undecided": 0.2632,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.001670483560883439
+      ],
+      "undecided interval": [
+       0.2285345457494259,
+       0.297495449334383
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0092,
+      "wrong if decided": 0.0092,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.004154620552435517,
+       0.01526035703718662
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.13439999999999996,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.11060375496745109,
+       0.16042576879262924
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.0968,
+      "wrong if decided": 0.0968,
+      "undecided": 0.0,
+      "mean pairs": 74.6758,
+      "median pairs": 82.0,
+      "wrong interval": [
+       0.08247519191354513,
+       0.11285528764128684
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.002,
+      "wrong if decided": 0.008176614881439084,
+      "undecided": 0.7554,
+      "mean pairs": 234.8434,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.00021118100339663216,
+       0.004489013983402399
+      ],
+      "undecided interval": [
+       0.7272896245121956,
+       0.7821898236870766
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.002,
+      "wrong if decided": 0.005186721991701245,
+      "undecided": 0.6144000000000001,
+      "mean pairs": 356.2842,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.00021118100339663216,
+       0.004489013983402399
+      ],
+      "undecided interval": [
+       0.5791829556226731,
+       0.6500988245010376
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.002,
+      "wrong if decided": 0.003051571559353067,
+      "undecided": 0.3446,
+      "mean pairs": 566.7094,
+      "median pairs": 614.0,
+      "wrong interval": [
+       0.00021118100339663216,
+       0.004489013983402399
+      ],
+      "undecided interval": [
+       0.30970340594649315,
+       0.383589444309473
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.6377999999999999,
+      "mean pairs": 395.0532,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.5989865615963936,
+       0.6770847275853157
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.35340000000000005,
+      "mean pairs": 619.1552,
+      "median pairs": 623.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.3095275767147541,
+       0.40333462953567506
+      ]
+     }
+    },
+    "8 to 18": {
+     "1 full run": {
+      "wrong": 0.0038,
+      "wrong if decided": 0.0038,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.0012716916244244203,
+       0.007432381878606973
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.00660000000000005,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.002594067819882184,
+       0.012195493793115018
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0008000000000000229,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.002797105535864829
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.0042,
+      "wrong if decided": 0.0042,
+      "undecided": 0.0,
+      "mean pairs": 54.9188,
+      "median pairs": 56.0,
+      "wrong interval": [
+       0.0013725837517995388,
+       0.008108147443272174
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0004891171435558817,
+      "undecided": 0.18220000000000003,
+      "mean pairs": 137.924,
+      "median pairs": 120.0,
+      "wrong interval": [
+       0.0,
+       0.0018562900659162542
+      ],
+      "undecided interval": [
+       0.15252670980989932,
+       0.21495055221021173
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0004283572499464554,
+      "undecided": 0.06620000000000004,
+      "mean pairs": 158.1124,
+      "median pairs": 120.0,
+      "wrong interval": [
+       0.0,
+       0.0018562900659162542
+      ],
+      "undecided interval": [
+       0.050480445753782986,
+       0.08517466578632593
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0004027386226339106,
+      "undecided": 0.006800000000000028,
+      "mean pairs": 168.8802,
+      "median pairs": 120.0,
+      "wrong interval": [
+       0.0,
+       0.0018562900659162542
+      ],
+      "undecided interval": [
+       0.003262154891854152,
+       0.01194725492969155
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.03200000000000003,
+      "mean pairs": 189.2674,
+      "median pairs": 178.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.020618393272161483,
+       0.04698859695345162
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0020000000000000018,
+      "mean pairs": 194.9634,
+      "median pairs": 178.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.00035680412547662855,
+       0.005212174390908328
+      ]
+     }
+    }
+   },
+   "by gap": {
+    "under 2": {
+     "1 full run": {
+      "wrong": 0.3406,
+      "wrong if decided": 0.3406,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.32009740471839904,
+       0.364584119617939
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.2076,
+      "wrong if decided": 0.2076,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.18711892664432525,
+       0.2295933805406093
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0098,
+      "wrong if decided": 0.03740458015267175,
+      "undecided": 0.738,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.005934497818816453,
+       0.014548125001601875
+      ],
+      "undecided interval": [
+       0.7112357228994369,
+       0.7644375830888748
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.1812,
+      "wrong if decided": 0.1812,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.1611510120332241,
+       0.20397563837468624
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0088,
+      "wrong if decided": 0.024886877828054297,
+      "undecided": 0.6464,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.005135677370708436,
+       0.013064338476397094
+      ],
+      "undecided interval": [
+       0.616025498509407,
+       0.679213210940361
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.3402,
+      "wrong if decided": 0.3402,
+      "undecided": 0.0,
+      "mean pairs": 81.2216,
+      "median pairs": 87.0,
+      "wrong interval": [
+       0.3198337465524673,
+       0.3639147363603115
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0088,
+      "wrong if decided": 0.13968253968253969,
+      "undecided": 0.937,
+      "mean pairs": 256.34,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.004823320312425494,
+       0.013646198948845263
+      ],
+      "undecided interval": [
+       0.9250178009271621,
+       0.9482841610908508
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0092,
+      "wrong if decided": 0.10697674418604652,
+      "undecided": 0.914,
+      "mean pairs": 421.0966,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.005126777046825737,
+       0.014239511196501553
+      ],
+      "undecided interval": [
+       0.8999768972396851,
+       0.9268308877944946
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0094,
+      "wrong if decided": 0.06225165562913908,
+      "undecided": 0.849,
+      "mean pairs": 813.546,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.005197576060891151,
+       0.014742340403608967
+      ],
+      "undecided interval": [
+       0.8292860135436058,
+       0.8693987488746643
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.9746,
+      "mean pairs": 441.9918,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.9648210316896438,
+       0.9831233292818069
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.9274,
+      "mean pairs": 867.127,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.9074279576539993,
+       0.947049294412136
+      ]
+     }
+    },
+    "2 to 5": {
+     "1 full run": {
+      "wrong": 0.207,
+      "wrong if decided": 0.207,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.18468987867236136,
+       0.23068974316120147
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.1422,
+      "wrong if decided": 0.1422,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.12383876200765372,
+       0.1621947806328535
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0074,
+      "wrong if decided": 0.015176374077112389,
+      "undecided": 0.5124,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0037493954179808496,
+       0.011692359880544245
+      ],
+      "undecided interval": [
+       0.476879246532917,
+       0.545502333343029
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.1044,
+      "wrong if decided": 0.1044,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.09027284067124128,
+       0.1199170347303152
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.007,
+      "wrong if decided": 0.012060647829083391,
+      "undecided": 0.4196,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0032179525995161386,
+       0.012030248553492126
+      ],
+      "undecided interval": [
+       0.3893819719552994,
+       0.45242231488227846
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.2074,
+      "wrong if decided": 0.2074,
+      "undecided": 0.0,
+      "mean pairs": 77.9788,
+      "median pairs": 85.0,
+      "wrong interval": [
+       0.18484577536582947,
+       0.2315178085118532
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.006,
+      "wrong if decided": 0.04231311706629055,
+      "undecided": 0.8582,
+      "mean pairs": 247.4862,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0027529631042852998,
+       0.009743393003009254
+      ],
+      "undecided interval": [
+       0.8359325602650642,
+       0.8796232417225838
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.006,
+      "wrong if decided": 0.026690391459074734,
+      "undecided": 0.7752,
+      "mean pairs": 392.766,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0027529631042852998,
+       0.009743393003009254
+      ],
+      "undecided interval": [
+       0.7457734733819962,
+       0.8064462229609489
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.007,
+      "wrong if decided": 0.017473789316025962,
+      "undecided": 0.5993999999999999,
+      "mean pairs": 696.5774,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0036466039950028063,
+       0.010841780807822938
+      ],
+      "undecided interval": [
+       0.5659344956278801,
+       0.6366417333483696
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.8142,
+      "mean pairs": 420.6318,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.7853815495967865,
+       0.8429029121994972
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.6344000000000001,
+      "mean pairs": 744.3782,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.595498850941658,
+       0.6771021738648414
+      ]
+     }
+    },
+    "5 to 10": {
+     "1 full run": {
+      "wrong": 0.056,
+      "wrong if decided": 0.056,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.04487488977611065,
+       0.07010612934827803
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.01,
+      "wrong if decided": 0.01,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.005886725708842277,
+       0.0149623499950394
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.14700000000000002,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.12389674410223961,
+       0.17207154780626296
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0046,
+      "wrong if decided": 0.0046,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0016540809330763296,
+       0.00838939449749887
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.07520000000000004,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.059131307154893877,
+       0.0930867787450552
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.0562,
+      "wrong if decided": 0.0562,
+      "undecided": 0.0,
+      "mean pairs": 69.2066,
+      "median pairs": 76.0,
+      "wrong interval": [
+       0.04506963919848204,
+       0.07038502674549815
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0009306654257794323,
+      "undecided": 0.5702,
+      "mean pairs": 209.8562,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0020799435034859915
+      ],
+      "undecided interval": [
+       0.5334065362811089,
+       0.6058054283261299
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0006585446163977609,
+      "undecided": 0.39259999999999995,
+      "mean pairs": 294.5288,
+      "median pairs": 333.5,
+      "wrong interval": [
+       0.0,
+       0.0020799435034859915
+      ],
+      "undecided interval": [
+       0.35651675388216975,
+       0.4290526919066906
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0004987531172069825,
+      "undecided": 0.19799999999999995,
+      "mean pairs": 416.3294,
+      "median pairs": 333.5,
+      "wrong interval": [
+       0.0,
+       0.0020799435034859915
+      ],
+      "undecided interval": [
+       0.17215344309806824,
+       0.22584163174033162
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.37660000000000005,
+      "mean pairs": 329.5314,
+      "median pairs": 356.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.3405005745589733,
+       0.4154476068913936
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.1844,
+      "mean pairs": 453.4372,
+      "median pairs": 356.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.15870988816022874,
+       0.2154412724077701
+      ]
+     }
+    },
+    "10 to 20": {
+     "1 full run": {
+      "wrong": 0.0018,
+      "wrong if decided": 0.0018,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.00020929039710608776,
+       0.004408621089532971
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0040000000000000036,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.001304564205929637,
+       0.0075393769307993295
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0006000000000000449,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0019667527987621714
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.0024,
+      "wrong if decided": 0.0024,
+      "undecided": 0.0,
+      "mean pairs": 50.3776,
+      "median pairs": 50.0,
+      "wrong interval": [
+       0.000448928662808612,
+       0.005397292552515863
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.11199999999999999,
+      "mean pairs": 116.7118,
+      "median pairs": 95.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.09096495620906353,
+       0.13510729745030403
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.032200000000000006,
+      "mean pairs": 128.3452,
+      "median pairs": 95.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.022271159989759325,
+       0.043841518554836485
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0020000000000000018,
+      "mean pairs": 132.8962,
+      "median pairs": 95.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.00021956436976324766,
+       0.004707263561431314
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.015199999999999991,
+      "mean pairs": 160.6806,
+      "median pairs": 178.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.00837131084408611,
+       0.023820921266451463
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 163.0124,
+      "median pairs": 178.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nothing changed": {
+    "1 full run": {
+     "wrong": 0.3246,
+     "wrong if decided": 0.3246,
+     "undecided": 0.0,
+     "mean pairs": 89.0,
+     "median pairs": 89.0,
+     "wrong interval": [
+      0.3065951608121395,
+      0.34059264734387396
+     ],
+     "undecided interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "3 full runs": {
+     "wrong": 0.1792,
+     "wrong if decided": 0.1792,
+     "undecided": 0.0,
+     "mean pairs": 267.0,
+     "median pairs": 267.0,
+     "wrong interval": [
+      0.16161245629191398,
+      0.1960330918431282
+     ],
+     "undecided interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "3 full runs, one test": {
+     "wrong": 0.006,
+     "wrong if decided": 0.024549918166939442,
+     "undecided": 0.7556,
+     "mean pairs": 267.0,
+     "median pairs": 267.0,
+     "wrong interval": [
+      0.0036666970001533626,
+      0.008456360991112888
+     ],
+     "undecided interval": [
+      0.7213118657469749,
+      0.7820579543709755
+     ]
+    },
+    "5 full runs": {
+     "wrong": 0.1364,
+     "wrong if decided": 0.1364,
+     "undecided": 0.0,
+     "mean pairs": 445.0,
+     "median pairs": 445.0,
+     "wrong interval": [
+      0.12162227407097817,
+      0.15142137855291365
+     ],
+     "undecided interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "5 full runs, one test": {
+     "wrong": 0.0022,
+     "wrong if decided": 0.006756756756756757,
+     "undecided": 0.6744,
+     "mean pairs": 445.0,
+     "median pairs": 445.0,
+     "wrong interval": [
+      0.0008046428178204223,
+      0.0039690608740784224
+     ],
+     "undecided interval": [
+      0.6410490512847901,
+      0.7031119704246521
+     ]
+    },
+    "suite mode": {
+     "wrong": 0.3246,
+     "wrong if decided": 0.3246,
+     "undecided": 0.0,
+     "mean pairs": 79.1942,
+     "median pairs": 86.0,
+     "wrong interval": [
+      0.30621944218873975,
+      0.34100180268287655
+     ],
+     "undecided interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "reruns mode, up to 3x": {
+     "wrong": 0.003,
+     "wrong if decided": 0.036585365853658534,
+     "undecided": 0.918,
+     "mean pairs": 257.306,
+     "median pairs": 267.0,
+     "wrong interval": [
+      0.0014155427110381425,
+      0.004693335969932375
+     ],
+     "undecided interval": [
+      0.8844255805015564,
+      0.9379461452364921
+     ]
+    },
+    "reruns mode, up to 5x": {
+     "wrong": 0.003,
+     "wrong if decided": 0.02555366269165247,
+     "undecided": 0.8826,
+     "mean pairs": 417.6878,
+     "median pairs": 445.0,
+     "wrong interval": [
+      0.0014155427110381425,
+      0.004693335969932375
+     ],
+     "undecided interval": [
+      0.8472711160779,
+      0.9062337219715119
+     ]
+    },
+    "reruns mode, up to 10x": {
+     "wrong": 0.003,
+     "wrong if decided": 0.014705882352941178,
+     "undecided": 0.796,
+     "mean pairs": 791.4126,
+     "median pairs": 890.0,
+     "wrong interval": [
+      0.0014155427110381425,
+      0.004693335969932375
+     ],
+     "undecided interval": [
+      0.7591569542884826,
+      0.825619015097618
+     ]
+    },
+    "complete rounds, up to 5x": {
+     "wrong": 0.0016,
+     "wrong if decided": 0.013050570962479609,
+     "undecided": 0.8774,
+     "mean pairs": 427.289,
+     "median pairs": 445.0,
+     "wrong interval": [
+      0.0006016786443069577,
+      0.0026358742790762333
+     ],
+     "undecided interval": [
+      0.8402006462216377,
+      0.9024941891431808
+     ]
+    },
+    "complete rounds, up to 10x": {
+     "wrong": 0.0018,
+     "wrong if decided": 0.007666098807495741,
+     "undecided": 0.7652,
+     "mean pairs": 797.0484,
+     "median pairs": 890.0,
+     "wrong interval": [
+      0.0006082632564357482,
+      0.0031459112768061426
+     ],
+     "undecided interval": [
+      0.7268518164753914,
+      0.7970342338085175
+     ]
+    }
+   },
+   "on the line": {
+    "1 full run": {
+     "pass": 0.5023,
+     "fail": 0.4977,
+     "undecided": 0.0
+    },
+    "3 full runs": {
+     "pass": 0.5,
+     "fail": 0.5,
+     "undecided": 0.0
+    },
+    "3 full runs, one test": {
+     "pass": 0.0493,
+     "fail": 0.0539,
+     "undecided": 0.8968
+    },
+    "5 full runs": {
+     "pass": 0.4954,
+     "fail": 0.5046,
+     "undecided": 0.0
+    },
+    "5 full runs, one test": {
+     "pass": 0.047,
+     "fail": 0.052,
+     "undecided": 0.901
+    },
+    "suite mode": {
+     "pass": 0.5045,
+     "fail": 0.4955,
+     "undecided": 0.0
+    },
+    "reruns mode, up to 3x": {
+     "pass": 0.0186,
+     "fail": 0.017,
+     "undecided": 0.9644
+    },
+    "reruns mode, up to 5x": {
+     "pass": 0.0206,
+     "fail": 0.0196,
+     "undecided": 0.9598
+    },
+    "reruns mode, up to 10x": {
+     "pass": 0.0231,
+     "fail": 0.0216,
+     "undecided": 0.9553
+    },
+    "complete rounds, up to 5x": {
+     "pass": 0.0017,
+     "fail": 0.0004,
+     "undecided": 0.9979
+    },
+    "complete rounds, up to 10x": {
+     "pass": 0.0018,
+     "fail": 0.0004,
+     "undecided": 0.9978
+    }
+   },
+   "forecast": {
+    "undecided": 1401,
+    "no forecast": 30,
+    "still open at 100x": 146,
+    "median actual / forecast": 0.6522837078023725,
+    "quartiles": [
+     0.3174887509948181,
+     0.9648123661851321
+    ],
+    "more than twice the forecast": 0.17067833698030635
+   },
+   "wider margins": {
+    "2": {
+     "1 full run": {
+      "wrong": 0.3236,
+      "wrong if decided": 0.3236,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.30452819019556043,
+       0.34087127968668934
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0106,
+      "wrong if decided": 0.0432300163132137,
+      "undecided": 0.7548,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.00768604528857395,
+       0.013797393627464771
+      ],
+      "undecided interval": [
+       0.7235089614987373,
+       0.7790179908275604
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.004,
+      "wrong if decided": 0.03372681281618887,
+      "undecided": 0.8814,
+      "mean pairs": 417.466,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0020127510477323087,
+       0.0062405564123764615
+      ],
+      "undecided interval": [
+       0.8491311609745026,
+       0.9016994550824166
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.004,
+      "wrong if decided": 0.01990049751243781,
+      "undecided": 0.7989999999999999,
+      "mean pairs": 791.6816,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0020127510477323087,
+       0.0062405564123764615
+      ],
+      "undecided interval": [
+       0.7640584200620651,
+       0.8256171390414238
+      ]
+     }
+    },
+    "3": {
+     "1 full run": {
+      "wrong": 0.2394,
+      "wrong if decided": 0.2394,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.2223041333258152,
+       0.25525868088006975
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0034,
+      "wrong if decided": 0.008881922675026124,
+      "undecided": 0.6172,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.002013693324988708,
+       0.00495186870684847
+      ],
+      "undecided interval": [
+       0.5848648548126221,
+       0.6467742800712585
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0014,
+      "wrong if decided": 0.006597549481621112,
+      "undecided": 0.7878000000000001,
+      "mean pairs": 397.8988,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0003964242700021714,
+       0.0027784255798906084
+      ],
+      "undecided interval": [
+       0.7537642896175385,
+       0.8149650529026985
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0014,
+      "wrong if decided": 0.003458498023715415,
+      "undecided": 0.5952,
+      "mean pairs": 705.4954,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0003964242700021714,
+       0.0027784255798906084
+      ],
+      "undecided interval": [
+       0.5526003181934357,
+       0.6346241429448127
+      ]
+     }
+    },
+    "5": {
+     "1 full run": {
+      "wrong": 0.1016,
+      "wrong if decided": 0.1016,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.08987554516643285,
+       0.11430837512016297
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0002,
+      "wrong if decided": 0.0002901073397156948,
+      "undecided": 0.3106,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0006082755848183296
+      ],
+      "undecided interval": [
+       0.28113163635134697,
+       0.33996906131505966
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0006,
+      "wrong if decided": 0.0011231748408835642,
+      "undecided": 0.4658,
+      "mean pairs": 326.0722,
+      "median pairs": 412.5,
+      "wrong interval": [
+       0.0,
+       0.0014070422330405563
+      ],
+      "undecided interval": [
+       0.4225381165742874,
+       0.5083598926663399
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0006,
+      "wrong if decided": 0.000718562874251497,
+      "undecided": 0.16500000000000004,
+      "mean pairs": 457.4134,
+      "median pairs": 412.5,
+      "wrong interval": [
+       0.0,
+       0.0014070422330405563
+      ],
+      "undecided interval": [
+       0.1355088882148266,
+       0.19735409542918203
+      ]
+     }
+    },
+    "10": {
+     "1 full run": {
+      "wrong": 0.0122,
+      "wrong if decided": 0.0122,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.00889898978639394,
+       0.016100468114018437
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.010399999999999965,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0063958751736208795,
+       0.015350933419540524
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.017199999999999993,
+      "mean pairs": 136.4842,
+      "median pairs": 111.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.010533762071281672,
+       0.02582073216326534
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 137.837,
+      "median pairs": 111.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "observed shares": {
+   "disagreement": {
+    "data": 0.14865509022812395,
+    "world": 0.11892407218249922,
+    "mean score in data": 0.6200204290091931,
+    "mean score in world": 0.6200204290091931
+   },
+   "by distance": {
+    "under 1": {
+     "1 full run": {
+      "wrong": 0.4358,
+      "wrong if decided": 0.4358,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.4051174558699131,
+       0.4689937375485897
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.395,
+      "wrong if decided": 0.395,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.36470321714878084,
+       0.42772165015339847
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0324,
+      "wrong if decided": 0.27597955706984667,
+      "undecided": 0.8826,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.022941034007817506,
+       0.043176604621112336
+      ],
+      "undecided interval": [
+       0.8664435774087906,
+       0.8967360392212868
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.3668,
+      "wrong if decided": 0.3668,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.33401630371809005,
+       0.3993164449930191
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.026,
+      "wrong if decided": 0.20217729393468117,
+      "undecided": 0.8714,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.019152510119602083,
+       0.0335076698102057
+      ],
+      "undecided interval": [
+       0.8523945227265358,
+       0.8892141908407212
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.4366,
+      "wrong if decided": 0.4366,
+      "undecided": 0.0,
+      "mean pairs": 82.9354,
+      "median pairs": 87.0,
+      "wrong interval": [
+       0.40679663568735125,
+       0.46896193027496336
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0142,
+      "wrong if decided": 0.3776595744680851,
+      "undecided": 0.9624,
+      "mean pairs": 260.2544,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.009104039496742189,
+       0.02030198476277291
+      ],
+      "undecided interval": [
+       0.9535200670361519,
+       0.9711273521184921
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.015,
+      "wrong if decided": 0.3424657534246575,
+      "undecided": 0.9562,
+      "mean pairs": 430.9398,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.00996163603849709,
+       0.021358402352780095
+      ],
+      "undecided interval": [
+       0.9464007094502449,
+       0.9660160362720489
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0172,
+      "wrong if decided": 0.3333333333333333,
+      "undecided": 0.9484,
+      "mean pairs": 854.3998,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.011571169062517584,
+       0.0238394010812044
+      ],
+      "undecided interval": [
+       0.9368833720684051,
+       0.9593047291040421
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0006,
+      "wrong if decided": 0.23076923076923075,
+      "undecided": 0.9974,
+      "mean pairs": 444.4838,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.002749406534712757
+      ],
+      "undecided interval": [
+       0.9943581566214561,
+       0.9994459241628647
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0008,
+      "wrong if decided": 0.1904761904761905,
+      "undecided": 0.9958,
+      "mean pairs": 888.0064,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0,
+       0.0029971852549351744
+      ],
+      "undecided interval": [
+       0.9919476613402367,
+       0.9985894724726677
+      ]
+     }
+    },
+    "1 to 3": {
+     "1 full run": {
+      "wrong": 0.2808,
+      "wrong if decided": 0.2808,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.25512088611721995,
+       0.30644726678729056
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.161,
+      "wrong if decided": 0.161,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.1361661497503519,
+       0.1853505052626133
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0056,
+      "wrong if decided": 0.020086083213773316,
+      "undecided": 0.7212000000000001,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.002649364800890908,
+       0.008994607161730518
+      ],
+      "undecided interval": [
+       0.687179097533226,
+       0.7531231224536896
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.1138,
+      "wrong if decided": 0.1138,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.09401807580143214,
+       0.13234499469399452
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0018,
+      "wrong if decided": 0.004712041884816754,
+      "undecided": 0.618,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.00020655562111642213,
+       0.004217532498296349
+      ],
+      "undecided interval": [
+       0.579090741276741,
+       0.6540857702493668
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.282,
+      "wrong if decided": 0.282,
+      "undecided": 0.0,
+      "mean pairs": 81.6844,
+      "median pairs": 87.0,
+      "wrong interval": [
+       0.25636836141347885,
+       0.3073562689125538
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0064,
+      "wrong if decided": 0.10223642172523961,
+      "undecided": 0.9374,
+      "mean pairs": 256.8282,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0032254279765766116,
+       0.01015281567815691
+      ],
+      "undecided interval": [
+       0.9233979433774948,
+       0.9493020579218865
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0066,
+      "wrong if decided": 0.08009708737864077,
+      "undecided": 0.9176,
+      "mean pairs": 421.7854,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.003416233422467485,
+       0.010399064631201325
+      ],
+      "undecided interval": [
+       0.9009096682071686,
+       0.933061258494854
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0068,
+      "wrong if decided": 0.05089820359281437,
+      "undecided": 0.8664000000000001,
+      "mean pairs": 819.2484,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.003636180149624124,
+       0.010542208468541502
+      ],
+      "undecided interval": [
+       0.842081780731678,
+       0.8903264969587326
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.018867924528301886,
+      "undecided": 0.9788,
+      "mean pairs": 441.7604,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0016629146994091564
+      ],
+      "undecided interval": [
+       0.9688291773200035,
+       0.9871463686227798
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.006968641114982578,
+      "undecided": 0.9426,
+      "mean pairs": 871.755,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0,
+       0.0016629146994091564
+      ],
+      "undecided interval": [
+       0.923697966337204,
+       0.9585093885660172
+      ]
+     }
+    },
+    "3 to 8": {
+     "1 full run": {
+      "wrong": 0.0776,
+      "wrong if decided": 0.0776,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.06156393680721521,
+       0.09538199752569197
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.015,
+      "wrong if decided": 0.015,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.008274027518928051,
+       0.024422603333368865
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.19740000000000002,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.1659500814974308,
+       0.2316478583961725
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0038,
+      "wrong if decided": 0.0038,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.001087786737480201,
+       0.00822633912321179
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.09219999999999995,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.06883379388600588,
+       0.12015891801565885
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.0784,
+      "wrong if decided": 0.0784,
+      "undecided": 0.0,
+      "mean pairs": 73.4648,
+      "median pairs": 81.0,
+      "wrong interval": [
+       0.06242795595899224,
+       0.0961677836254239
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0018,
+      "wrong if decided": 0.0062026188835286,
+      "undecided": 0.7098,
+      "mean pairs": 229.0562,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.000385422125691548,
+       0.0038880400301422916
+      ],
+      "undecided interval": [
+       0.6758393481373787,
+       0.7405208230018616
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0018,
+      "wrong if decided": 0.0038809831824062097,
+      "undecided": 0.5362,
+      "mean pairs": 339.3466,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.000385422125691548,
+       0.0038880400301422916
+      ],
+      "undecided interval": [
+       0.48934494853019717,
+       0.5779241129755974
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0018,
+      "wrong if decided": 0.0025048705816866127,
+      "undecided": 0.2814,
+      "mean pairs": 514.9084,
+      "median pairs": 491.0,
+      "wrong interval": [
+       0.000385422125691548,
+       0.0038880400301422916
+      ],
+      "undecided interval": [
+       0.2397308949381113,
+       0.3213564686477184
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.5512,
+      "mean pairs": 379.3358,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.498568245023489,
+       0.6013247013092041
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.2692,
+      "mean pairs": 562.925,
+      "median pairs": 534.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.21868208758533,
+       0.3189889810979366
+      ]
+     }
+    },
+    "8 to 18": {
+     "1 full run": {
+      "wrong": 0.0034,
+      "wrong if decided": 0.0034,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.0010907385556492954,
+       0.0065613478771410876
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0023999999999999577,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.00038141754048410804,
+       0.005618104967288672
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.0034,
+      "wrong if decided": 0.0034,
+      "undecided": 0.0,
+      "mean pairs": 52.737,
+      "median pairs": 53.0,
+      "wrong interval": [
+       0.0010907385556492954,
+       0.0065613478771410876
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0002,
+      "wrong if decided": 0.00023212627669452182,
+      "undecided": 0.13839999999999997,
+      "mean pairs": 126.2568,
+      "median pairs": 106.0,
+      "wrong interval": [
+       0.0,
+       0.0011103710916358974
+      ],
+      "undecided interval": [
+       0.10754855871200561,
+       0.17220046520233154
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0002,
+      "wrong if decided": 0.00020772746157041963,
+      "undecided": 0.03720000000000001,
+      "mean pairs": 139.6066,
+      "median pairs": 106.0,
+      "wrong interval": [
+       0.0,
+       0.0011103710916358974
+      ],
+      "undecided interval": [
+       0.024612544430419804,
+       0.05372961452230811
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0002,
+      "wrong if decided": 0.00020044097013429546,
+      "undecided": 0.0021999999999999797,
+      "mean pairs": 145.0184,
+      "median pairs": 106.0,
+      "wrong interval": [
+       0.0,
+       0.0011103710916358974
+      ],
+      "undecided interval": [
+       0.00021803245690534822,
+       0.0053272711695171865
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.014000000000000012,
+      "mean pairs": 172.66,
+      "median pairs": 178.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.007199848582968116,
+       0.023268432030454277
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 174.6358,
+      "median pairs": 178.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "by gap": {
+    "under 2": {
+     "1 full run": {
+      "wrong": 0.3184,
+      "wrong if decided": 0.3184,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.29472869709134103,
+       0.34000518694519993
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.1894,
+      "wrong if decided": 0.1894,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.15947009213268756,
+       0.2162342794239521
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0082,
+      "wrong if decided": 0.028024606971975393,
+      "undecided": 0.7074,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0037906366575043648,
+       0.013356485520489512
+      ],
+      "undecided interval": [
+       0.6678882628679276,
+       0.744851490855217
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.1592,
+      "wrong if decided": 0.1592,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.13135835528373718,
+       0.18606711030006406
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0072,
+      "wrong if decided": 0.018292682926829267,
+      "undecided": 0.6064,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0028191476594656706,
+       0.012246776092797517
+      ],
+      "undecided interval": [
+       0.5602140575647354,
+       0.6521675258874893
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.3182,
+      "wrong if decided": 0.3182,
+      "undecided": 0.0,
+      "mean pairs": 81.3554,
+      "median pairs": 87.0,
+      "wrong interval": [
+       0.2948349639773369,
+       0.3391893036663532
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0086,
+      "wrong if decided": 0.125,
+      "undecided": 0.9312,
+      "mean pairs": 256.679,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0044668875867500905,
+       0.013718822062946848
+      ],
+      "undecided interval": [
+       0.9162022769451141,
+       0.945201413333416
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0096,
+      "wrong if decided": 0.10020876826722337,
+      "undecided": 0.9042,
+      "mean pairs": 420.0022,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.005193587683606893,
+       0.014913771930150676
+      ],
+      "undecided interval": [
+       0.8870915934443474,
+       0.9217054292559623
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.01,
+      "wrong if decided": 0.06134969325153374,
+      "undecided": 0.837,
+      "mean pairs": 807.749,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0055273646954447034,
+       0.015217689145356402
+      ],
+      "undecided interval": [
+       0.8080505877733231,
+       0.864001551270485
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.9718,
+      "mean pairs": 441.4934,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.9592518478631973,
+       0.9826401546597481
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.9152,
+      "mean pairs": 864.6528,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.8846246525645256,
+       0.9439870089292526
+      ]
+     }
+    },
+    "2 to 5": {
+     "1 full run": {
+      "wrong": 0.1916,
+      "wrong if decided": 0.1916,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.16949388422071934,
+       0.21574463173747058
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.133,
+      "wrong if decided": 0.133,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.11102617681026458,
+       0.1542302124202251
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0082,
+      "wrong if decided": 0.015465861938890985,
+      "undecided": 0.4698,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.003834464045939967,
+       0.013489041407592588
+      ],
+      "undecided interval": [
+       0.43430645763874054,
+       0.5085571438074111
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0922,
+      "wrong if decided": 0.0922,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.07029236555099487,
+       0.11376623790711163
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.006,
+      "wrong if decided": 0.009618467457518435,
+      "undecided": 0.3762,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0023086246103048323,
+       0.01024357040878385
+      ],
+      "undecided interval": [
+       0.3438101127743721,
+       0.41043852418661114
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.1922,
+      "wrong if decided": 0.1922,
+      "undecided": 0.0,
+      "mean pairs": 77.9964,
+      "median pairs": 85.0,
+      "wrong interval": [
+       0.16999564580619336,
+       0.21540719792246815
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.006,
+      "wrong if decided": 0.037783375314861464,
+      "undecided": 0.8412,
+      "mean pairs": 245.9636,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.002749332616804168,
+       0.00975060905329883
+      ],
+      "undecided interval": [
+       0.8147562503814697,
+       0.8650920808315277
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0066,
+      "wrong if decided": 0.02540415704387991,
+      "undecided": 0.7402,
+      "mean pairs": 386.5602,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0031954740989021957,
+       0.010569613566622137
+      ],
+      "undecided interval": [
+       0.7061443433165551,
+       0.7720522105693817
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.007,
+      "wrong if decided": 0.016196205460434984,
+      "undecided": 0.5678000000000001,
+      "mean pairs": 674.6146,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0034025436616502702,
+       0.01131787304766476
+      ],
+      "undecided interval": [
+       0.5328877732157707,
+       0.6030429258942605
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0002,
+      "wrong if decided": 0.0009066183136899366,
+      "undecided": 0.7794,
+      "mean pairs": 415.8436,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0010630461212713263
+      ],
+      "undecided interval": [
+       0.7391536504030227,
+       0.8173652186989784
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0009541984732824427,
+      "undecided": 0.5808,
+      "mean pairs": 720.3482,
+      "median pairs": 890.0,
+      "wrong interval": [
+       0.0,
+       0.0015903939667623458
+      ],
+      "undecided interval": [
+       0.5342702433466912,
+       0.6275870621204376
+      ]
+     }
+    },
+    "5 to 10": {
+     "1 full run": {
+      "wrong": 0.0354,
+      "wrong if decided": 0.0354,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.02562063205987215,
+       0.046777180396020385
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.0072,
+      "wrong if decided": 0.0072,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.003060594788985327,
+       0.012714553298428652
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.10019999999999996,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.07627013921737671,
+       0.12667017169296738
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0024,
+      "wrong if decided": 0.0024,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.000582273984036874,
+       0.00532162992749363
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.044399999999999995,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.03021618938073516,
+       0.062018692307174196
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.036,
+      "wrong if decided": 0.036,
+      "undecided": 0.0,
+      "mean pairs": 67.0556,
+      "median pairs": 73.0,
+      "wrong interval": [
+       0.026015778724104165,
+       0.04754061866551638
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.001,
+      "wrong if decided": 0.0020383204239706482,
+      "undecided": 0.5094000000000001,
+      "mean pairs": 199.6408,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0028145097079686817
+      ],
+      "undecided interval": [
+       0.467016526311636,
+       0.5493786066770553
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.001,
+      "wrong if decided": 0.0015105740181268882,
+      "undecided": 0.33799999999999997,
+      "mean pairs": 273.1896,
+      "median pairs": 273.0,
+      "wrong interval": [
+       0.0,
+       0.0028145097079686817
+      ],
+      "undecided interval": [
+       0.29847852438688277,
+       0.3816727623343467
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.001,
+      "wrong if decided": 0.0011831519167061052,
+      "undecided": 0.15480000000000005,
+      "mean pairs": 374.6338,
+      "median pairs": 273.0,
+      "wrong interval": [
+       0.0,
+       0.0028145097079686817
+      ],
+      "undecided interval": [
+       0.1251399265602231,
+       0.18569372184574598
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.3116,
+      "mean pairs": 307.7976,
+      "median pairs": 356.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.26983994618058205,
+       0.35426928475499153
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.13480000000000003,
+      "mean pairs": 407.2284,
+      "median pairs": 356.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.1025570536032319,
+       0.17024206072092052
+      ]
+     }
+    },
+    "10 to 20": {
+     "1 full run": {
+      "wrong": 0.0004,
+      "wrong if decided": 0.0004,
+      "undecided": 0.0,
+      "mean pairs": 89.0,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.0,
+       0.0016552328917896347
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "3 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0008000000000000229,
+      "mean pairs": 267.0,
+      "median pairs": 267.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0024876913172192866
+      ]
+     },
+     "5 full runs": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "5 full runs, one test": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 445.0,
+      "median pairs": 445.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "suite mode": {
+      "wrong": 0.0006,
+      "wrong if decided": 0.0006,
+      "undecided": 0.0,
+      "mean pairs": 47.5912,
+      "median pairs": 46.0,
+      "wrong interval": [
+       0.0,
+       0.001968564896378663
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "reruns mode, up to 3x": {
+      "wrong": 0.0002,
+      "wrong if decided": 0.0002181976871045167,
+      "undecided": 0.08340000000000003,
+      "mean pairs": 103.954,
+      "median pairs": 81.0,
+      "wrong interval": [
+       0.0,
+       0.0011519468302140007
+      ],
+      "undecided interval": [
+       0.06168164871633053,
+       0.10900526084005832
+      ]
+     },
+     "reruns mode, up to 5x": {
+      "wrong": 0.0002,
+      "wrong if decided": 0.00020475020475020476,
+      "undecided": 0.0232,
+      "mean pairs": 112.1102,
+      "median pairs": 81.0,
+      "wrong interval": [
+       0.0,
+       0.0011519468302140007
+      ],
+      "undecided interval": [
+       0.012650777655653655,
+       0.03748067589476702
+      ]
+     },
+     "reruns mode, up to 10x": {
+      "wrong": 0.0002,
+      "wrong if decided": 0.0002003606491685033,
+      "undecided": 0.0018000000000000238,
+      "mean pairs": 115.3476,
+      "median pairs": 81.0,
+      "wrong interval": [
+       0.0,
+       0.0011519468302140007
+      ],
+      "undecided interval": [
+       0.0,
+       0.005054637929424643
+      ]
+     },
+     "complete rounds, up to 5x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.009000000000000008,
+      "mean pairs": 145.6574,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.003611916833324358,
+       0.016597606893628835
+      ]
+     },
+     "complete rounds, up to 10x": {
+      "wrong": 0.0,
+      "wrong if decided": 0.0,
+      "undecided": 0.0,
+      "mean pairs": 146.8856,
+      "median pairs": 89.0,
+      "wrong interval": [
+       0.0,
+       0.0
+      ],
+      "undecided interval": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "nothing changed": {
+    "1 full run": {
+     "wrong": 0.3208,
+     "wrong if decided": 0.3208,
+     "undecided": 0.0,
+     "mean pairs": 89.0,
+     "median pairs": 89.0,
+     "wrong interval": [
+      0.30291871950030325,
+      0.337234802544117
+     ],
+     "undecided interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "3 full runs": {
+     "wrong": 0.165,
+     "wrong if decided": 0.165,
+     "undecided": 0.0,
+     "mean pairs": 267.0,
+     "median pairs": 267.0,
+     "wrong interval": [
+      0.1487582627683878,
+      0.18161579854786394
+     ],
+     "undecided interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "3 full runs, one test": {
+     "wrong": 0.0048,
+     "wrong if decided": 0.017897091722595078,
+     "undecided": 0.7318,
+     "mean pairs": 267.0,
+     "median pairs": 267.0,
+     "wrong interval": [
+      0.003151327889645472,
+      0.006583246041554956
+     ],
+     "undecided interval": [
+      0.7011280953884125,
+      0.756110119819641
+     ]
+    },
+    "5 full runs": {
+     "wrong": 0.1194,
+     "wrong if decided": 0.1194,
+     "undecided": 0.0,
+     "mean pairs": 445.0,
+     "median pairs": 445.0,
+     "wrong interval": [
+      0.10450405664741994,
+      0.13454717844724653
+     ],
+     "undecided interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "5 full runs, one test": {
+     "wrong": 0.002,
+     "wrong if decided": 0.005571030640668524,
+     "undecided": 0.641,
+     "mean pairs": 445.0,
+     "median pairs": 445.0,
+     "wrong interval": [
+      0.0007912878994829952,
+      0.0034519168606493614
+     ],
+     "undecided interval": [
+      0.6064294368028641,
+      0.67072634100914
+     ]
+    },
+    "suite mode": {
+     "wrong": 0.3206,
+     "wrong if decided": 0.3206,
+     "undecided": 0.0,
+     "mean pairs": 79.7032,
+     "median pairs": 86.0,
+     "wrong interval": [
+      0.30282817259430883,
+      0.3368441969156265
+     ],
+     "undecided interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "reruns mode, up to 3x": {
+     "wrong": 0.0028,
+     "wrong if decided": 0.029535864978902954,
+     "undecided": 0.9052,
+     "mean pairs": 256.3288,
+     "median pairs": 267.0,
+     "wrong interval": [
+      0.0016060710448073223,
+      0.0040634718723595135
+     ],
+     "undecided interval": [
+      0.8734207868576049,
+      0.9245355442166329
+     ]
+    },
+    "reruns mode, up to 5x": {
+     "wrong": 0.0028,
+     "wrong if decided": 0.0202020202020202,
+     "undecided": 0.8613999999999999,
+     "mean pairs": 413.672,
+     "median pairs": 445.0,
+     "wrong interval": [
+      0.0016060710448073223,
+      0.0040634718723595135
+     ],
+     "undecided interval": [
+      0.8287576481699943,
+      0.8836192131042481
+     ]
+    },
+    "reruns mode, up to 10x": {
+     "wrong": 0.0028,
+     "wrong if decided": 0.011217948717948718,
+     "undecided": 0.7504,
+     "mean pairs": 771.79,
+     "median pairs": 890.0,
+     "wrong interval": [
+      0.0016060710448073223,
+      0.0040634718723595135
+     ],
+     "undecided interval": [
+      0.7128560483455658,
+      0.7810589790344238
+     ]
+    },
+    "complete rounds, up to 5x": {
+     "wrong": 0.0004,
+     "wrong if decided": 0.0029498525073746317,
+     "undecided": 0.8644000000000001,
+     "mean pairs": 426.2744,
+     "median pairs": 445.0,
+     "wrong interval": [
+      0.0,
+      0.0010062538261990993
+     ],
+     "undecided interval": [
+      0.8311806187033653,
+      0.889299926161766
+     ]
+    },
+    "complete rounds, up to 10x": {
+     "wrong": 0.0004,
+     "wrong if decided": 0.0014144271570014145,
+     "undecided": 0.7172000000000001,
+     "mean pairs": 784.001,
+     "median pairs": 890.0,
+     "wrong interval": [
+      0.0,
+      0.0010062538261990993
+     ],
+     "undecided interval": [
+      0.6783925294876099,
+      0.7505156055092811
+     ]
+    }
+   },
+   "on the line": {
+    "1 full run": {
+     "pass": 0.5152,
+     "fail": 0.4848,
+     "undecided": 0.0
+    },
+    "3 full runs": {
+     "pass": 0.5037,
+     "fail": 0.4963,
+     "undecided": 0.0
+    },
+    "3 full runs, one test": {
+     "pass": 0.0512,
+     "fail": 0.0496,
+     "undecided": 0.8992
+    },
+    "5 full runs": {
+     "pass": 0.532,
+     "fail": 0.468,
+     "undecided": 0.0
+    },
+    "5 full runs, one test": {
+     "pass": 0.053,
+     "fail": 0.0489,
+     "undecided": 0.8981
+    },
+    "suite mode": {
+     "pass": 0.5151,
+     "fail": 0.4849,
+     "undecided": 0.0
+    },
+    "reruns mode, up to 3x": {
+     "pass": 0.0166,
+     "fail": 0.0179,
+     "undecided": 0.9655
+    },
+    "reruns mode, up to 5x": {
+     "pass": 0.0192,
+     "fail": 0.0201,
+     "undecided": 0.9607
+    },
+    "reruns mode, up to 10x": {
+     "pass": 0.0224,
+     "fail": 0.0231,
+     "undecided": 0.9545
+    },
+    "complete rounds, up to 5x": {
+     "pass": 0.0002,
+     "fail": 0.0004,
+     "undecided": 0.9994
+    },
+    "complete rounds, up to 10x": {
+     "pass": 0.0003,
+     "fail": 0.0005,
+     "undecided": 0.9992
+    }
+   }
+  }
+ },
+ "recorded runs last": {
+  "3": 68.0,
+  "5": 150.0,
+  "10": 409.0
+ }
+}
