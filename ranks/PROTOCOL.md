@@ -175,3 +175,5 @@ Added after all results above had been seen, following an independent review:
    - Second check with other systems: Lite against the Verified tasks that are not in Lite.
    - The score gaps of the unseparated pairs are compared with those of the unseparated records, since the two groups
      need not be alike.
+10. **Follow-up on reruns.** What a second run of the same agents changes on Terminal-Bench 2.0 is a separate, exploratory study: a
+    reviewer's trial results had been seen first. It has its own [protocol](../reruns/PROTOCOL.md).
