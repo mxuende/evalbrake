@@ -105,3 +105,13 @@ boards publish. Disagreements are reported.
 These results concern sampling of items: whether the ranking would survive a fresh set of similar
 tasks. They say nothing about contamination, cheating, cost or usefulness, and nothing about whether
 two systems are equally good.
+
+## Deviations
+
+Decided after reading file contents but before any score was aggregated or viewed:
+
+1. **ARC answers are graded here.** Upstream leaves the `correct` field empty for many systems, which the
+   first version of the reader took for failures. Answers are now compared with the official solutions
+   (fchollet/ARC-AGI and arcprize/ARC-AGI-2, Apache-2.0). Where upstream did grade, we agree on every answer.
+2. **Terminal-Bench dataset labels.** Submitters name the dataset freely. Only trials labelled as
+   version 2.1 are excluded; all other labels in the 2.0 folder count as 2.0.

@@ -1,0 +1,57 @@
+name: Update rank data
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: update-ranks
+  cancel-in-progress: false
+jobs:
+  update-ranks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.13
+      - name: Reproduce ranks
+        run: uv run --no-sync python ranks/reproduce.py --update
+      - name: Check for changes
+        id: changes
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit and force-push update-ranks
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B update-ranks
+          git add -A
+          git commit -m "Update rank data"
+          git push --force origin HEAD:refs/heads/update-ranks
+      - name: Open pull request if none is open
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh pr list --head update-ranks --state open --json number --jq 'length')
+          if [ "$existing" = "0" ]; then
+            body=$(printf '%s\n\n%s\n\n%s\n' \
+              "The pinned rank data moved." \
+              "Please review the prose in the README and report: a headline number may have changed." \
+              "$(git diff --stat HEAD^ HEAD)")
+            gh pr create --base main --head update-ranks \
+              --title "Update rank data" --body "$body"
+          fi

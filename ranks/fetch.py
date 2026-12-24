@@ -71,8 +71,16 @@ def checkout(name: str, source: dict[str, Any]) -> Path:
         git("config", "filter.lfs.required", "false", cwd=where)
         git("sparse-checkout", "set", "--no-cone", *source["paths"], cwd=where)
     print(f"fetching {name} at {commit[:12]}")
-    git("fetch", "-q", "--depth=1", "--filter=blob:none", "origin", commit, cwd=where)
-    git("checkout", "-q", "--force", commit, cwd=where)
+    # Filtering saves gigabytes on most sources, but not where nearly every file is wanted.
+    lazy = [] if source.get("whole") else ["--filter=blob:none"]
+    for attempt in range(3):
+        try:
+            git("fetch", "-q", "--depth=1", *lazy, "origin", commit, cwd=where)
+            git("checkout", "-q", "--force", commit, cwd=where)
+            break
+        except SystemExit:  # servers drop long transfers; what arrived is kept
+            if attempt == 2:
+                raise
     (where / ".done").write_text(commit)
     return where
 
@@ -152,11 +160,12 @@ def terminal_bench(root: Path) -> Iterator[Board]:
     base = root / "submissions" / "terminal-bench" / "2.0"
     for path in base.glob("*/*/*/result.json"):
         trial, system = read(path), path.parts[len(base.parts)]
-        if not str(trial.get("source") or "").endswith("terminal-bench"):
+        # Submitters label the dataset in many ways; only version 2.1 is a different task set.
+        if re.search(r"2[.-]1$", str(trial.get("source") or "")):
             other_version.add(system)
             continue
         rewards = (trial.get("verifier_result") or {}).get("rewards") or {}
-        runs[system][trial["task_name"]].append(float(rewards.get("reward") or 0.0))
+        runs[system][trial["task_name"].split("/")[-1]].append(float(rewards.get("reward") or 0.0))
         last[system] = max(last[system], str(trial.get("finished_at") or ""))
     tasks = sorted({t for tried in runs.values() for t in tried})
     board = Board("terminal-bench", "Terminal-Bench 2.0", "terminal-bench", tasks, tasks, [])
@@ -205,23 +214,42 @@ def multi_swe_bench(root: Path) -> Iterator[Board]:
 
 def arc(version: int, size: int) -> Callable[[Path], Iterator[Board]]:
     def reader(root: Path) -> Iterator[Board]:
-        folders = [f for f in sorted(root.iterdir()) if f.is_dir() and f.name != ".git"]
-        files = {f: {p.stem: p for p in f.glob("*.json") if p.stem != "results"} for f in folders}
-        items = sorted({task for tasks in files.values() for task in tasks})
+        # Upstream leaves "correct" empty for many systems, so every answer is graded here.
+        solutions = {
+            path.stem: [test["output"] for test in read(path)["test"]]
+            for path in (root.parent / f"{root.name}-answers" / "data" / "evaluation").glob(
+                "*.json"
+            )
+        }
+        items = sorted(solutions)
         if len(items) != size:
             raise SystemExit(f"ARC-AGI-{version}: expected {size} tasks, found {len(items)}")
         title = f"ARC-AGI-{version} public eval"
         board = Board(f"arc-agi-{version}", title, f"arc-agi-{version}", items, items, [])
-        for folder, tasks in files.items():
-            if len(tasks) < size:
-                board.excluded[folder.name] = f"{size - len(tasks)} tasks missing upstream"
+        agree = differ = 0
+        for folder in sorted(f for f in root.iterdir() if f.is_dir() and f.name != ".git"):
+            tasks = {path.stem: path for path in folder.glob("*.json")}
+            missing = [task for task in items if task not in tasks]
+            if missing:
+                board.excluded[folder.name] = f"{len(missing)} tasks missing upstream"
                 continue
             passes = []
             for task in items:
-                inputs = read(tasks[task])
-                hit = [any((a or {}).get("correct") for a in one.values()) for one in inputs]
-                passes.append(sum(hit) / len(hit))
+                solved = [False] * len(solutions[task])
+                for position, attempts in enumerate(read(tasks[task])):
+                    for attempt in attempts.values():
+                        if attempt is None:
+                            continue
+                        pair = (attempt.get("metadata") or {}).get("pair_index")
+                        pair = position if pair is None else pair
+                        right = attempt.get("answer") == solutions[task][pair]
+                        solved[pair] |= right
+                        if isinstance(attempt.get("correct"), bool):
+                            agree += attempt["correct"] == right
+                            differ += attempt["correct"] != right
+                passes.append(sum(solved) / len(solved))
             keep(board, System(folder.name, passes, [1] * size))
+        print(f"{title}: our grading matches upstream on {agree} of {agree + differ} answers")
         yield board
 
     return reader
@@ -310,11 +338,16 @@ def main() -> None:
     CACHE.mkdir(exist_ok=True)
     sources = read(SOURCES)
     if args.update:
-        for source in sources.values():
+        for source in [
+            *sources.values(),
+            *(s["answers"] for s in sources.values() if "answers" in s),
+        ]:
             source["commit"] = git("ls-remote", source["url"], "HEAD").split()[0]
         text = json.dumps(sources, indent=2, ensure_ascii=False)
         SOURCES.write_text(text + "\n", encoding="utf-8", newline="\n")
     for name, source in sources.items():
+        if "answers" in source:
+            checkout(f"{name}-answers", source["answers"])
         for board in READERS[name](checkout(name, source)):
             save(board, source)
 
