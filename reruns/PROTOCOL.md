@@ -144,3 +144,5 @@ Added after the first full run had been seen:
    (24% against 31% dropped more than 2 points). We added a comparison with runs shuffled within tasks, to see whether chance explains it.
 4. **Wider margins.** With a 2-point margin most comparisons of an unchanged system stay undecided. We added margins of 3, 5 and 10 points
    for that case, to show users what is realistic.
+5. **Recomputation.** A1 is exact in integers as planned. A2 uses the same exact distribution in double precision, through a Fourier transform. For A2 the
+   tolerance is four standard errors of a single pair, because pairs of one repetition are not independent. First place is simulated again.

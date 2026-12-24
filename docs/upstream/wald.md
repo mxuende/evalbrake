@@ -27,4 +27,6 @@ dispatch order.
 finite suite, betting against the conditional mean `(N*m - S) / (N - t + 1)` (sampling without replacement,
 Waudby-Smith and Ramdas 2024) stays valid and always ends in a decision. On streams of 500 cases it needed 289
 cases on average where the current test needed 360. It answers a narrower question, what the full suite would
-say, so it should be opt-in.
+say, so it should be opt-in. For agents whose results vary, that verdict is itself unstable: on Terminal-Bench 2.0, a second full
+run reversed it in 37% of comparisons between systems at most 5 points apart ([study](../rerun-report.md)). For them the
+current `EProcess` is the right tool, if cases are drawn at random with replacement and both systems run afresh each time. That may deserve a sentence in the docs too.

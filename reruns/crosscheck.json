@@ -1,0 +1,642 @@
+{
+ "mismatches": [],
+ "checks": [
+  {
+   "what": "tasks with other counts than in ranks/data (5734 compared)",
+   "study": 0,
+   "recomputed": 0,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "same system, more than 2 points lower",
+   "study": 0.33003106060606063,
+   "recomputed": 0.3297259389406834,
+   "tolerance": 0.0016273847290681693,
+   "ok": true
+  },
+  {
+   "what": "  interval, low end, 2 points",
+   "study": 0.31640886363636367,
+   "recomputed": 0.31641169972328737,
+   "tolerance": 0.006,
+   "ok": true
+  },
+  {
+   "what": "  interval, high end, 2 points",
+   "study": 0.33994742424242425,
+   "recomputed": 0.34093349017962066,
+   "tolerance": 0.006,
+   "ok": true
+  },
+  {
+   "what": "same system, more than 5 points lower",
+   "study": 0.10323636363636364,
+   "recomputed": 0.10353161886677735,
+   "tolerance": 0.0010517505732221017,
+   "ok": true
+  },
+  {
+   "what": "  interval, low end, 5 points",
+   "study": 0.09367638257575757,
+   "recomputed": 0.09343494902478527,
+   "tolerance": 0.006,
+   "ok": true
+  },
+  {
+   "what": "  interval, high end, 5 points",
+   "study": 0.11235236742424243,
+   "recomputed": 0.11292184805443684,
+   "tolerance": 0.006,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap at most 5, margin 0",
+   "study": 736,
+   "recomputed": 736,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap at most 5, margin 0",
+   "study": 0.39161677989130433,
+   "recomputed": 0.3914127205073545,
+   "tolerance": 0.013804602210346694,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap under 2, margin 0",
+   "study": 294,
+   "recomputed": 294,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap under 2, margin 0",
+   "study": 0.5350018707482993,
+   "recomputed": 0.5350216674620718,
+   "tolerance": 0.014107401824806041,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 2 to 5, margin 0",
+   "study": 442,
+   "recomputed": 442,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 2 to 5, margin 0",
+   "study": 0.2962429864253393,
+   "recomputed": 0.295890027284081,
+   "tolerance": 0.012910123749613148,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 5 to 10, margin 0",
+   "study": 686,
+   "recomputed": 686,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 5 to 10, margin 0",
+   "study": 0.05043731778425655,
+   "recomputed": 0.050414457048880125,
+   "tolerance": 0.006188559739994225,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 10 and more, margin 0",
+   "study": 2868,
+   "recomputed": 2868,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 10 and more, margin 0",
+   "study": 0.00038561715481171547,
+   "recomputed": 0.0003819522162811203,
+   "tolerance": 0.0005526708451044605,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap at most 5, margin 2",
+   "study": 736,
+   "recomputed": 736,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap at most 5, margin 2",
+   "study": 0.37181834239130435,
+   "recomputed": 0.37153405648944365,
+   "tolerance": 0.013667377257043652,
+   "ok": true
+  },
+  {
+   "what": "  interval, low end",
+   "study": 0.35370488075344475,
+   "recomputed": 0.3522993350646705,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "  interval, high end",
+   "study": 0.3948555596153846,
+   "recomputed": 0.3952369238465659,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap under 2, margin 2",
+   "study": 294,
+   "recomputed": 294,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap under 2, margin 2",
+   "study": 0.47099030612244897,
+   "recomputed": 0.4709126249255931,
+   "tolerance": 0.014118184716493287,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 2 to 5, margin 2",
+   "study": 442,
+   "recomputed": 442,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 2 to 5, margin 2",
+   "study": 0.3058532805429864,
+   "recomputed": 0.3054315697920954,
+   "tolerance": 0.013027451814270717,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 5 to 10, margin 2",
+   "study": 686,
+   "recomputed": 686,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 5 to 10, margin 2",
+   "study": 0.06746545189504373,
+   "recomputed": 0.06732532502972545,
+   "tolerance": 0.007087601887203726,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 10 and more, margin 2",
+   "study": 2868,
+   "recomputed": 2868,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 10 and more, margin 2",
+   "study": 0.0006610006973500697,
+   "recomputed": 0.000655561919403863,
+   "tolerance": 0.0007239514668670493,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap at most 5, margin 5",
+   "study": 736,
+   "recomputed": 736,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap at most 5, margin 5",
+   "study": 0.21845360054347826,
+   "recomputed": 0.21831219393305987,
+   "tolerance": 0.011684245115990812,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap under 2, margin 5",
+   "study": 294,
+   "recomputed": 294,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap under 2, margin 5",
+   "study": 0.1626784013605442,
+   "recomputed": 0.16253884293401527,
+   "tolerance": 0.01043532337675021,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 2 to 5, margin 5",
+   "study": 442,
+   "recomputed": 442,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 2 to 5, margin 5",
+   "study": 0.2555529411764706,
+   "recomputed": 0.2554103052310669,
+   "tolerance": 0.012334533026031918,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 5 to 10, margin 5",
+   "study": 686,
+   "recomputed": 686,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 5 to 10, margin 5",
+   "study": 0.19576647230320698,
+   "recomputed": 0.19565196661132378,
+   "tolerance": 0.011220419763001569,
+   "ok": true
+  },
+  {
+   "what": "pairs, gap 10 and more, margin 5",
+   "study": 2868,
+   "recomputed": 2868,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "reversed verdicts, gap 10 and more, margin 5",
+   "study": 0.0052953277545327755,
+   "recomputed": 0.005285813025369443,
+   "tolerance": 0.00205092626996297,
+   "ok": true
+  },
+  {
+   "what": "no shared leader",
+   "study": 0.34395,
+   "recomputed": 0.34775,
+   "tolerance": 0.03291067164310082,
+   "ok": true
+  },
+  {
+   "what": "draws until 3 recorded runs run out",
+   "study": 68.0,
+   "recomputed": 67.0,
+   "tolerance": 2.72,
+   "ok": true
+  },
+  {
+   "what": "draws until 5 recorded runs run out",
+   "study": 150.0,
+   "recomputed": 149.0,
+   "tolerance": 6.0,
+   "ok": true
+  },
+  {
+   "what": "draws until 10 recorded runs run out",
+   "study": 409.0,
+   "recomputed": 409.0,
+   "tolerance": 16.36,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, 1 full run, wrong",
+   "study": 0.3246,
+   "recomputed": 0.3075,
+   "tolerance": 0.09731878075685083,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, 1 full run, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, 1 full run, pairs",
+   "study": 89.0,
+   "recomputed": 89.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, 5 full runs, wrong",
+   "study": 0.1364,
+   "recomputed": 0.1375,
+   "tolerance": 0.07133544510269772,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, 5 full runs, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, 5 full runs, pairs",
+   "study": 445.0,
+   "recomputed": 445.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, suite mode, wrong",
+   "study": 0.3246,
+   "recomputed": 0.3225,
+   "tolerance": 0.09731878075685083,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, suite mode, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, suite mode, pairs",
+   "study": 79.1942,
+   "recomputed": 78.77,
+   "tolerance": 3.1443584223888625,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, reruns mode, up to 5x, wrong",
+   "study": 0.003,
+   "recomputed": 0.0075,
+   "tolerance": 0.011367110450769801,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, reruns mode, up to 5x, undecided",
+   "study": 0.8826,
+   "recomputed": 0.8525,
+   "tolerance": 0.06690489345331924,
+   "ok": true
+  },
+  {
+   "what": "nothing changed, reruns mode, up to 5x, pairs",
+   "study": 417.6878,
+   "recomputed": 409.665,
+   "tolerance": 20.260800277519902,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, 1 full run, wrong",
+   "study": 0.3076,
+   "recomputed": 0.295,
+   "tolerance": 0.09592097147131069,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, 1 full run, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, 1 full run, pairs",
+   "study": 89.0,
+   "recomputed": 89.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, 5 full runs, wrong",
+   "study": 0.1406,
+   "recomputed": 0.1575,
+   "tolerance": 0.07224906122573496,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, 5 full runs, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, 5 full runs, pairs",
+   "study": 445.0,
+   "recomputed": 445.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, suite mode, wrong",
+   "study": 0.3076,
+   "recomputed": 0.2925,
+   "tolerance": 0.09592097147131069,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, suite mode, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, suite mode, pairs",
+   "study": 81.0842,
+   "recomputed": 81.7575,
+   "tolerance": 2.6195546689042555,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, reruns mode, up to 5x, wrong",
+   "study": 0.008,
+   "recomputed": 0.0,
+   "tolerance": 0.018515809461106474,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, reruns mode, up to 5x, undecided",
+   "study": 0.9198,
+   "recomputed": 0.9375,
+   "tolerance": 0.05645153560355999,
+   "ok": true
+  },
+  {
+   "what": "1 to 3, reruns mode, up to 5x, pairs",
+   "study": 422.8838,
+   "recomputed": 428.08,
+   "tolerance": 15.24430167483892,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, 1 full run, wrong",
+   "study": 0.0948,
+   "recomputed": 0.0875,
+   "tolerance": 0.060886122162607796,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, 1 full run, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, 1 full run, pairs",
+   "study": 89.0,
+   "recomputed": 89.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, 5 full runs, wrong",
+   "study": 0.0092,
+   "recomputed": 0.0075,
+   "tolerance": 0.01984398024590833,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, 5 full runs, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, 5 full runs, pairs",
+   "study": 445.0,
+   "recomputed": 445.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, suite mode, wrong",
+   "study": 0.0968,
+   "recomputed": 0.095,
+   "tolerance": 0.061457022641842975,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, suite mode, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, suite mode, pairs",
+   "study": 74.6758,
+   "recomputed": 74.8775,
+   "tolerance": 3.5515504697801497,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, reruns mode, up to 5x, wrong",
+   "study": 0.002,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, reruns mode, up to 5x, undecided",
+   "study": 0.6144000000000001,
+   "recomputed": 0.63,
+   "tolerance": 0.10116632862766149,
+   "ok": true
+  },
+  {
+   "what": "3 to 8, reruns mode, up to 5x, pairs",
+   "study": 356.2842,
+   "recomputed": 355.44,
+   "tolerance": 28.7119817517885,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, 1 full run, wrong",
+   "study": 0.0038,
+   "recomputed": 0.005,
+   "tolerance": 0.012788126993426364,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, 1 full run, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, 1 full run, pairs",
+   "study": 89.0,
+   "recomputed": 89.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, 5 full runs, wrong",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, 5 full runs, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, 5 full runs, pairs",
+   "study": 445.0,
+   "recomputed": 445.0,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, suite mode, wrong",
+   "study": 0.0042,
+   "recomputed": 0.005,
+   "tolerance": 0.013441649898728949,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, suite mode, undecided",
+   "study": 0.0,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, suite mode, pairs",
+   "study": 54.9188,
+   "recomputed": 55.45,
+   "tolerance": 4.2814142856903965,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, reruns mode, up to 5x, wrong",
+   "study": 0.0004,
+   "recomputed": 0.0,
+   "tolerance": 0.009295160030897802,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, reruns mode, up to 5x, undecided",
+   "study": 0.06620000000000004,
+   "recomputed": 0.055,
+   "tolerance": 0.05167706059752239,
+   "ok": true
+  },
+  {
+   "what": "8 to 18, reruns mode, up to 5x, pairs",
+   "study": 158.1124,
+   "recomputed": 156.6575,
+   "tolerance": 26.03068377983177,
+   "ok": true
+  }
+ ]
+}

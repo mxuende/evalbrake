@@ -17,6 +17,11 @@ Stopping early answers the second and, done naively, ruins the first.
 | Unit of analysis | Paired difference per case | Both systems see the same cases. Pairing removes case difficulty from the noise. |
 | Evidence | Betting wealth process, `src/evalbrake/stats/betting.py` | Valid at every sample size at once. Group-sequential designs (O'Brien-Fleming) need the number of looks fixed in advance. Normal-approximation sequential tests are only asymptotically valid, and early stopping happens at small n. |
 | Default question | "What would the full suite say?" (finite population, without replacement) | It is what replacing a full run requires, needs no i.i.d. assumption, and always ends in a verdict. `estimand: population` asks the harder question of generalising to unseen cases. |
+| Systems whose results vary | `estimand: reruns`: draw a case at random with replacement, run both sides afresh | The full-run verdict is itself noisy ([report](rerun-report.md)). Single draws keep the guarantee exact after every pair; complete rounds would only allow a look per round. Kept optional: it costs more and may end undecided. |
+| Cache and reruns | Key includes the comparison's seed, side, suite and draw number | A cached answer is not new evidence. The same seed repeats the same draws, so it can resume; nothing else is shared, not even between two identical sides. |
+| Recorded runs used up | Stop, INCONCLUSIVE | Using a run twice would pretend to have more data. |
+| Undecided | Say so, with a rough forecast | Forcing a verdict is what makes one full run wrong so often. |
+| Repeats of whole trials (`run.trials`) | Rejected with `reruns` | Two ways of repeating at once would be confusing, and one run per draw spreads the money over more cases. |
 | Bet sizing | Average over a fixed grid of stakes | Nothing to tune. |
 | Commit order | Shuffled order, never completion order | Slow cases fail more. See `runner.py` and the study. |
 | Evaluation errors | Abort without a verdict | Dropping crashed cases is selection bias. Scoring them 0 blames the candidate for a rate limit. |
@@ -28,8 +33,8 @@ Stopping early answers the second and, done naively, ruins the first.
 ```
 models.py       Case, Outcome
 stats/betting.py  wealth process                     no I/O, numpy only
-gate.py         metrics -> verdict, interval         no I/O
-runner.py       concurrency, ordered commit, budget
+gate.py         metrics -> verdict, interval, forecast   no I/O
+runner.py       shuffle or random draws, concurrency, ordered commit, budget
 targets.py      OpenAI-compatible HTTP, command, Python callable
 scorers.py      output -> score in [0, 1]
 store.py        SQLite cache of outcomes
