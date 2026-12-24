@@ -17,11 +17,13 @@ layouts and field names were inspected.
 Rank intervals for leaderboards exist: Neuhof and Benjamini (2606.08679, 2607.16259), anytime-valid
 versions by Khosravi and Huo (2609.32211) and Gao et al. (2609.32248), and paired resolution
 diagnostics by Kotawala (2605.30315). A position paper tests assumptions behind top-model claims
-on ten boards (2605.17273). None of those we read looks at leaderboards *over time*.
+on ten boards (2605.17273).
 
-The question we could not find answered: **when a leaderboard record is broken, how often do the
-published per-item results separate the new record from the one it replaced?** Our search was a handful of
-queries, not a systematic review, so this is "we found no earlier count", not "first".
+The question: **when a leaderboard record is broken, how often do the published per-item results separate the
+new record from the one it replaced?**
+
+*Corrected on 2026-12-24.* The first version of this section said that we had found no earlier work on
+leaderboards over time. That was wrong. See deviation 7.
 
 ## Data
 
@@ -132,3 +134,42 @@ Found after the first full analysis:
 
 6. **Stale ARC-AGI-1 matrix.** The first run used a matrix built before deviation 1 was fixed, with 32 systems.
    All matrices were rebuilt and everything was run again. ARC boards do not enter the record count.
+
+Added after all results above had been seen, following an independent review:
+
+7. **Earlier work we had missed.** Records and top ranks have been studied over time: Card et al. 2020 (2010.06595)
+   tested 143 SQuAD 2.0 submissions in time order against the earlier best; Lin et al. 2021 (2102.12887) tested the
+   successive leaders of MS MARCO document ranking, mostly against the first one; Xu et al. 2026 (2611.22227)
+   compared the 13 rises of SWE-bench Verified in 2025 with their estimate of selection bias; and 2611.13541 tracked the
+   number of tiers in its top ten since 2024. The report now says what each did and what we add.
+8. **Records that really happened.** The pre-specified count (70 records, 25 separated) uses submission dates and includes
+   entries that were filled in later. It stays in the report. The README uses a second count, the *public
+   history*, defined here:
+   - An entry counts from the day it was first committed to the board's public repository. Entries already in the
+     oldest commit of a repository keep their submission date, because nothing better is known.
+   - A record counts only after the board was public: SWE-bench Test 2023-10-10 (paper), Lite 2024-03-19,
+     Verified 2024-08-13, Multi-SWE-bench 2025-04-03 (paper). The best earlier entry is the leader at that moment.
+   - Terminal-Bench 2.0 was public from 2025-11-07, but its website also ranked entries without public per-task
+     results. An archived copy of 2026-01-11 shows 64.9% at the top, while our first "leader" stood at rank 34
+     with 42.7%. Its history therefore starts on 2026-02-05, when for the first time an entry in our data (69.9%)
+     was the best on the website. This removes the only separated record of that board.
+   - Check: the source of swebench.com is public too and shows who was displayed at the top on every day since
+     2024-07-29. Those leaders are compared with ours. The site is updated in batches, so it can skip leaders that
+     the repository had for a few days.
+   We had already seen which records these rules affect, and the list of displayed leaders, but not the total.
+9. **Retest (new, exploratory).** Does a verdict on a small board hold on other tasks? SWE-bench Verified and Lite are
+   subsets of SWE-bench Test. For systems on both, the *retest set* is every Test task that is not on the small board.
+   A trial run by a reviewer had been seen (16 systems; 101 of 102 separated pairs and 15 of 18 others kept their
+   order), so this is not a blind test. Rules, written before our own run:
+   - Systems match if their folder names agree after the date prefix is removed. This gives 22 systems for Verified
+     and 17 for Lite. The trial run compared full names.
+   - A pair with different scores on the small board is *separated* if the exact one-sided test gives p < 0.05 for
+     the higher system, the same test as for records. On the retest set we report whether the same system is
+     ahead, and whether that is significant with the same test in either direction.
+   - Pairs share systems and are not independent. We report the range when each system is left out in turn, and a
+     95% interval from resampling systems, not pairs.
+   - Sensitivity: identical folder names only; only systems whose two uploads agree on at least 95% of the shared
+     tasks (some uploads come from different runs); two-sided tests.
+   - Second check with other systems: Lite against the Verified tasks that are not in Lite.
+   - The score gaps of the unseparated pairs are compared with those of the unseparated records, since the two groups
+     need not be alike.
