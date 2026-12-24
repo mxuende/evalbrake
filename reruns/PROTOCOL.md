@@ -134,4 +134,5 @@ Submissions were not run side by side, so differences between two systems includ
 
 ## Deviations
 
-None yet.
+1. **Nothing changed** (added before part B was run). A further 5,000 comparisons of a system with itself: true difference zero, margin 2.
+   This is the most common use of such a gate, and the groups above contain only different systems.
