@@ -96,10 +96,33 @@ class WealthProcess:
         """Log evidence that the mean is *below* each hypothesis."""
         return self._with_certainty(self._log_down, direction=-1)
 
+    def draws_needed(self, at: int, log_up: float, log_down: float) -> float | None:
+        """Forecast the total draws until wealth at grid point ``at`` reaches a threshold.
+
+        Assumes the best sub-bettor keeps its average pace. It must reach the threshold
+        times the number of stakes, because wealth is the average over the stakes. None if
+        no sub-bettor is ahead.
+        """
+        needs = [
+            self.n * (threshold + np.log(STAKES.size)) / best
+            for threshold, best in (
+                (log_up, self._log_up[at].max()),
+                (log_down, self._log_down[at].max()),
+            )
+            if best > 0
+        ]
+        return float(min(needs)) if needs else None
+
     def _with_certainty(self, log_wealth: Floats, direction: int) -> Floats:
         out = _log_mean_exp(log_wealth)
         if self.population is None:
-            return out
+            # Scores of [0, 1] average 0 (or 1) only if all of them are 0 (or 1). The bets
+            # cannot see this, because they sit out at these two means.
+            if direction > 0:
+                contradicted = (self.means <= _EPS) & (self.total > _EPS)
+            else:
+                contradicted = (self.means >= 1 - _EPS) & (self.total < self.n - _EPS)
+            return np.where(contradicted, np.inf, out)
         # Scores still owed if the hypothesis is true. A negative debt, or one the
         # remaining cases cannot pay, contradicts it with certainty.
         owed = self.population * self.means - self.total

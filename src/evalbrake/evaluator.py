@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .models import Case, Evaluate, Outcome
+from .runner import RunsExhausted
 from .scorers import Scorer
 from .store import OutcomeCache, cache_key
 from .targets import Target
@@ -25,15 +26,19 @@ def build_evaluator(
     scorer_specs: Any,
     trials: int,
     cache: OutcomeCache | None,
+    scope: str | None = None,
 ) -> Evaluate:
-    """Evaluate one case over ``trials`` concurrent runs, averaging its scores."""
+    """Evaluate one case over ``trials`` concurrent runs, averaging its scores.
+
+    ``scope`` keeps reruns apart in the cache, see :func:`evalbrake.store.rerun_scope`.
+    """
     if trials < 1:
         raise ValueError("trials must be at least 1")
     if not scorers:
         raise ValueError("at least one scorer is required")
 
     async def run_trial(case: Case, index: int) -> Outcome:
-        key = cache_key(target.fingerprint, scorer_specs, case, index)
+        key = cache_key(target.fingerprint, scorer_specs, case, index, scope)
         if cache is not None:
             hit = cache.get(key)
             if hit is not None:
@@ -67,8 +72,13 @@ def build_evaluator(
     return evaluate
 
 
-def _rows(path: Path) -> Iterator[tuple[str, str, dict[str, Any]]]:
-    """Yield (location, id, row) for each JSONL line, rejecting malformed or repeated ids."""
+def _rows(
+    path: Path, repeats: bool = False, hint: str = ""
+) -> Iterator[tuple[str, str, dict[str, Any]]]:
+    """Yield (location, id, row) for each JSONL line, rejecting malformed ids.
+
+    Repeated ids are rejected too, unless ``repeats`` says they are several runs.
+    """
     seen: set[str] = set()
     # Not splitlines(): JSON strings may contain U+2028, which it treats as a line break.
     for number, line in enumerate(path.read_text(encoding="utf-8-sig").split("\n"), start=1):
@@ -86,16 +96,26 @@ def _rows(path: Path) -> Iterator[tuple[str, str, dict[str, Any]]]:
         if isinstance(row["id"], bool) or not isinstance(row["id"], str | int):
             raise ValueError(f"{where}: id must be a string or integer")
         case_id = str(row["id"])
-        if case_id in seen:
-            raise ValueError(f"{where}: duplicate id {case_id!r}")
+        if case_id in seen and not repeats:
+            raise ValueError(f"{where}: duplicate id {case_id!r}{hint}")
         seen.add(case_id)
         yield where, case_id, row
 
 
 def load_recorded(path: str | Path) -> dict[str, Outcome]:
-    """Load outcomes recorded earlier, keyed by case id."""
-    outcomes: dict[str, Outcome] = {}
-    for where, case_id, row in _rows(Path(path)):
+    """Load outcomes recorded earlier, one per case, keyed by case id."""
+    return {case_id: runs[0] for case_id, runs in _recorded(path, repeats=False).items()}
+
+
+def load_recorded_runs(path: str | Path) -> dict[str, list[Outcome]]:
+    """Load recorded outcomes with any number of lines (runs) per case, in file order."""
+    return _recorded(path, repeats=True)
+
+
+def _recorded(path: str | Path, repeats: bool) -> dict[str, list[Outcome]]:
+    outcomes: dict[str, list[Outcome]] = {}
+    hint = " (several runs per case need the estimand 'reruns')"
+    for where, case_id, row in _rows(Path(path), repeats, hint):
         scores = row.get("scores")
         if not isinstance(scores, dict):
             raise ValueError(f"{where}: 'scores' must be an object")
@@ -107,22 +127,28 @@ def load_recorded(path: str | Path) -> dict[str, Outcome]:
             raise ValueError(f"{where}: 'cost_usd' must be a finite number")
         if output is not None and not isinstance(output, str):
             raise ValueError(f"{where}: 'output' must be a string or null")
-        outcomes[case_id] = Outcome(
-            {name: float(value) for name, value in scores.items()}, output, float(cost), cached=True
-        )
+        clean = {name: float(value) for name, value in scores.items()}
+        outcome = Outcome(clean, output, float(cost), cached=True)
+        outcomes.setdefault(case_id, []).append(outcome)
     return outcomes
 
 
-def recorded_evaluator(path: str | Path) -> Evaluate:
-    """Serve outcomes from a recorded JSONL file, keyed by case id."""
+def recorded_evaluator(path: str | Path, reruns: bool = False) -> Evaluate:
+    """Serve outcomes from a recorded JSONL file, keyed by case id.
+
+    With ``reruns``, a file may hold several runs per case. The k-th draw of a case gets its
+    k-th run, so no run is used twice, and drawing a case too often raises RunsExhausted.
+    """
     file_path = Path(path)
-    outcomes = load_recorded(file_path)
+    recorded = _recorded(file_path, repeats=reruns)
 
     async def evaluate(case: Case) -> Outcome:
-        try:
-            return outcomes[case.id]
-        except KeyError:
-            raise KeyError(f"case {case.id!r} not found in recorded file {file_path}") from None
+        if case.id not in recorded:
+            raise KeyError(f"case {case.id!r} not found in recorded file {file_path}")
+        runs, index = recorded[case.id], case.run or 0
+        if index >= len(runs):
+            raise RunsExhausted(f"all {len(runs)} recorded runs of case {case.id!r} are used")
+        return runs[index]
 
     return evaluate
 
@@ -140,4 +166,10 @@ def load_cases(path: str | Path) -> list[Case]:
     return cases
 
 
-__all__ = ["build_evaluator", "load_cases", "load_recorded", "recorded_evaluator"]
+__all__ = [
+    "build_evaluator",
+    "load_cases",
+    "load_recorded",
+    "load_recorded_runs",
+    "recorded_evaluator",
+]

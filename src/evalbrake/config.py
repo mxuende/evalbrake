@@ -12,7 +12,8 @@ from typing import Any
 import yaml
 
 from ._imports import load_callable
-from .evaluator import load_recorded
+from .evaluator import load_recorded, load_recorded_runs
+from .gate import ESTIMANDS
 from .scorers import Scorer, build_scorer
 from .targets import CommandTarget, OpenAITarget, PythonTarget, Target
 
@@ -35,6 +36,7 @@ class RunConfig:
     seed: int | None = None
     budget_usd: float | None = None
     cache: Path | None = None
+    max_pairs: int | None = None
 
 
 @dataclass(frozen=True)
@@ -167,16 +169,16 @@ def _parse_gate(raw: Any) -> GateConfig:
     if not 0.0 < alpha < 0.5:
         raise ConfigError("gate.alpha must be in (0, 0.5)")
     estimand = _expect_str(data.get("estimand", "suite"), "gate.estimand")
-    if estimand not in ("suite", "population"):
-        raise ConfigError("gate.estimand must be 'suite' or 'population'")
+    if estimand not in ESTIMANDS:
+        raise ConfigError(f"gate.estimand must be one of: {', '.join(ESTIMANDS)}")
     return GateConfig(alpha=alpha, estimand=estimand)
 
 
-def _parse_run(raw: Any, base: Path) -> RunConfig:
+def _parse_run(raw: Any, base: Path, estimand: str) -> RunConfig:
     data = _expect_mapping(raw if raw is not None else {}, "run")
     _check_keys(
         data,
-        {"concurrency", "lookahead", "trials", "seed", "budget_usd", "cache"},
+        {"concurrency", "lookahead", "trials", "seed", "budget_usd", "cache", "max_pairs"},
         "run",
     )
     concurrency = _expect_int(data.get("concurrency", 8), "run.concurrency")
@@ -193,6 +195,14 @@ def _parse_run(raw: Any, base: Path) -> RunConfig:
     trials = _expect_int(data.get("trials", 1), "run.trials")
     if trials < 1:
         raise ConfigError("run.trials must be at least 1")
+    max_pairs_raw = data.get("max_pairs")
+    max_pairs = None if max_pairs_raw is None else _expect_int(max_pairs_raw, "run.max_pairs")
+    if max_pairs is not None and max_pairs < 1:
+        raise ConfigError("run.max_pairs must be at least 1")
+    if estimand == "reruns" and trials > 1:
+        raise ConfigError("run.trials must be 1 with gate.estimand 'reruns', which repeats cases")
+    if estimand != "reruns" and max_pairs is not None:
+        raise ConfigError("run.max_pairs only applies to gate.estimand 'reruns'")
     seed_raw = data.get("seed")
     seed = None if seed_raw is None else _expect_int(seed_raw, "run.seed")
     budget_raw = data.get("budget_usd")
@@ -214,10 +224,13 @@ def _parse_run(raw: Any, base: Path) -> RunConfig:
         seed=seed,
         budget_usd=budget,
         cache=cache,
+        max_pairs=max_pairs,
     )
 
 
-def _parse_side(raw: Any, side: str, base: Path, metric_names: set[str]) -> SideConfig:
+def _parse_side(
+    raw: Any, side: str, base: Path, metric_names: set[str], estimand: str
+) -> SideConfig:
     data = _expect_mapping(raw, side)
     if "type" not in data:
         raise ConfigError(f"{side}: missing required key 'type'")
@@ -313,11 +326,14 @@ def _parse_side(raw: Any, side: str, base: Path, metric_names: set[str]) -> Side
         raise ConfigError(f"{side}: missing required key 'path'")
     path = _resolve(base, _expect_str(data["path"], f"{side}.path"), f"{side}.path")
     try:
-        outcomes = load_recorded(path)
+        if estimand == "reruns":
+            runs = load_recorded_runs(path)
+        else:
+            runs = {case_id: [outcome] for case_id, outcome in load_recorded(path).items()}
     except (ValueError, OSError) as error:
         raise ConfigError(f"{side}.path: {error}") from error
-    for case_id, outcome in outcomes.items():
-        missing = sorted(metric_names - set(outcome.scores))
+    for case_id, outcomes in runs.items():
+        missing = sorted({name for o in outcomes for name in metric_names - set(o.scores)})
         if missing:
             raise ConfigError(
                 f"{side} recorded file {path} has outcome {case_id!r} missing metric(s): "
@@ -352,9 +368,9 @@ def load_config(path: str | Path) -> Config:
     metrics = _parse_metrics(root)
     metric_names = set(metrics)
     gate = _parse_gate(root.get("gate"))
-    run = _parse_run(root.get("run"), base)
-    baseline = _parse_side(root["baseline"], "baseline", base, metric_names)
-    candidate = _parse_side(root["candidate"], "candidate", base, metric_names)
+    run = _parse_run(root.get("run"), base, gate.estimand)
+    baseline = _parse_side(root["baseline"], "baseline", base, metric_names, gate.estimand)
+    candidate = _parse_side(root["candidate"], "candidate", base, metric_names, gate.estimand)
     return Config(
         suite=suite,
         baseline=baseline,

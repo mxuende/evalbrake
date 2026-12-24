@@ -10,21 +10,23 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .gate import Gate
+from .gate import Gate, Verdict
 from .models import Outcome
 from .runner import RunResult
 
 _MAX_OUTPUT = 2000
 _MAX_LISTED = 10
+_MAX_FORECAST = 100  # times the suite; beyond this the number itself says little
 
 
 def to_dict(result: RunResult, gate: Gate) -> dict[str, Any]:
     """Everything needed to audit or reproduce the verdict, as plain JSON types."""
+    report: dict[str, Any]
     metrics = []
     for m in gate.metrics:
         state = {k: _finite(v) for k, v in asdict(m.state()).items()}
         metrics.append({**state, "verdict": m.verdict.value, "trace": [list(t) for t in m.trace]})
-    return {
+    report = {
         "version": __version__,
         "verdict": result.verdict.value,
         "stop_reason": result.stop_reason,
@@ -47,6 +49,19 @@ def to_dict(result: RunResult, gate: Gate) -> dict[str, Any]:
             for p in result.committed
         ],
     }
+    if gate.estimand == "reruns":
+        for row, p in zip(report["cases"], result.committed, strict=True):
+            row["run"] = p.case.run
+        forecast = gate.forecast() if result.verdict is Verdict.INCONCLUSIVE else None
+        fresh = [p for p in result.committed if not (p.baseline.cached and p.candidate.cached)]
+        paid = sum(p.baseline.cost_usd + p.candidate.cost_usd for p in fresh)
+        report |= {
+            "max_pairs": gate.limit,
+            "cases_covered": len({p.case.id for p in result.committed}),
+            "forecast_pairs": forecast,
+            "cost_per_pair_usd": paid / len(fresh) if fresh else None,
+        }
+    return report
 
 
 def to_markdown(report: Mapping[str, Any]) -> str:
@@ -65,21 +80,31 @@ def to_markdown(report: Mapping[str, Any]) -> str:
         lines.append(
             f"| {_escape(m['name'])} | {_pct(m['baseline_mean'])} | {_pct(m['candidate_mean'])} "
             f"| {_points(m['diff'])} | {_points(m['ci_low'])} to {_points(m['ci_high'])} "
-            f"| {100 * m['margin']:g} pts | {m['verdict']} |"
+            f"| {100 * m['margin']:g} pts "
+            f"| {'undecided' if m['verdict'] == Verdict.RUNNING else m['verdict']} |"
         )
     used, size = report["cases_used"], report["suite_size"]
+    reruns = report["estimand"] == "reruns"
+    if reruns:
+        usage = (
+            f"Used {used} pairs of runs (limit {report['max_pairs']}), drawn at random and "
+            f"covering {report['cases_covered']} of {size} cases"
+        )
+    else:
+        usage = f"Used {used} of {size} cases ({(size - used) / size:.0%} skipped)"
     lines += [
         "",
-        f"Used {used} of {size} cases ({(size - used) / size:.0%} skipped), "
-        f"${report['cost_usd']:.2f} spent. Stopped: {report['stop_reason']}. "
+        f"{usage}, ${report['cost_usd']:.2f} spent. Stopped: {report['stop_reason']}. "
         f"Seed {report['seed']}.",
     ]
+    if reruns and report["verdict"] == Verdict.INCONCLUSIVE:
+        lines += ["", _outlook(report)]
     for m in metrics:
         name = m["name"]
-        delta = {
-            c["id"]: c["candidate"]["scores"][name] - c["baseline"]["scores"][name]
-            for c in report["cases"]
-        }
+        delta: dict[str, float] = {}  # summed over the runs of a case; only the sign is used
+        for c in report["cases"]:
+            change = c["candidate"]["scores"][name] - c["baseline"]["scores"][name]
+            delta[c["id"]] = delta.get(c["id"], 0.0) + change
         worse = [i for i, d in delta.items() if d < 0]
         better = [i for i, d in delta.items() if d > 0]
         lines += [
@@ -87,6 +112,25 @@ def to_markdown(report: Mapping[str, Any]) -> str:
             f"**{_escape(name)}**: worse on {_listing(worse)}; better on {_listing(better)}",
         ]
     return "\n".join(lines) + "\n"
+
+
+def _outlook(report: Mapping[str, Any]) -> str:
+    """What an undecided comparison can tell about the runs still needed."""
+    total, used, size = report["forecast_pairs"], report["cases_used"], report["suite_size"]
+    start = "Undecided: this is not evidence that the systems are equal."
+    if total is None:
+        return f"{start} The runs so far point neither way, so there is no forecast."
+    if total > _MAX_FORECAST * size:
+        return f"{start} At this pace a verdict needs over {_MAX_FORECAST} times the suite."
+    more = max(total - used, 1)
+    digits = max(len(str(more)) - 2, 0)
+    more = math.ceil(more / 10**digits) * 10**digits
+    cost = report["cost_per_pair_usd"]
+    price = f", about ${more * cost:,.2f}" if cost else ""
+    return (
+        f"{start} At this pace a verdict needs roughly {more:,} more pairs{price}. "
+        "This is a rough forecast and can be off by a factor of two or more."
+    )
 
 
 def write_reports(report: Mapping[str, Any], out_dir: str | Path) -> None:

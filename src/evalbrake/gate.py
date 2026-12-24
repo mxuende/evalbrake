@@ -9,6 +9,21 @@ the suite. The gate decides between
 and stops as soon as either is proven. ``alpha`` bounds each kind of mistake: the
 chance of ever failing a candidate that should pass, and the chance of ever passing
 one that should fail. Both hold no matter how often, or when, you look.
+
+What "averaged over the suite" means depends on the estimand:
+
+* ``suite`` (default): the scores one full run gives. Exact for that run, but another
+  full run of the same two systems may give another verdict.
+* ``reruns``: the long-run mean score on these cases, the average over endlessly many
+  runs. Every step draws one case uniformly at random, *with* replacement, and runs both
+  systems on it afresh. Let ``b_i`` and ``c_i`` be the long-run means on case ``i``. Given
+  everything seen so far, the next difference has mean ``average(c_i - b_i) = d``: the
+  draw ignores the past, and a fresh run has the same mean whatever happened before.
+  Betting against ``d = -margin`` is then a fair game at every step, and Ville's
+  inequality bounds the chance that it ever pays 1/alpha by alpha. Cases may differ in
+  any way and need not be independent. What is assumed: the long-run means do not change
+  during the comparison, and new runs do not depend on old results.
+* ``population``: the mean over an endless supply of cases like these.
 """
 
 from __future__ import annotations
@@ -23,6 +38,9 @@ import numpy as np
 from .stats.betting import WealthProcess
 
 _EPS = 1e-9
+ESTIMANDS = ("suite", "reruns", "population")
+DEFAULT_RERUNS = 5  # default limit for "reruns", in multiples of the suite
+
 _GRID = 401  # resolution of the confidence interval: 0.5 percentage points
 
 
@@ -134,6 +152,12 @@ class MetricGate:
             decided_at=self.decided_at,
         )
 
+    def forecast(self) -> float | None:
+        """Rough number of draws in total until a verdict, if the pace so far holds."""
+        if self.verdict is not Verdict.RUNNING:
+            return self.decided_at
+        return self._wealth.draws_needed(self._at, self._log_pass, self._log_fail)
+
 
 class Gate:
     """Sequential test of one or more metrics on the same stream of cases.
@@ -147,8 +171,11 @@ class Gate:
         suite_size: number of cases in the suite.
         alpha: bound on each kind of wrong verdict.
         estimand: ``"suite"`` predicts the verdict of the full run of this suite;
-            ``"population"`` generalises to unseen cases like these, which is a
-            harder question and may end INCONCLUSIVE.
+            ``"reruns"`` compares long-run mean scores on this suite, for systems whose
+            results change from run to run; ``"population"`` generalises to unseen cases
+            like these. The last two are harder questions and may end INCONCLUSIVE.
+        max_pairs: only for ``"reruns"``: give up after this many draws. Default: five
+            times the suite. The limit never affects the guarantee.
     """
 
     def __init__(
@@ -157,6 +184,7 @@ class Gate:
         suite_size: int,
         alpha: float = 0.05,
         estimand: str = "suite",
+        max_pairs: int | None = None,
     ) -> None:
         if not metrics:
             raise ValueError("a gate needs at least one metric")
@@ -164,13 +192,21 @@ class Gate:
             raise ValueError("metric names must be unique")
         if not 0 < alpha < 0.5:
             raise ValueError("alpha must be in (0, 0.5)")
-        if estimand not in ("suite", "population"):
-            raise ValueError("estimand must be 'suite' or 'population'")
+        if estimand not in ESTIMANDS:
+            raise ValueError(f"estimand must be one of: {', '.join(ESTIMANDS)}")
         if suite_size < 1:
             raise ValueError("the suite is empty")
+        if max_pairs is not None and estimand != "reruns":
+            raise ValueError("max_pairs only applies to the estimand 'reruns'")
+        if max_pairs is not None and max_pairs < 1:
+            raise ValueError("max_pairs must be at least 1")
         self.suite_size = suite_size
         self.alpha = alpha
         self.estimand = estimand
+        #: Most pairs of outcomes this gate will look at.
+        self.limit = suite_size
+        if estimand == "reruns":
+            self.limit = DEFAULT_RERUNS * suite_size if max_pairs is None else max_pairs
         self.n = 0
         population = suite_size if estimand == "suite" else None
         self.metrics = [MetricGate(m, population, alpha, alpha / len(metrics)) for m in metrics]
@@ -193,4 +229,17 @@ class Gate:
             return Verdict.FAIL
         if verdicts == {Verdict.PASS}:
             return Verdict.PASS
-        return Verdict.INCONCLUSIVE if self.n >= self.suite_size else Verdict.RUNNING
+        return Verdict.INCONCLUSIVE if self.n >= self.limit else Verdict.RUNNING
+
+    def forecast(self) -> int | None:
+        """Rough number of draws in total until every metric is decided.
+
+        Only for ``"reruns"``, where more draws are always possible. None if at least one
+        metric gives no indication yet. A forecast, not a bound: see docs/rerun-report.md
+        for how far off it was on real data.
+        """
+        if self.estimand != "reruns" or not self.n:
+            return None
+        needs = [m.forecast() for m in self.metrics]
+        known = [n for n in needs if n is not None]
+        return math.ceil(max(known)) if len(known) == len(needs) else None

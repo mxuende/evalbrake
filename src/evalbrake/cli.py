@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import io
 import os
+import secrets
 import sys
 import traceback
 from collections.abc import Mapping, Sequence
@@ -17,13 +18,19 @@ from contextlib import ExitStack
 from typing import Any, TextIO
 
 from .config import SideConfig, load_config
-from .evaluator import build_evaluator, load_cases, load_recorded, recorded_evaluator
-from .gate import Gate, Metric, Verdict
+from .evaluator import (
+    build_evaluator,
+    load_cases,
+    load_recorded,
+    load_recorded_runs,
+    recorded_evaluator,
+)
+from .gate import ESTIMANDS, Gate, Metric, Verdict
 from .models import Case, Evaluate
 from .report import to_dict, to_markdown, write_reports
 from .runner import CaseError, PairedOutcome, run_gate
 from .scorers import Scorer
-from .store import OutcomeCache
+from .store import OutcomeCache, rerun_scope
 
 
 def _force_utf8(stream: TextIO) -> None:
@@ -48,7 +55,10 @@ def _parser() -> argparse.ArgumentParser:
     replay.add_argument("candidate")
     replay.add_argument("--metric", action="append", required=True, metavar="NAME[:MARGIN]")
     replay.add_argument("--alpha", type=float, default=0.05)
-    replay.add_argument("--estimand", default="suite", choices=("suite", "population"))
+    replay.add_argument("--estimand", default="suite", choices=ESTIMANDS)
+    replay.add_argument(
+        "--max-pairs", type=int, default=None, help="with --estimand reruns: most draws to use"
+    )
     replay.add_argument("--seed", type=int, default=None)
     replay.add_argument("--out", default=None, help="write report.json and report.md here")
     return parser
@@ -89,14 +99,15 @@ def _evaluator(
     specs: Mapping[str, Any],
     trials: int,
     cache: OutcomeCache | None,
+    scope: str | None,
 ) -> Evaluate:
     if side.type == "recorded":
         if side.recorded_path is None:
             raise ValueError("recorded side has no path")
-        return recorded_evaluator(side.recorded_path)
+        return recorded_evaluator(side.recorded_path, reruns=scope is not None)
     if side.target is None:
         raise ValueError(f"side of type {side.type!r} has no target")
-    return build_evaluator(side.target, scorers, specs, trials, cache)
+    return build_evaluator(side.target, scorers, specs, trials, cache, scope)
 
 
 def _emit(report: dict[str, Any], out: str | None) -> None:
@@ -114,18 +125,31 @@ def _run(args: argparse.Namespace) -> int:
     config = load_config(args.config)
     cases = load_cases(config.suite)
     metrics = [Metric(metric.name, metric.margin) for metric in config.metrics.values()]
-    gate = Gate(metrics, len(cases), alpha=config.gate.alpha, estimand=config.gate.estimand)
+    gate = Gate(
+        metrics,
+        len(cases),
+        alpha=config.gate.alpha,
+        estimand=config.gate.estimand,
+        max_pairs=config.run.max_pairs,
+    )
     seed = args.seed if args.seed is not None else config.run.seed
+    if seed is None:
+        seed = secrets.randbits(32)
+    reruns = gate.estimand == "reruns"
+    scopes = {s: rerun_scope(seed, s, cases) if reruns else None for s in ("baseline", "candidate")}
     scorers = {name: metric.scorer for name, metric in config.metrics.items()}
     specs = {name: metric.spec for name, metric in config.metrics.items()}
-    progress = _Progress(len(cases), quiet=args.quiet)
+    progress = _Progress(gate.limit, quiet=args.quiet)
     try:
         with ExitStack() as stack:
             cache: OutcomeCache | None = None
             if config.run.cache is not None:
                 cache = stack.enter_context(OutcomeCache(config.run.cache))
-            baseline = _evaluator(config.baseline, scorers, specs, config.run.trials, cache)
-            candidate = _evaluator(config.candidate, scorers, specs, config.run.trials, cache)
+            trials = config.run.trials
+            baseline, candidate = (
+                _evaluator(side, scorers, specs, trials, cache, scopes[name])
+                for name, side in (("baseline", config.baseline), ("candidate", config.candidate))
+            )
             result = asyncio.run(
                 run_gate(
                     cases,
@@ -161,18 +185,22 @@ def _parse_metric(text: str) -> Metric:
 
 def _replay(args: argparse.Namespace) -> int:
     metrics = [_parse_metric(text) for text in args.metric]
-    ids = [set(load_recorded(path)) for path in (args.baseline, args.candidate)]
+    reruns = args.estimand == "reruns"
+    load = load_recorded_runs if reruns else load_recorded
+    ids = [set(load(path)) for path in (args.baseline, args.candidate)]
     if ids[0] != ids[1]:
         unmatched = sorted(ids[0] ^ ids[1])
         shown = ", ".join(unmatched[:5])
         raise ValueError(f"{len(unmatched)} case ids appear in only one file: {shown}")
     cases = [Case(case_id, None) for case_id in sorted(ids[0])]
-    gate = Gate(metrics, len(cases), alpha=args.alpha, estimand=args.estimand)
+    gate = Gate(
+        metrics, len(cases), alpha=args.alpha, estimand=args.estimand, max_pairs=args.max_pairs
+    )
     result = asyncio.run(
         run_gate(
             cases,
-            recorded_evaluator(args.baseline),
-            recorded_evaluator(args.candidate),
+            recorded_evaluator(args.baseline, reruns),
+            recorded_evaluator(args.candidate, reruns),
             gate,
             seed=args.seed,
         )

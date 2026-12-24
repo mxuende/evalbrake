@@ -15,6 +15,9 @@ class Case:
     input: Any
     expected: Any = None
     meta: dict[str, Any] = field(default_factory=dict)
+    #: How often this case was drawn before in this comparison. Set by the runner when the
+    #: estimand is "reruns", where every draw needs a new run; None otherwise.
+    run: int | None = None
 
 
 @dataclass(frozen=True)

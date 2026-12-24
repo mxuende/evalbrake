@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "evalbrake"
-version = "0.1.0"
+version = "0.2.0"
 description = "Stop LLM evals as soon as the verdict is proven, without breaking the statistics."
 readme = "README.md"
 license = "MIT"

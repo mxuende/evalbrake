@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import sqlite3
+from collections.abc import Sequence
 from pathlib import Path
 from types import TracebackType
 from typing import Any
@@ -30,12 +31,35 @@ def cache_key(
     scorer_specs: Any,
     case: Case,
     trial: int,
+    scope: str | None = None,
 ) -> str:
-    """Hash the target, scorers, case and trial into one cache key."""
-    material = _canonical(
-        [target_fingerprint, scorer_specs, [case.id, case.input, case.expected, case.meta], trial]
-    )
-    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+    """Hash the target, scorers, case and trial into one cache key.
+
+    ``scope`` ties the outcome to one side of one comparison and to one draw of the case,
+    see :func:`rerun_scope`.
+    """
+    material: list[Any] = [target_fingerprint, scorer_specs, _content(case), trial]
+    if scope is not None:
+        if case.run is None:
+            raise ValueError("a scoped cache key needs a case drawn by the runner")
+        material += [scope, case.run]
+    return hashlib.sha256(_canonical(material).encode("utf-8")).hexdigest()
+
+
+def rerun_scope(seed: int, side: str, cases: Sequence[Case]) -> str:
+    """Name one side of one "reruns" comparison.
+
+    Reruns are only informative if they are new. Within this scope an interrupted or
+    undecided comparison continues where it stopped, because the same seed repeats the same
+    draws. Any other seed, side or suite shares nothing with it. The side matters even when
+    both systems are identical: a result must never be compared with itself.
+    """
+    suite = hashlib.sha256(_canonical([_content(c) for c in cases]).encode("utf-8")).hexdigest()
+    return f"reruns:{seed}:{side}:{suite}"
+
+
+def _content(case: Case) -> list[Any]:
+    return [case.id, case.input, case.expected, case.meta]
 
 
 def _is_number(value: Any) -> bool:
@@ -130,4 +154,4 @@ def _decode(data: Any) -> Outcome | None:
     )
 
 
-__all__ = ["OutcomeCache", "cache_key"]
+__all__ = ["OutcomeCache", "cache_key", "rerun_scope"]
