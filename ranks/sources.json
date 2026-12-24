@@ -1,0 +1,43 @@
+{
+  "swebench": {
+    "url": "https://github.com/SWE-bench/experiments",
+    "commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+    "licence": null,
+    "paths": [
+      "/evaluation/verified/*/results/results.json",
+      "/evaluation/verified/*/per_instance_details.json",
+      "/evaluation/lite/*/results/results.json",
+      "/evaluation/test/*/results/results.json"
+    ]
+  },
+  "terminal-bench": {
+    "url": "https://huggingface.co/datasets/harborframework/terminal-bench-2-leaderboard",
+    "commit": "572b2614be2c0cb2527e14f5b1e4026f1072e6c1",
+    "licence": "Apache-2.0",
+    "paths": ["/submissions/terminal-bench/2.0/*/*/*/result.json"]
+  },
+  "multi-swe-bench": {
+    "url": "https://github.com/multi-swe-bench/experiments",
+    "commit": "6a7d5566f62fa76f4192302cf763051b98e4facc",
+    "licence": "Apache-2.0",
+    "paths": ["/evaluation/*/verified/*/results/results.json"]
+  },
+  "arc-agi-1": {
+    "url": "https://huggingface.co/datasets/arcprize/arc_agi_v1_public_eval",
+    "commit": "3e9c9d1a8402aff82356815c106cecaea65cb7d9",
+    "licence": "MIT",
+    "paths": ["/*/*.json"]
+  },
+  "arc-agi-2": {
+    "url": "https://huggingface.co/datasets/arcprize/arc_agi_v2_public_eval",
+    "commit": "026789c1c12a4c34580a32e84dcaf5630d7e8f31",
+    "licence": "MIT",
+    "paths": ["/*/*.json"]
+  },
+  "mmlu-pro": {
+    "url": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+    "commit": "f418b116db00b065c2aea046518d8fcf74d39872",
+    "licence": "Apache-2.0",
+    "paths": ["/eval_results/*"]
+  }
+}

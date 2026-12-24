@@ -1,0 +1,63 @@
+name: Eval regression gate
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "evals/**"
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  evalbrake:
+    # Pull requests from forks cannot read secrets, so there is nothing to evaluate with.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: evals/.evalbrake  # match run.cache in evals/evalbrake.yaml
+          key: evalbrake-${{ runner.os }}-${{ hashFiles('evals/**', 'prompts/**') }}
+          restore-keys: |
+            evalbrake-${{ runner.os }}-
+      - name: Run evalbrake
+        id: evalbrake
+        uses: mxuende/evalbrake@main
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        with:
+          config: evals/evalbrake.yaml
+          out: evalbrake-report
+      - name: Post report to PR
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPORT_DIR: ${{ steps.evalbrake.outputs.report-dir }}
+        run: |
+          if [ -f "$REPORT_DIR/report.md" ]; then
+            gh pr comment "$PR" --body-file "$REPORT_DIR/report.md" --edit-last --create-if-none
+          fi
+      - name: Enforce verdict
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          VERDICT: ${{ steps.evalbrake.outputs.verdict }}
+        run: |
+          case "$VERDICT" in
+            pass) exit 0 ;;
+            inconclusive)
+              echo "::warning::evalbrake verdict is inconclusive"
+              exit 0
+              ;;
+            fail|error)
+              echo "::error::evalbrake verdict is $VERDICT"
+              exit 1
+              ;;
+            *)
+              echo "::error::evalbrake produced no verdict"
+              exit 1
+              ;;
+          esac
