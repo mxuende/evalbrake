@@ -1,13 +1,14 @@
 <!-- Written by reruns/write_up.py. Edit that file, not this one. -->
 # Run the same agent twice: how often does the answer change?
 
-**Short answer.** On Terminal-Bench 2.0, rerunning the same system gives a score more than 2 points lower in **33%** of cases and more
-than 5 points lower in **10%**. For two systems at most 5 points apart, a second full run reverses the pass/fail verdict in
-**37%** of comparisons (tolerated drop: 2 points). So "what would the full run say?", the question evalbrake answers by default, can
+**Short answer.** On Terminal-Bench 2.0, rerunning the same system gives a score more than 2 points lower in about **a quarter to a third** of cases: 33% when
+single runs of all 66 systems are combined task by task (the main method, and the picture), 24% for complete runs that 20 systems uploaded separately. For
+two systems at most 5 points apart, a second full run reverses the pass/fail verdict in **37%** of comparisons, or 30% with complete uploads (tolerated
+drop: 2 points). So "what would the full run say?", the question evalbrake answers by default, can
 itself have an unstable answer. A new mode, `estimand: reruns`, asks about long-run averages instead. It is rarely wrong, but for small
 differences it is usually undecided, and then a planned number of full runs with one test is the better choice.
 
-![100 reruns of the same agent, sorted by score change](img/same-agent-twice.svg)
+![100 reruns of the same system, single runs combined task by task, sorted by score change](img/same-agent-twice.svg)
 
 All of this is exploratory: a reviewer had tried the main questions on the same data and we had seen those results before writing the
 [protocol](../reruns/PROTOCOL.md). It lists them, and everything we added later.
@@ -75,11 +76,17 @@ system moves it between 13% and 36%, because a few systems share the top. 15 sys
 | Under 1% ungraded runs | 37 | 32.5% | 9.1% | 36.0% | 35.8% |
 | Complete separate uploads | 20 | 23.8% | 4.2% | 29.8% | 70.0% |
 | The same 20 systems, random runs | 20 | 31.0% | 8.7% | 35.9% | 58.6% |
+| Random runs, one constant system left out | 65 | 33.5% | 10.5% | 37.2% | 34.2% |
+| Complete uploads, the same one left out | 19 | 25.0% | 4.5% | 29.8% | 70.0% |
 
 - **Complete uploads vary less.** 20 systems uploaded five complete runs separately, which is the cleanest form of "running it again". There, 24% of
-  reruns lose more than 2 points, not 33%. Shuffling the runs within each task gives 31% (27% to 34%), so chance does not explain it (p = 0.001, a check added after
-  seeing the difference). We do not know why. Unreported selection of uploads is one possibility, luck after several checks another. **For a cleanly repeated run, a
-  quarter may be a better guess than a third.**
+  reruns lose more than 2 points (95% interval 18% to 29%), not 33%. If the runs of a task were independent, these systems should show 31% (range by chance 27% to 34%,
+  p = 0.001). So the totals of complete uploads vary less than independent reruns would. The check was added after seeing the difference, and is one of several. The data does not
+  show the reason, and we do not offer one. **For a cleanly repeated run, a quarter may be a better guess than a third.**
+- **One system never varies.** All five runs of one system give the same result on each of the 89 tasks. Its raw records have 445 different ids and start times, and no two files are
+  equal, so the files are not copies of each other. The reason is unknown. The main result keeps it, as the rules require. Without it, the main shares barely move (33.5% and
+  37.2%), and complete uploads go from 23.8% to 25.0% (95% interval 20% to 30%). It does not cause the low variation: shuffling the other 19 still gives
+  33% (p = 0.002).
 - **Dates and batches.** For 10 of 66 systems the five runs in order of time spread more than chance allows (p < 0.05; about 3 expected), 4 after correction. So a few systems did change or ran under
   different conditions. The averages barely move: 32% instead of 33%. First place changes in 20%, but from only ten pairs of runs.
 - **"True" gaps come from five runs.** When the gap is taken from the three runs not used for the verdicts, 32% are reversed instead of 37%. Noisy gaps mix some clearly
@@ -211,7 +218,7 @@ example with [agentstats](https://pypi.org/project/agentstats/).
 ## 8. Checked twice
 
 [A second script](../reruns/crosscheck.py) shares no code with the first. It computes section 3 without simulation, from the exact distribution of the scores, and replays a sample of section 5 through evalbrake's
-public interface. 91 numbers compared, 0 mismatches ([all of them](../reruns/crosscheck.json)). It does not repeat the checks of section 4 or the forecast.
+public interface. 107 numbers compared, 0 mismatches ([all of them](../reruns/crosscheck.json)). It also repeats the shares for complete uploads, with and without the constant system, but not the other checks of section 4 or the forecast.
 
 ## 9. Limits
 

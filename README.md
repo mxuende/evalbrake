@@ -1,13 +1,15 @@
 # evalbrake: is that AI score difference real?
 
 <!-- reruns:start -->
-![Of 100 reruns of the same agent, 33 score over 2 points lower, 10 of them over 5](docs/img/same-agent-twice.svg)
+![The same AI agent, run again: about 1 time in 4 to 1 time in 3, it looks worse](docs/img/same-agent-twice.svg)
 
-**Run the same AI agent twice on the same 89 tasks. In 33 of 100 cases the second score is more than 2 points lower, although nothing
-changed.** Compare two agents that are at most 5 points apart, and a second run reverses the verdict 37% of the time.
+**Run the same AI agent again on the same 89 tasks. About a quarter to a third of the time, it scores more than 2 points lower.**
+With two agents at most 5 points apart, a second run flips the answer to "is B worse than A?" in 37% of cases (30% with complete runs).
+
+<sub>Two ways to count, both with real runs: 33% mixes single runs of 66 systems task by task (the picture); 24% uses only complete runs, uploaded separately by 20 systems.</sub>
 <!-- reruns:end -->
 
-So a score that moved is not yet news. The numbers come from real, published runs of 66 systems (an agent plus a model). [What we measured, and how sure we are](#the-same-agent-twice).
+So a score that moved is not yet news. [What we measured, and how sure we are](#the-same-agent-twice).
 
 This repository holds that study, a tool for the everyday version of the question, and
 [a study of AI leaderboards](#the-leaderboard-study). The tool, **evalbrake**, compares two versions of your prompt, model or agent case by case, says
@@ -138,12 +140,12 @@ every case from the 20th on. A [second implementation](studies/verify.py) with a
 
 **Question.** If nothing changes and an agent runs again, how often does the conclusion change?
 
-**Method.** Terminal-Bench 2.0 publishes five or more runs per task for 66 systems. We put together a run and a rerun from different real runs, 20,000
+**Method.** Terminal-Bench 2.0 publishes five or more runs per task for 66 systems (an agent plus a model). We put together a run and a rerun from different real runs, 20,000
 times. No model was run for this. The [protocol](reruns/PROTOCOL.md) was committed before the calculation, but we had already seen a trial of the
 main results, so this is exploratory.
 
-**Limits.** For 20 systems that uploaded five complete runs separately, the share of reruns more than 2 points lower was 24%, not 33%, and we cannot explain the
-difference. This is one benchmark with 89 tasks; larger ones are steadier.
+**Limits.** Complete runs, uploaded separately by 20 systems, vary less than independent reruns should: 24% score more than 2 points lower, not 33%. We do not
+know why. This is one benchmark with 89 tasks; larger ones are steadier.
 
 **What was known before.** That reruns move scores is well documented, for example on [SWE-bench Verified](https://arxiv.org/abs/2602.07150) and
 [one task run 584 times](https://arxiv.org/abs/2609.33812), and others have analysed [these same runs](https://github.com/h-a-forster/trialnoise). We add how

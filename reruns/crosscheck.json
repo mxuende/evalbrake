@@ -303,6 +303,118 @@
    "ok": true
   },
   {
+   "what": "systems whose results never vary",
+   "study": 1,
+   "recomputed": 1,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "complete uploads: systems",
+   "study": 20,
+   "recomputed": 20,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, over 2 lower",
+   "study": 0.2375,
+   "recomputed": 0.2375,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "what": "  interval, low end",
+   "study": 0.18250000000000002,
+   "recomputed": 0.1825,
+   "tolerance": 0.015,
+   "ok": true
+  },
+  {
+   "what": "  interval, high end",
+   "study": 0.2875624999999996,
+   "recomputed": 0.28500000000000003,
+   "tolerance": 0.015,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, over 5 lower",
+   "study": 0.0425,
+   "recomputed": 0.0425,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, over 2 lower if shuffled",
+   "study": 0.31,
+   "recomputed": 0.3090855387836319,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, reversed, gap at most 5",
+   "study": 0.2984848484848485,
+   "recomputed": 0.29848484848484846,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, constant system left out: systems",
+   "study": 19,
+   "recomputed": 19,
+   "tolerance": 0,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, constant system left out, over 2 lower",
+   "study": 0.25,
+   "recomputed": 0.25,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "what": "  interval, low end",
+   "study": 0.2025657894736842,
+   "recomputed": 0.19999999999999998,
+   "tolerance": 0.015,
+   "ok": true
+  },
+  {
+   "what": "  interval, high end",
+   "study": 0.2973684210526316,
+   "recomputed": 0.3,
+   "tolerance": 0.015,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, constant system left out, over 5 lower",
+   "study": 0.04473684210526316,
+   "recomputed": 0.04473684210526316,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, constant system left out, over 2 lower if shuffled",
+   "study": 0.3263157894736842,
+   "recomputed": 0.3253531987196125,
+   "tolerance": 0.01,
+   "ok": true
+  },
+  {
+   "what": "complete uploads, constant system left out, reversed, gap at most 5",
+   "study": 0.29848484848484846,
+   "recomputed": 0.29848484848484846,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "what": "all but the constant system, over 2 lower",
+   "study": 0.3353161538461538,
+   "recomputed": 0.334798645693617,
+   "tolerance": 0.002,
+   "ok": true
+  },
+  {
    "what": "nothing changed, 1 full run, wrong",
    "study": 0.3246,
    "recomputed": 0.3075,

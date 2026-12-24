@@ -290,7 +290,15 @@
      "no shared leader": 0.5856,
      "ties broken at random": 0.71165
     }
-   }
+   },
+   "self at 2, interval": [
+    0.18250000000000002,
+    0.2875624999999996
+   ],
+   "flips interval": [
+    0.2292998084291188,
+    0.37256069094304384
+   ]
   },
   "under 1% ungraded": {
    "systems": 37,
@@ -340,6 +348,92 @@
   },
   "gap from other runs": {
    "at most 5": 0.323756680466433
+  },
+  "without the constant system": {
+   "constant": [
+    "MAYA__Claude-4.5-sonnet"
+   ],
+   "all": {
+    "systems": 65,
+    "self": {
+     "0": {
+      "share": 0.44383538461538463
+     },
+     "1": {
+      "share": 0.44383538461538463
+     },
+     "2": {
+      "share": 0.3353161538461538
+     },
+     "5": {
+      "share": 0.10536846153846154
+     }
+    },
+    "self_sd_points": 2.882281607543202,
+    "flips": {
+     "2": {
+      "at most 5": {
+       "pairs": 720,
+       "share": 0.37209972222222226
+      },
+      "under 2": {
+       "pairs": 284,
+       "share": 0.4717864436619718
+      },
+      "2 to 5": {
+       "pairs": 436,
+       "share": 0.3071661697247707
+      },
+      "5 to 10": {
+       "pairs": 676,
+       "share": 0.0683421597633136
+      },
+      "10 and more": {
+       "pairs": 2764,
+       "share": 0.0006727206946454413
+      }
+     }
+    },
+    "leader": {
+     "no shared leader": 0.3418,
+     "ties broken at random": 0.47
+    }
+   },
+   "separate uploads": {
+    "systems": 19,
+    "self": {
+     "2": 0.25,
+     "5": 0.04473684210526316
+    },
+    "self at 2, random order": [
+     0.28421052631578947,
+     0.3263157894736842,
+     0.3631578947368421
+    ],
+    "self at 2, p two-sided": 0.002,
+    "flips at most 5": 0.29848484848484846,
+    "no shared leader": 0.7,
+    "mean score by run": [
+     74.09816676522767,
+     75.34003548196333,
+     75.39917208752219,
+     74.33471318746304,
+     74.9852158486103
+    ],
+    "spread beyond chance": {
+     "p under 0.05": 1,
+     "after Holm": 0,
+     "expected by chance": 0.9500000000000001
+    },
+    "self at 2, interval": [
+     0.2025657894736842,
+     0.2973684210526316
+    ],
+    "flips interval": [
+     0.2274904661016949,
+     0.37084332191780817
+    ]
+   }
   }
  },
  "b": {

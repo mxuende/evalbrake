@@ -146,3 +146,11 @@ Added after the first full run had been seen:
    for that case, to show users what is realistic.
 5. **Recomputation.** A1 is exact in integers as planned. A2 uses the same exact distribution in double precision, through a Fourier transform. For A2 the
    tolerance is four standard errors of a single pair, because pairs of one repetition are not independent. First place is simulated again.
+
+Added after an independent review of the finished study:
+
+6. **A system that never varies.** In `MAYA__Claude-4.5-sonnet`, all five uploads give the same result on every one of the 89 tasks (38 solved; six tasks also have ungraded runs, which count as
+   not solved). We checked the raw records: 445 different run ids and start times, no two files equal. The reason is unknown. The system stays in the main result, because
+   the rules above do not exclude it. A sensitivity result without it was added, for all systems and for complete uploads.
+7. **Intervals for complete uploads.** They resample systems, as everywhere else. The recomputation now covers these shares too.
+8. **First lines of the README.** They now give the main result and the one for complete uploads together, because the main one alone sounded too certain.

@@ -85,6 +85,7 @@ def save(fig: plt.Figure, name: str) -> None:
 def figure_twice() -> None:
     """100 reruns, one square each, sorted by how far the score moved."""
     big, some = A["self"]["5"]["share"], A["self"]["2"]["share"]
+    clean = C["separate uploads"]
     counts = [round(100 * big), round(100 * some) - round(100 * big)]
     middle = 100 - 2 * sum(counts)
     groups = [
@@ -94,7 +95,7 @@ def figure_twice() -> None:
         (counts[1], "#93bff2", "2 to 5\nhigher"),
         (counts[0], "#1b62b5", "over 5 points\nhigher"),
     ]
-    fig, ax = plt.subplots(figsize=(10.4, 5.0))
+    fig, ax = plt.subplots(figsize=(10.4, 5.6))
     rows, x = 5, 0.0
     lefts = []
     for count, colour, label in groups:
@@ -117,22 +118,26 @@ def figure_twice() -> None:
         x += width + 0.9
     ax.text(
         0,
-        4.3,
-        "Run the same AI agent again. What does its score do?",
+        4.15,
+        "Run the same AI agent again.\nAbout 1 time in 4 to 1 time in 3, it looks worse.",
         fontsize=20,
         fontweight="bold",
+        linespacing=1.25,
     )
-    ax.text(0, 3.25, "100 typical reruns. Nothing about the agent was changed.", fontsize=12.5)
+    ax.text(0, 3.05, f"100 reruns on the same {TASKS} tasks, one square each", fontsize=12.5)
     end = lefts[1][0] + lefts[1][1]
     ax.plot([0, 0, end, end], [-5.25, -5.55, -5.55, -5.25], color=INK, lw=1.4)
     ax.text(
-        end / 2, -5.8, f"{sum(counts)} in 100 look worse", ha="center", va="top", fontsize=13,
+        0, -5.8, f"{sum(counts)} in 100 lose more than 2 points", ha="left", va="top", fontsize=13,
         fontweight="semibold",
     )  # fmt: skip
     ax.text(
         x - 0.9,
         -5.9,
-        f"Real runs of {A['systems']} agent and model combinations\non {TASKS} tasks (Terminal-Bench 2.0)",
+        f"This picture: real single runs of {A['systems']} systems, mixed task by task.\n"
+        f"Only complete, separately uploaded runs ({clean['systems']} systems): "
+        f"{100 * clean['self']['2']:.0f} in 100.\n"
+        "Terminal-Bench 2.0",
         ha="right",
         va="top",
         fontsize=10,
@@ -140,7 +145,7 @@ def figure_twice() -> None:
         linespacing=1.4,
     )
     ax.set_xlim(-0.2, x - 0.7)
-    ax.set_ylim(-7.6, 5.2)
+    ax.set_ylim(-8.2, 6.5)
     ax.set_aspect("equal")
     ax.axis("off")
     save(fig, "same-agent-twice.svg")
@@ -248,12 +253,15 @@ def check_table() -> str:
         return row(name, x, x["flips at most 5"], x["no shared leader"])
 
     time, uploads = C["in order of time"], C["separate uploads"]
+    without = C["without the constant system"]
     rows = [
         full("**Random runs (main)**", A),
         timed("k-th run by start time", time),
         full("Under 1% ungraded runs", C["under 1% ungraded"]),
         timed("Complete separate uploads", uploads),
         full("The same 20 systems, random runs", uploads["same systems, random runs"]),
+        full("Random runs, one constant system left out", without["all"]),
+        timed("Complete uploads, the same one left out", without["separate uploads"]),
     ]
     head = ["Runs used", "Systems", "Over 2 lower", "Over 5 lower", "Reversed, gap at most 5"]
     return table([*head, "No shared leader"], rows)
@@ -312,13 +320,15 @@ def short_table() -> str:
 
 
 def report() -> str:
-    two, five = A["self"]["2"], A["self"]["5"]
+    two = A["self"]["2"]
     near = A["flips"]["2"]["at most 5"]
     leader, time, uploads = A["leader"], C["in order of time"], C["separate uploads"]
     distance, gap, line = B["by distance"], B["by gap"], B["on the line"]
     r5, r10 = "reruns mode, up to 5x", "reruns mode, up to 10x"
     f = B["forecast"]
     order = uploads["self at 2, random order"]
+    without = C["without the constant system"]
+    left = without["separate uploads"]
     groups = [("Nothing changed", SAME)]
     groups += [
         (f"{name} point{'' if name == 'under 1' else 's'}", distance[name]) for name in distance
@@ -330,13 +340,14 @@ def report() -> str:
     return f"""<!-- Written by reruns/write_up.py. Edit that file, not this one. -->
 # Run the same agent twice: how often does the answer change?
 
-**Short answer.** On Terminal-Bench 2.0, rerunning the same system gives a score more than 2 points lower in **{pct(two["share"], 0)}** of cases and more
-than 5 points lower in **{pct(five["share"], 0)}**. For two systems at most 5 points apart, a second full run reverses the pass/fail verdict in
-**{pct(near["share"], 0)}** of comparisons (tolerated drop: 2 points). So "what would the full run say?", the question evalbrake answers by default, can
+**Short answer.** On Terminal-Bench 2.0, rerunning the same system gives a score more than 2 points lower in about **a quarter to a third** of cases: {pct(two["share"], 0)} when
+single runs of all {A["systems"]} systems are combined task by task (the main method, and the picture), {pct(uploads["self"]["2"], 0)} for complete runs that {uploads["systems"]} systems uploaded separately. For
+two systems at most 5 points apart, a second full run reverses the pass/fail verdict in **{pct(near["share"], 0)}** of comparisons, or {pct(uploads["flips at most 5"], 0)} with complete uploads (tolerated
+drop: 2 points). So "what would the full run say?", the question evalbrake answers by default, can
 itself have an unstable answer. A new mode, `estimand: reruns`, asks about long-run averages instead. It is rarely wrong, but for small
 differences it is usually undecided, and then a planned number of full runs with one test is the better choice.
 
-![100 reruns of the same agent, sorted by score change](img/same-agent-twice.svg)
+![100 reruns of the same system, single runs combined task by task, sorted by score change](img/same-agent-twice.svg)
 
 All of this is exploratory: a reviewer had tried the main questions on the same data and we had seen those results before writing the
 [protocol](../reruns/PROTOCOL.md). It lists them, and everything we added later.
@@ -390,9 +401,13 @@ system moves it between {pct(left_out[0], 0)} and {pct(left_out[1], 0)}, because
 {check_table()}
 
 - **Complete uploads vary less.** {uploads["systems"]} systems uploaded five complete runs separately, which is the cleanest form of "running it again". There, {pct(uploads["self"]["2"], 0)} of
-  reruns lose more than 2 points, not {pct(two["share"], 0)}. Shuffling the runs within each task gives {pct(order[1], 0)} ({pct(order[0], 0)} to {pct(order[2], 0)}), so chance does not explain it (p = {uploads["self at 2, p two-sided"]:g}, a check added after
-  seeing the difference). We do not know why. Unreported selection of uploads is one possibility, luck after several checks another. **For a cleanly repeated run, a
-  quarter may be a better guess than a third.**
+  reruns lose more than 2 points (95% interval {span(uploads["self at 2, interval"], 0)}), not {pct(two["share"], 0)}. If the runs of a task were independent, these systems should show {pct(order[1], 0)} (range by chance {pct(order[0], 0)} to {pct(order[2], 0)},
+  p = {uploads["self at 2, p two-sided"]:g}). So the totals of complete uploads vary less than independent reruns would. The check was added after seeing the difference, and is one of several. The data does not
+  show the reason, and we do not offer one. **For a cleanly repeated run, a quarter may be a better guess than a third.**
+- **One system never varies.** All five runs of one system give the same result on each of the {TASKS} tasks. Its raw records have 445 different ids and start times, and no two files are
+  equal, so the files are not copies of each other. The reason is unknown. The main result keeps it, as the rules require. Without it, the main shares barely move ({pct(without["all"]["self"]["2"]["share"])} and
+  {pct(without["all"]["flips"]["2"]["at most 5"]["share"])}), and complete uploads go from {pct(uploads["self"]["2"])} to {pct(left["self"]["2"])} (95% interval {span(left["self at 2, interval"], 0)}). It does not cause the low variation: shuffling the other {left["systems"]} still gives
+  {pct(left["self at 2, random order"][1], 0)} (p = {left["self at 2, p two-sided"]:g}).
 - **Dates and batches.** For {time["spread beyond chance"]["p under 0.05"]} of {A["systems"]} systems the five runs in order of time spread more than chance allows (p < 0.05; about {time["spread beyond chance"]["expected by chance"]:.0f} expected), {time["spread beyond chance"]["after Holm"]} after correction. So a few systems did change or ran under
   different conditions. The averages barely move: {pct(time["self"]["2"], 0)} instead of {pct(two["share"], 0)}. First place changes in {pct(time["no shared leader"], 0)}, but from only ten pairs of runs.
 - **"True" gaps come from five runs.** When the gap is taken from the three runs not used for the verdicts, {pct(C["gap from other runs"]["at most 5"], 0)} are reversed instead of {pct(near["share"], 0)}. Noisy gaps mix some clearly
@@ -483,7 +498,7 @@ example with [agentstats](https://pypi.org/project/agentstats/).
 ## 8. Checked twice
 
 [A second script](../reruns/crosscheck.py) shares no code with the first. It computes section 3 without simulation, from the exact distribution of the scores, and replays a sample of section 5 through evalbrake's
-public interface. {len(CHECK["checks"])} numbers compared, {len(CHECK["mismatches"])} mismatches ([all of them](../reruns/crosscheck.json)). It does not repeat the checks of section 4 or the forecast.
+public interface. {len(CHECK["checks"])} numbers compared, {len(CHECK["mismatches"])} mismatches ([all of them](../reruns/crosscheck.json)). It also repeats the shares for complete uploads, with and without the constant system, but not the other checks of section 4 or the forecast.
 
 ## 9. Limits
 
@@ -510,14 +525,17 @@ def fill(text: str, marker: str, body: str) -> str:
 
 
 def readme() -> None:
-    two, five = A["self"]["2"]["share"], A["self"]["5"]["share"]
-    near = A["flips"]["2"]["at most 5"]["share"]
-    big, some = (round(100 * x) for x in (five, two))
-    alt = f"Of 100 reruns of the same agent, {some} score over 2 points lower, {big} of them over 5"
+    some, near = A["self"]["2"]["share"], A["flips"]["2"]["at most 5"]["share"]
+    clean = C["separate uploads"]
+    if not (0.2 < clean["self"]["2"] < 0.3 and 0.3 < some < 0.37):
+        raise SystemExit("'a quarter to a third' no longer describes the results")
+    alt = "The same AI agent, run again: about 1 time in 4 to 1 time in 3, it looks worse"
     head = f"""![{alt}](docs/img/same-agent-twice.svg)
 
-**Run the same AI agent twice on the same {TASKS} tasks. In {some} of 100 cases the second score is more than 2 points lower, although nothing
-changed.** Compare two agents that are at most 5 points apart, and a second run reverses the verdict {pct(near, 0)} of the time."""
+**Run the same AI agent again on the same {TASKS} tasks. About a quarter to a third of the time, it scores more than 2 points lower.**
+With two agents at most 5 points apart, a second run flips the answer to "is B worse than A?" in {pct(near, 0)} of cases ({pct(clean["flips at most 5"], 0)} with complete runs).
+
+<sub>Two ways to count, both with real runs: {pct(some, 0)} mixes single runs of {A["systems"]} systems task by task (the picture); {pct(clean["self"]["2"], 0)} uses only complete runs, uploaded separately by {clean["systems"]} systems.</sub>"""
     path = ROOT / "README.md"
     text = fill(path.read_text(encoding="utf-8"), "reruns", head)
     text = fill(text, "methods", short_table())

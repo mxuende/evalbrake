@@ -192,6 +192,22 @@ def by_time(solved: np.ndarray, rng: np.random.Generator) -> dict[str, Any]:
     }
 
 
+def upload_intervals(ordered: np.ndarray, rng: np.random.Generator) -> dict[str, list[float]]:
+    """Intervals for the k-th upload as one suite run; resamples systems, as in part A."""
+    systems, tasks, _ = ordered.shape
+    score = ordered.sum(1).T
+    pairs = [(a, b) for a in range(RUNS) for b in range(RUNS) if a != b]
+    first, second = (score[[p[k] for p in pairs]] for k in (0, 1))
+    mean = 100 * ordered.mean((1, 2))
+    near = (np.abs(mean[None] - mean[:, None]) <= 5) & ~np.eye(systems, dtype=bool)
+    each = np.arange(systems)
+    drop = below(second - first, tasks, 2).mean(0)
+    return {
+        "self at 2, interval": intervals(drop, np.ones(systems), each, rng),
+        "flips interval": intervals(flips(first, second, tasks, 2), near, each, rng),
+    }
+
+
 # --- part B: a world with known pass rates --------------------------------------------------
 
 
@@ -492,7 +508,7 @@ def main() -> None:
     systems, tasks, _ = solved.shape
     prefix = [s["name"].split("__")[0] for s in rows]
     agents = np.array([sorted(set(prefix)).index(a) for a in prefix])
-    streams = np.random.SeedSequence(SEED).spawn(9)
+    streams = np.random.SeedSequence(SEED).spawn(12)
     rng = [np.random.default_rng(s) for s in streams]
 
     result: dict[str, Any] = {
@@ -524,6 +540,19 @@ def main() -> None:
         result["checks"]["separate uploads"]["same systems, random runs"] = part_a(
             solved[by_upload], agents[by_upload], rng[5], full=False
         )
+        result["checks"]["separate uploads"] |= upload_intervals(ordered, rng[9])
+        # One system has the same result in all five runs of every task. The main result keeps it.
+        varies = (solved.min(2) != solved.max(2)).any(1)
+        left = varies[by_upload]
+        result["checks"]["without the constant system"] = {
+            "constant": [s["name"] for s, v in zip(rows, varies, strict=True) if not v],
+            "all": part_a(solved[varies], agents[varies], rng[10], full=False),
+            "separate uploads": {
+                "systems": int(left.sum()),
+                **by_time(ordered[left], rng[11]),
+                **upload_intervals(ordered[left], rng[11]),
+            },
+        }
     print("checks done", flush=True)
     result["b"] = {}
     for name, world, r in (

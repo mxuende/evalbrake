@@ -175,6 +175,67 @@ def check_part_a(data: dict[str, Any], study: dict[str, Any], rng: random.Random
     check("no shared leader", changed / repeats, theirs, 4 * se)
 
 
+def check_uploads(data: dict[str, Any], study: dict[str, Any], rng: random.Random) -> None:
+    """Complete uploads as suite runs, with and without the system whose results never vary."""
+    totals: dict[str, list[int]] = {}
+    shuffled: dict[str, float] = {}
+    constant = []
+    for s in data["systems"]:
+        results = [[mark == "1" for mark in marks] for marks in s["runs"]]
+        if all(len(set(r)) == 1 for r in results):
+            constant.append(s["name"])
+        if any(sorted(u) != list(range(5)) for u in s["upload_of"]):
+            continue
+        totals[s["name"]] = [
+            sum(r[u.index(k)] for r, u in zip(results, s["upload_of"], strict=True))
+            for k in range(5)
+        ]
+        shuffled[s["name"]] = drop_chance([sum(r) for r in results], 2)
+    without = study["checks"]["without the constant system"]
+    check("systems whose results never vary", len(constant), len(without["constant"]), 0)
+    assert constant == without["constant"]
+    orders = [(i, j) for i in range(5) for j in range(5) if i != j]
+    for label, theirs, names in (
+        ("complete uploads", study["checks"]["separate uploads"], list(totals)),
+        (
+            "complete uploads, constant system left out",
+            without["separate uploads"],
+            [n for n in totals if n not in constant],
+        ),
+    ):
+        check(f"{label}: systems", len(names), theirs["systems"], 0)
+        for points, least in ((2, 2), (5, 5)):
+            each = [
+                statistics.mean(totals[n][i] - totals[n][j] >= least for i, j in orders)
+                for n in names
+            ]
+            share = statistics.mean(each)
+            check(f"{label}, over {points} lower", share, theirs["self"][str(points)], 1e-9)
+            if points == 2:
+                low, high = bootstrap(np.array(each), np.ones(len(names), bool), rng)
+                check("  interval, low end", low, theirs["self at 2, interval"][0], 0.015)
+                check("  interval, high end", high, theirs["self at 2, interval"][1], 0.015)
+        expected = statistics.mean(shuffled[n] for n in names)
+        middle = theirs["self at 2, random order"][1]
+        check(f"{label}, over 2 lower if shuffled", expected, middle, 0.01)
+        turned = []
+        for b in names:
+            for c in names:
+                if b != c and abs(sum(totals[c]) - sum(totals[b])) * 100 <= 5 * 89 * 5:
+                    fail = [100 * (y - x) < -178 for x, y in zip(totals[b], totals[c], strict=True)]
+                    turned += [fail[i] != fail[j] for i, j in orders]
+        check(
+            f"{label}, reversed, gap at most 5",
+            statistics.mean(turned),
+            theirs["flips at most 5"],
+            1e-9,
+        )
+    solved = {s["name"]: [r.count("1") for r in s["runs"]] for s in data["systems"]}
+    rest = [drop_chance(row, 2) for name, row in solved.items() if name not in constant]
+    theirs_all = without["all"]["self"]["2"]["share"]
+    check("all but the constant system, over 2 lower", statistics.mean(rest), theirs_all, 0.002)
+
+
 # --- part B through the public gate ----------------------------------------------------------
 
 
@@ -289,6 +350,7 @@ def main() -> None:
     check_extraction(data)
     check_part_a(data, study, rng)
     check_recorded_life(study, rng)
+    check_uploads(data, study, random.Random(78))
     check_part_b(data, study, rng)
     text = json.dumps({"mismatches": problems, "checks": checked}, indent=1)
     (HERE / "crosscheck.json").write_text(text + "\n", encoding="utf-8", newline="\n")
