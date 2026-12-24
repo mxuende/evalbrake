@@ -253,7 +253,7 @@ def arc(version: int, size: int) -> Callable[[Path], Iterator[Board]]:
                         if isinstance(attempt.get("correct"), bool):
                             agree += attempt["correct"] == right
                             differ += attempt["correct"] != right
-                passes.append(sum(solved.values()) / len(solved))
+                passes.append(sum(solved.values()) / len(solutions[task]))
             if outdated:
                 board.excluded[folder.name] = "answered an older revision of the tasks"
                 continue
@@ -280,7 +280,7 @@ def mmlu_pro(root: Path) -> Iterator[Board]:
         with zipfile.ZipFile(path) as archive:
             inside = [n for n in archive.namelist() if n.endswith(".json") and "__MACOSX" not in n]
             parts = [json.loads(archive.read(n)) for n in inside]
-        # A few files also hold per-subject summaries: a separate object, or stray strings in the list.
+        # A few files also hold summaries: a separate object, or strings in the list.
         listed = [row for part in parts if isinstance(part, list) for row in part]
         rows = [row for row in listed if isinstance(row, dict) and "question_id" in row]
         name = re.sub(r"_5-?shots?.*", "", name)

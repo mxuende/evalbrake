@@ -23,6 +23,8 @@ def main() -> None:
     parser.add_argument("--update", action="store_true")
     args = parser.parse_args()
     steps = [["analyze.py"], ["crosscheck.py"], ["write_up.py"]]
+    if args.skip_fetch and not any((HERE / "data" / "private").glob("*.json")):
+        raise SystemExit("SWE-bench results are not redistributed; run once without --skip-fetch")
     if not args.skip_fetch:
         steps.insert(0, ["fetch.py", *(["--update"] if args.update else [])])
     for step in steps:

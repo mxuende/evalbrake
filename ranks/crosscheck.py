@@ -11,7 +11,7 @@ arithmetic: no floating-point p-values, no bootstrap, no numpy. Three things are
    here the two may differ; the size of the disagreement is reported, and it is an error only if
    the exact method separates pairs that contradict the primary one in direction.
 
-Exits 1 on any mismatch.
+Writes the outcome to ranks/crosscheck.json and exits 1 on any mismatch.
 """
 
 from __future__ import annotations
@@ -104,7 +104,7 @@ def exact_ranges(rows: list[list[Fraction]]) -> list[tuple[int, int]]:
     return [(1 + above[i], size - below[i]) for i in range(size)]
 
 
-def published_totals() -> list[str]:
+def published_totals() -> tuple[int, list[str]]:
     """Compare with scores computed by the boards. Needs the sources fetched by fetch.py."""
     problems, checked = [], 0
     for version in (1, 2):
@@ -133,12 +133,13 @@ def published_totals() -> list[str]:
         if theirs != sum(row):
             problems.append(f"multi-swe-bench {name}: {theirs} vs {sum(row)}")
     print(f"published totals: {checked - len(problems)} of {checked} match")
-    return problems
+    return checked, problems
 
 
 def main() -> int:
     study = json.loads((HERE / "results.json").read_text(encoding="utf-8"))["boards"]
-    problems = published_totals() if (HERE / ".cache").exists() else []
+    totals, problems = published_totals() if (HERE / ".cache").exists() else (0, [])
+    boards = {}
     for path in sorted((HERE / "data").rglob("*.json")):
         names, dates, rows = load(path)
         claimed = study[path.stem]
@@ -174,12 +175,16 @@ def main() -> int:
             if low > s["worst"] or high < s["best"]:
                 problems.append(f"{path.stem}: {name}: rank ranges do not overlap")
             overlap += (low, high) == (s["best"], s["worst"])
+        boards[path.stem] = {"systems": len(names), "same_ranges": overlap, "could_be_first": first}
         print(
             f"{claimed['title']}: {note}could be first: {first} exact, "
             f"{claimed['ranking']['could_be_first']} primary; "
             f"{overlap} of {len(names)} rank ranges identical"
         )
     print("\n".join(problems) if problems else "\nno mismatches")
+    outcome = {"published_totals_checked": totals, "mismatches": problems, "boards": boards}
+    text = json.dumps(outcome, indent=1) + "\n"
+    (HERE / "crosscheck.json").write_text(text, encoding="utf-8", newline="\n")
     return int(bool(problems))
 
 

@@ -1,0 +1,46 @@
+{
+ "published_totals_checked": 73,
+ "mismatches": [],
+ "boards": {
+  "arc-agi-1": {
+   "systems": 50,
+   "same_ranges": 50,
+   "could_be_first": 10
+  },
+  "arc-agi-2": {
+   "systems": 42,
+   "same_ranges": 42,
+   "could_be_first": 7
+  },
+  "mmlu-pro": {
+   "systems": 43,
+   "same_ranges": 41,
+   "could_be_first": 1
+  },
+  "multi-swe-bench": {
+   "systems": 36,
+   "same_ranges": 16,
+   "could_be_first": 1
+  },
+  "swebench-lite": {
+   "systems": 84,
+   "same_ranges": 84,
+   "could_be_first": 6
+  },
+  "swebench-test": {
+   "systems": 24,
+   "same_ranges": 22,
+   "could_be_first": 1
+  },
+  "swebench-verified": {
+   "systems": 173,
+   "same_ranges": 173,
+   "could_be_first": 28
+  },
+  "terminal-bench": {
+   "systems": 69,
+   "same_ranges": 69,
+   "could_be_first": 19
+  }
+ }
+}

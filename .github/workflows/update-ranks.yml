@@ -25,7 +25,8 @@ jobs:
         id: changes
         shell: bash
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
+          # Upstream commits that change no result only move the pins; those are not worth a pull request.
+          if [ -z "$(git diff -I '"commit":' -- ranks/results.json)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"

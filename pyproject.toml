@@ -53,7 +53,7 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 ignore = ["RUF001", "RUF002"]
 
 [tool.ruff.lint.per-file-ignores]
-"studies/write_up.py" = ["E501"]  # prose in f-strings
+"*/write_up.py" = ["E501"]  # prose in f-strings
 
 [tool.mypy]
 strict = true

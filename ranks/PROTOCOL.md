@@ -116,8 +116,9 @@ Decided after reading file contents but before any score was aggregated or viewe
 2. **Terminal-Bench dataset labels.** Submitters name the dataset freely. Only trials labelled as
    version 2.1 are excluded; all other labels in the 2.0 folder count as 2.0.
 3. **ARC-AGI-2 revisions and gaps.** Systems that answered test inputs which no longer exist in the official
-   tasks are excluded. Some systems lack an answer to one of several inputs of a task; the task then scores the
-   share of the inputs that were answered.
+   tasks are excluded. Some systems lack an answer to one of several inputs of a task; that input counts as
+   unsolved. (Until the first full run it was left out of the score. The cross-check then disagreed with
+   the published totals of two systems; with this rule all of them match.)
 4. **Item sets.** On Terminal-Bench and MMLU-Pro the items are those present in at least half of the
    submissions. A single file made from an older version of the questions would otherwise exclude everyone else.
 
@@ -126,3 +127,8 @@ Added after the record histories of the SWE-bench boards and Multi-SWE-bench had
 5. **Records before a board existed.** SWE-bench Verified was announced on 2024-08-13; earlier entries were
    filled in from older submissions. The pre-specified count includes them. We also report the count
    from the launch date on.
+
+Found after the first full analysis:
+
+6. **Stale ARC-AGI-1 matrix.** The first run used a matrix built before deviation 1 was fixed, with 32 systems.
+   All matrices were rebuilt and everything was run again. ARC boards do not enter the record count.

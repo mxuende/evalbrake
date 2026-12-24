@@ -121,3 +121,8 @@ def test_rerun_noise_recovers_a_known_split() -> None:
     noise = analyze.rerun_noise(b)
     # run variance 0.16/5 against a total of 0.09 + 0.16/5
     assert noise["median_rerun_share"] == pytest.approx(0.032 / 0.122, rel=0.05)
+
+
+def test_rounded_shares_are_restored() -> None:
+    thirds = np.array([analyze.unrounded(p) for p in (0.333333, 0.666667, 1, 0.25)])
+    assert analyze.sign_flip(thirds) == 1 / 16

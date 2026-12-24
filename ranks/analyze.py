@@ -8,7 +8,8 @@ from __future__ import annotations
 import json
 import math
 from dataclasses import dataclass
-from functools import cached_property
+from fractions import Fraction
+from functools import cache, cached_property
 from pathlib import Path
 from typing import Any
 
@@ -48,6 +49,12 @@ class Board:
         return sorted(range(len(self.names)), key=lambda i: (-self.mean[i], self.names[i]))
 
 
+@cache
+def unrounded(stored: float) -> float:
+    """Undo the rounding of the data files: 0.333333 is one third."""
+    return float(Fraction(stored).limit_denominator(60))
+
+
 def load_boards() -> list[Board]:
     boards = []
     for path in sorted((HERE / "data").rglob("*.json")):
@@ -63,7 +70,7 @@ def load_boards() -> list[Board]:
                 d["commit"],
                 [s["name"] for s in d["systems"]],
                 [s["date"] for s in d["systems"]],
-                np.array([s["passes"] for s in d["systems"]], dtype=float) / tries,
+                np.array([[unrounded(p) for p in s["passes"]] for s in d["systems"]]) / tries,
                 tries,
                 None if cluster is None else np.array(cluster),
                 d["clusters"] or [],
@@ -86,6 +93,8 @@ def sign_flip(d: np.ndarray) -> float:
     d = d[np.abs(d) > 1e-12]
     if d.size == 0:
         return 1.0
+    if np.ptp(np.abs(d)) < 1e-12:  # pass/fail data: the number of wins is binomial
+        return float(stats.binom.sf(int((d > 0).sum()) - 1, d.size, 0.5))
     for scale in range(1, 5041):
         steps = np.rint(d * scale)
         if np.abs(d * scale - steps).max() < 1e-6:

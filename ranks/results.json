@@ -1,0 +1,5913 @@
+{
+ "seed": 20261225,
+ "boards": {
+  "arc-agi-1": {
+   "title": "ARC-AGI-1 public eval",
+   "licence": "MIT",
+   "commit": "3e9c9d1a8402aff82356815c106cecaea65cb7d9",
+   "systems": 50,
+   "items": 400,
+   "clusters": null,
+   "excluded": 23,
+   "ranking": {
+    "method": "exact tests with Holm",
+    "simultaneous_error": 0.1275,
+    "systems": [
+     {
+      "name": "gpt-5-4-pro-xhigh",
+      "score": 0.9825,
+      "rank": 1,
+      "best": 1,
+      "worst": 10,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-6-thinking-120K-max",
+      "score": 0.9675,
+      "rank": 2,
+      "best": 1,
+      "worst": 11,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-6-thinking-120K-high",
+      "score": 0.9625,
+      "rank": 3,
+      "best": 1,
+      "worst": 12,
+      "tier": 1
+     },
+     {
+      "name": "gpt-5-4-high",
+      "score": 0.95625,
+      "rank": 4,
+      "best": 1,
+      "worst": 12,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-8-high",
+      "score": 0.955,
+      "rank": 5,
+      "best": 1,
+      "worst": 14,
+      "tier": 1
+     },
+     {
+      "name": "grok-4.20-beta-0309b-reasoning",
+      "score": 0.955,
+      "rank": 6,
+      "best": 1,
+      "worst": 13,
+      "tier": 1
+     },
+     {
+      "name": "gpt-5-2-2025-12-11-thinking-xhigh",
+      "score": 0.95,
+      "rank": 7,
+      "best": 1,
+      "worst": 14,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-6-thinking-120K-medium",
+      "score": 0.9475,
+      "rank": 8,
+      "best": 1,
+      "worst": 14,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-8-medium",
+      "score": 0.9475,
+      "rank": 9,
+      "best": 1,
+      "worst": 14,
+      "tier": 1
+     },
+     {
+      "name": "gpt-5-2-pro-2025-12-11-high",
+      "score": 0.94625,
+      "rank": 10,
+      "best": 1,
+      "worst": 13,
+      "tier": 1
+     },
+     {
+      "name": "gpt-5-4-medium",
+      "score": 0.92,
+      "rank": 11,
+      "best": 2,
+      "worst": 15,
+      "tier": 2
+     },
+     {
+      "name": "claude-opus-4-8-low",
+      "score": 0.9125,
+      "rank": 12,
+      "best": 3,
+      "worst": 15,
+      "tier": 2
+     },
+     {
+      "name": "gpt-5-2-2025-12-11-thinking-high",
+      "score": 0.9025,
+      "rank": 13,
+      "best": 7,
+      "worst": 15,
+      "tier": 2
+     },
+     {
+      "name": "gpt-5-2-pro-2025-12-11-medium",
+      "score": 0.9025,
+      "rank": 14,
+      "best": 5,
+      "worst": 15,
+      "tier": 2
+     },
+     {
+      "name": "claude-opus-4-5-20251101-thinking-32k",
+      "score": 0.86625,
+      "rank": 15,
+      "best": 11,
+      "worst": 17,
+      "tier": 2
+     },
+     {
+      "name": "gpt-5-2-2025-12-11-thinking-medium",
+      "score": 0.80625,
+      "rank": 16,
+      "best": 15,
+      "worst": 20,
+      "tier": 3
+     },
+     {
+      "name": "gpt-5-4-low",
+      "score": 0.8,
+      "rank": 17,
+      "best": 15,
+      "worst": 21,
+      "tier": 3
+     },
+     {
+      "name": "gpt-5-1-2025-11-13-thinking-high",
+      "score": 0.77125,
+      "rank": 18,
+      "best": 16,
+      "worst": 21,
+      "tier": 3
+     },
+     {
+      "name": "gpt-5-pro-2025-10-06",
+      "score": 0.77,
+      "rank": 19,
+      "best": 16,
+      "worst": 21,
+      "tier": 3
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929-thinking-32k",
+      "score": 0.7375,
+      "rank": 20,
+      "best": 16,
+      "worst": 22,
+      "tier": 3
+     },
+     {
+      "name": "kimi-k2.5",
+      "score": 0.73125,
+      "rank": 21,
+      "best": 17,
+      "worst": 22,
+      "tier": 4
+     },
+     {
+      "name": "gpt-5-4-mini-high",
+      "score": 0.6625,
+      "rank": 22,
+      "best": 20,
+      "worst": 28,
+      "tier": 4
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929-thinking-16k",
+      "score": 0.63625,
+      "rank": 23,
+      "best": 22,
+      "worst": 28,
+      "tier": 5
+     },
+     {
+      "name": "claude-haiku-4-5-20251001-thinking-32k",
+      "score": 0.62875,
+      "rank": 24,
+      "best": 22,
+      "worst": 28,
+      "tier": 5
+     },
+     {
+      "name": "deepseek-v3.2",
+      "score": 0.61625,
+      "rank": 25,
+      "best": 22,
+      "worst": 29,
+      "tier": 5
+     },
+     {
+      "name": "minimax-m2.5",
+      "score": 0.59125,
+      "rank": 26,
+      "best": 22,
+      "worst": 31,
+      "tier": 5
+     },
+     {
+      "name": "glm-5",
+      "score": 0.58625,
+      "rank": 27,
+      "best": 22,
+      "worst": 31,
+      "tier": 5
+     },
+     {
+      "name": "grok-4-fast-reasoning",
+      "score": 0.58125,
+      "rank": 28,
+      "best": 22,
+      "worst": 31,
+      "tier": 5
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929-thinking-8k",
+      "score": 0.535,
+      "rank": 29,
+      "best": 25,
+      "worst": 31,
+      "tier": 6
+     },
+     {
+      "name": "gpt-5-4-nano-high",
+      "score": 0.51625,
+      "rank": 30,
+      "best": 26,
+      "worst": 33,
+      "tier": 6
+     },
+     {
+      "name": "claude-haiku-4-5-20251001-thinking-16k",
+      "score": 0.51375,
+      "rank": 31,
+      "best": 26,
+      "worst": 33,
+      "tier": 6
+     },
+     {
+      "name": "claude-haiku-4-5-20251001-thinking-8k",
+      "score": 0.45,
+      "rank": 32,
+      "best": 30,
+      "worst": 33,
+      "tier": 7
+     },
+     {
+      "name": "gpt-5-1-2025-11-13-thinking-low",
+      "score": 0.44,
+      "rank": 33,
+      "best": 30,
+      "worst": 35,
+      "tier": 7
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929-thinking-1k",
+      "score": 0.36625,
+      "rank": 34,
+      "best": 33,
+      "worst": 37,
+      "tier": 8
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929",
+      "score": 0.35375,
+      "rank": 35,
+      "best": 33,
+      "worst": 37,
+      "tier": 8
+     },
+     {
+      "name": "gemini-3-flash-preview-thinking-minimal",
+      "score": 0.31875,
+      "rank": 36,
+      "best": 34,
+      "worst": 40,
+      "tier": 8
+     },
+     {
+      "name": "gpt-5-4-mini-low",
+      "score": 0.3175,
+      "rank": 37,
+      "best": 34,
+      "worst": 40,
+      "tier": 8
+     },
+     {
+      "name": "claude-haiku-4-5-20251001-thinking-1k",
+      "score": 0.27125,
+      "rank": 38,
+      "best": 36,
+      "worst": 40,
+      "tier": 9
+     },
+     {
+      "name": "claude-haiku-4-5-20251001",
+      "score": 0.26625,
+      "rank": 39,
+      "best": 36,
+      "worst": 40,
+      "tier": 9
+     },
+     {
+      "name": "gpt-5-4-nano-low",
+      "score": 0.24625,
+      "rank": 40,
+      "best": 36,
+      "worst": 42,
+      "tier": 9
+     },
+     {
+      "name": "qwen3-235b-a22b-instruct-2507",
+      "score": 0.17,
+      "rank": 41,
+      "best": 40,
+      "worst": 46,
+      "tier": 10
+     },
+     {
+      "name": "gpt-5-2-2025-12-11-thinking-none",
+      "score": 0.165,
+      "rank": 42,
+      "best": 40,
+      "worst": 47,
+      "tier": 10
+     },
+     {
+      "name": "gpt-4-5-2025-02-27",
+      "score": 0.15625,
+      "rank": 43,
+      "best": 41,
+      "worst": 47,
+      "tier": 10
+     },
+     {
+      "name": "gpt-5-1-2025-11-13-thinking-none",
+      "score": 0.12375,
+      "rank": 44,
+      "best": 41,
+      "worst": 49,
+      "tier": 10
+     },
+     {
+      "name": "gpt-4-1-2025-04-14",
+      "score": 0.1175,
+      "rank": 45,
+      "best": 41,
+      "worst": 49,
+      "tier": 10
+     },
+     {
+      "name": "gpt-4o",
+      "score": 0.11375,
+      "rank": 46,
+      "best": 42,
+      "worst": 49,
+      "tier": 11
+     },
+     {
+      "name": "QwQ-32B-Fireworks",
+      "score": 0.1125,
+      "rank": 47,
+      "best": 41,
+      "worst": 49,
+      "tier": 11
+     },
+     {
+      "name": "gpt-4-1-mini-2025-04-14",
+      "score": 0.0725,
+      "rank": 48,
+      "best": 44,
+      "worst": 49,
+      "tier": 11
+     },
+     {
+      "name": "claude-3-haiku",
+      "score": 0.07125,
+      "rank": 49,
+      "best": 44,
+      "worst": 49,
+      "tier": 11
+     },
+     {
+      "name": "gpt-4-1-nano-2025-04-14",
+      "score": 0.0175,
+      "rank": 50,
+      "best": 50,
+      "worst": 50,
+      "tier": 12
+     }
+    ],
+    "tiers": 12,
+    "could_be_first": 10,
+    "median_width": 8.0,
+    "neighbours": 49,
+    "neighbours_separated": 1,
+    "pairs_separated": 0.8473469387755102,
+    "detectable_gap": 0.0387415213089959,
+    "alternatives": {
+     "max-T bootstrap": {
+      "could_be_first": 10,
+      "median_width": 7.5,
+      "tiers": 12,
+      "neighbours_separated": 1
+     },
+     "exact tests with Holm": {
+      "could_be_first": 10,
+      "median_width": 8.0,
+      "tiers": 12,
+      "neighbours_separated": 1
+     }
+    }
+   },
+   "records": null,
+   "rerun_noise": null
+  },
+  "arc-agi-2": {
+   "title": "ARC-AGI-2 public eval",
+   "licence": "MIT",
+   "commit": "026789c1c12a4c34580a32e84dcaf5630d7e8f31",
+   "systems": 42,
+   "items": 120,
+   "clusters": null,
+   "excluded": 28,
+   "ranking": {
+    "method": "exact tests with Holm",
+    "simultaneous_error": 0.76,
+    "systems": [
+     {
+      "name": "claude-opus-4-6-thinking-120K-high",
+      "score": 0.7902777777777779,
+      "rank": 1,
+      "best": 1,
+      "worst": 7,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-8-high",
+      "score": 0.7694444444444445,
+      "rank": 2,
+      "best": 1,
+      "worst": 9,
+      "tier": 1
+     },
+     {
+      "name": "gpt-5-4-high",
+      "score": 0.7583333333333333,
+      "rank": 3,
+      "best": 1,
+      "worst": 9,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-8-medium",
+      "score": 0.7527777777777779,
+      "rank": 4,
+      "best": 1,
+      "worst": 9,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-6-thinking-120K-medium",
+      "score": 0.7361111111111112,
+      "rank": 5,
+      "best": 1,
+      "worst": 10,
+      "tier": 1
+     },
+     {
+      "name": "claude-opus-4-8-low",
+      "score": 0.6402777777777777,
+      "rank": 6,
+      "best": 2,
+      "worst": 10,
+      "tier": 2
+     },
+     {
+      "name": "grok-4.20-beta-0309b-reasoning",
+      "score": 0.6361111111111111,
+      "rank": 7,
+      "best": 1,
+      "worst": 10,
+      "tier": 2
+     },
+     {
+      "name": "grok-4.20-multi-agent-beta-0309-xhigh",
+      "score": 0.6236111111111112,
+      "rank": 8,
+      "best": 1,
+      "worst": 10,
+      "tier": 2
+     },
+     {
+      "name": "claude-opus-4-6-thinking-120K-low",
+      "score": 0.5986111111111111,
+      "rank": 9,
+      "best": 2,
+      "worst": 10,
+      "tier": 2
+     },
+     {
+      "name": "gpt-5-4-medium",
+      "score": 0.5819444444444444,
+      "rank": 10,
+      "best": 5,
+      "worst": 11,
+      "tier": 2
+     },
+     {
+      "name": "claude-opus-4-5-20251101-thinking-64k",
+      "score": 0.40277777777777773,
+      "rank": 11,
+      "best": 10,
+      "worst": 14,
+      "tier": 3
+     },
+     {
+      "name": "gpt-5-2-pro-2025-12-11-medium",
+      "score": 0.37916666666666665,
+      "rank": 12,
+      "best": 11,
+      "worst": 16,
+      "tier": 3
+     },
+     {
+      "name": "gemini-3-flash-preview-thinking-high",
+      "score": 0.34027777777777773,
+      "rank": 13,
+      "best": 11,
+      "worst": 17,
+      "tier": 3
+     },
+     {
+      "name": "gpt-5-2-2025-12-11-thinking-medium",
+      "score": 0.27638888888888885,
+      "rank": 14,
+      "best": 11,
+      "worst": 20,
+      "tier": 3
+     },
+     {
+      "name": "claude-opus-4-5-20251101-thinking-16k",
+      "score": 0.24166666666666667,
+      "rank": 15,
+      "best": 12,
+      "worst": 21,
+      "tier": 4
+     },
+     {
+      "name": "gpt-5-4-low",
+      "score": 0.23194444444444445,
+      "rank": 16,
+      "best": 12,
+      "worst": 22,
+      "tier": 4
+     },
+     {
+      "name": "gpt-5-1-2025-11-13-thinking-high",
+      "score": 0.18333333333333332,
+      "rank": 17,
+      "best": 13,
+      "worst": 24,
+      "tier": 4
+     },
+     {
+      "name": "gemini-3-flash-preview-thinking-medium",
+      "score": 0.1527777777777778,
+      "rank": 18,
+      "best": 14,
+      "worst": 31,
+      "tier": 4
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929-thinking-32k",
+      "score": 0.1472222222222222,
+      "rank": 19,
+      "best": 14,
+      "worst": 34,
+      "tier": 4
+     },
+     {
+      "name": "gpt-5-pro-2025-10-06",
+      "score": 0.13333333333333333,
+      "rank": 20,
+      "best": 14,
+      "worst": 36,
+      "tier": 4
+     },
+     {
+      "name": "kimi-k2.5",
+      "score": 0.12083333333333333,
+      "rank": 21,
+      "best": 15,
+      "worst": 39,
+      "tier": 4
+     },
+     {
+      "name": "claude-opus-4-5-20251101-thinking-8k",
+      "score": 0.10416666666666667,
+      "rank": 22,
+      "best": 16,
+      "worst": 40,
+      "tier": 5
+     },
+     {
+      "name": "gpt-5-2-2025-12-11-thinking-low",
+      "score": 0.08333333333333333,
+      "rank": 23,
+      "best": 17,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-opus-4-5-20251101-thinking-none",
+      "score": 0.07083333333333333,
+      "rank": 24,
+      "best": 17,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929-thinking-16k",
+      "score": 0.06527777777777778,
+      "rank": 25,
+      "best": 18,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "glm-5",
+      "score": 0.05416666666666667,
+      "rank": 26,
+      "best": 18,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "minimax-m2.5",
+      "score": 0.05416666666666667,
+      "rank": 27,
+      "best": 19,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-haiku-4-5-20251001-thinking-32k",
+      "score": 0.05138888888888889,
+      "rank": 28,
+      "best": 18,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-opus-4-5-20251101-thinking-1k",
+      "score": 0.05,
+      "rank": 29,
+      "best": 18,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929-thinking-8k",
+      "score": 0.04861111111111111,
+      "rank": 30,
+      "best": 18,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "grok-4-fast-reasoning",
+      "score": 0.04583333333333333,
+      "rank": 31,
+      "best": 18,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-haiku-4-5-20251001-thinking-16k",
+      "score": 0.041666666666666664,
+      "rank": 32,
+      "best": 20,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "deepseek-v3.2",
+      "score": 0.03888888888888888,
+      "rank": 33,
+      "best": 19,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929",
+      "score": 0.0375,
+      "rank": 34,
+      "best": 18,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "gpt-5-4-nano-medium",
+      "score": 0.03472222222222222,
+      "rank": 35,
+      "best": 20,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "gpt-5-1-2025-11-13-thinking-low",
+      "score": 0.02222222222222222,
+      "rank": 36,
+      "best": 22,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-haiku-4-5-20251001-thinking-8k",
+      "score": 0.020833333333333332,
+      "rank": 37,
+      "best": 20,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "claude-sonnet-4-5-20250929-thinking-1k",
+      "score": 0.020833333333333332,
+      "rank": 38,
+      "best": 21,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "gemini-3-flash-preview-thinking-minimal",
+      "score": 0.020833333333333332,
+      "rank": 39,
+      "best": 20,
+      "worst": 42,
+      "tier": 5
+     },
+     {
+      "name": "gemini-3-flash-preview-thinking-low",
+      "score": 0.0125,
+      "rank": 40,
+      "best": 23,
+      "worst": 42,
+      "tier": 6
+     },
+     {
+      "name": "gpt-5-4-mini-low",
+      "score": 0.008333333333333333,
+      "rank": 41,
+      "best": 22,
+      "worst": 42,
+      "tier": 6
+     },
+     {
+      "name": "qwen3-235b-a22b-instruct-2507",
+      "score": 0.008333333333333333,
+      "rank": 42,
+      "best": 22,
+      "worst": 42,
+      "tier": 6
+     }
+    ],
+    "tiers": 6,
+    "could_be_first": 7,
+    "median_width": 21.0,
+    "neighbours": 41,
+    "neighbours_separated": 0,
+    "pairs_separated": 0.5981416957026713,
+    "detectable_gap": 0.1079346597378187,
+    "alternatives": {
+     "max-T bootstrap": {
+      "could_be_first": 5,
+      "median_width": 21.0,
+      "tiers": 5,
+      "neighbours_separated": 1
+     },
+     "exact tests with Holm": {
+      "could_be_first": 7,
+      "median_width": 21.0,
+      "tiers": 6,
+      "neighbours_separated": 0
+     }
+    }
+   },
+   "records": null,
+   "rerun_noise": null
+  },
+  "mmlu-pro": {
+   "title": "MMLU-Pro",
+   "licence": "Apache-2.0",
+   "commit": "f418b116db00b065c2aea046518d8fcf74d39872",
+   "systems": 43,
+   "items": 12032,
+   "clusters": 14,
+   "excluded": 5,
+   "ranking": {
+    "method": "max-T bootstrap",
+    "simultaneous_error": 0.06,
+    "systems": [
+     {
+      "name": "gemini-3.1-pro",
+      "score": 0.9105718085106383,
+      "rank": 1,
+      "best": 1,
+      "worst": 1,
+      "tier": 1
+     },
+     {
+      "name": "arx_0314",
+      "score": 0.8277925531914894,
+      "rank": 2,
+      "best": 2,
+      "worst": 2,
+      "tier": 2
+     },
+     {
+      "name": "iask_pro",
+      "score": 0.8056017287234043,
+      "rank": 3,
+      "best": 3,
+      "worst": 3,
+      "tier": 3
+     },
+     {
+      "name": "arx_3",
+      "score": 0.7823304521276596,
+      "rank": 4,
+      "best": 4,
+      "worst": 5,
+      "tier": 4
+     },
+     {
+      "name": "claude-3-5-sonnet-20241022",
+      "score": 0.7764295212765957,
+      "rank": 5,
+      "best": 4,
+      "worst": 5,
+      "tier": 4
+     },
+     {
+      "name": "claude-3.5-sonnet",
+      "score": 0.7610538563829787,
+      "rank": 6,
+      "best": 6,
+      "worst": 6,
+      "tier": 5
+     },
+     {
+      "name": "gpt-4o-2024-08-06",
+      "score": 0.7467586436170213,
+      "rank": 7,
+      "best": 7,
+      "worst": 7,
+      "tier": 6
+     },
+     {
+      "name": "gpt4o(2024-05-13)",
+      "score": 0.7206615691489362,
+      "rank": 8,
+      "best": 8,
+      "worst": 8,
+      "tier": 7
+     },
+     {
+      "name": "gemini-1.5-pro-002",
+      "score": 0.7017952127659575,
+      "rank": 9,
+      "best": 9,
+      "worst": 9,
+      "tier": 8
+     },
+     {
+      "name": "deepseek-chat-v2_5",
+      "score": 0.6583277925531915,
+      "rank": 10,
+      "best": 10,
+      "worst": 10,
+      "tier": 9
+     },
+     {
+      "name": "gemini-1.5-flash-002",
+      "score": 0.639876994680851,
+      "rank": 11,
+      "best": 11,
+      "worst": 13,
+      "tier": 10
+     },
+     {
+      "name": "gpt-4o-mini",
+      "score": 0.6309009308510638,
+      "rank": 12,
+      "best": 11,
+      "worst": 14,
+      "tier": 10
+     },
+     {
+      "name": "Meta-Llama-3_1-70B-Instruct",
+      "score": 0.6282413563829787,
+      "rank": 13,
+      "best": 11,
+      "worst": 14,
+      "tier": 10
+     },
+     {
+      "name": "claude-3-5-haiku-20241022",
+      "score": 0.6211768617021277,
+      "rank": 14,
+      "best": 12,
+      "worst": 14,
+      "tier": 11
+     },
+     {
+      "name": "Meta-Llama-3-70B-Instruct",
+      "score": 0.5534408244680851,
+      "rank": 15,
+      "best": 15,
+      "worst": 15,
+      "tier": 12
+     },
+     {
+      "name": "Meta-Llama-3_1-70B",
+      "score": 0.5246841755319149,
+      "rank": 16,
+      "best": 16,
+      "worst": 18,
+      "tier": 13
+     },
+     {
+      "name": "deepseek",
+      "score": 0.5232712765957447,
+      "rank": 17,
+      "best": 16,
+      "worst": 18,
+      "tier": 13
+     },
+     {
+      "name": "Meta-Llama-3-70B",
+      "score": 0.5201130319148937,
+      "rank": 18,
+      "best": 16,
+      "worst": 18,
+      "tier": 13
+     },
+     {
+      "name": "jamba-1.5-large",
+      "score": 0.49459773936170215,
+      "rank": 19,
+      "best": 19,
+      "worst": 20,
+      "tier": 14
+     },
+     {
+      "name": "Qwen1.5-110B",
+      "score": 0.4920212765957447,
+      "rank": 20,
+      "best": 19,
+      "worst": 20,
+      "tier": 14
+     },
+     {
+      "name": "Qwen1.5-72B-Chat",
+      "score": 0.4714926861702128,
+      "rank": 21,
+      "best": 21,
+      "worst": 21,
+      "tier": 15
+     },
+     {
+      "name": "Meta-Llama-3_1-8B-Instruct",
+      "score": 0.44190492021276595,
+      "rank": 22,
+      "best": 22,
+      "worst": 22,
+      "tier": 16
+     },
+     {
+      "name": "Yi-34B",
+      "score": 0.42079454787234044,
+      "rank": 23,
+      "best": 23,
+      "worst": 26,
+      "tier": 17
+     },
+     {
+      "name": "mathstral-7B",
+      "score": 0.41996343085106386,
+      "rank": 24,
+      "best": 23,
+      "worst": 26,
+      "tier": 17
+     },
+     {
+      "name": "Mixtral-8x7B-Instruct-v0.1",
+      "score": 0.41888297872340424,
+      "rank": 25,
+      "best": 23,
+      "worst": 26,
+      "tier": 17
+     },
+     {
+      "name": "Phi-3-mini-4k-instruct",
+      "score": 0.4148105053191489,
+      "rank": 26,
+      "best": 23,
+      "worst": 27,
+      "tier": 17
+     },
+     {
+      "name": "Meta-Llama-3-8B-Instruct",
+      "score": 0.4011801861702128,
+      "rank": 27,
+      "best": 26,
+      "worst": 28,
+      "tier": 18
+     },
+     {
+      "name": "Mixtral-8x7B-v0.1",
+      "score": 0.39876994680851063,
+      "rank": 28,
+      "best": 27,
+      "worst": 28,
+      "tier": 18
+     },
+     {
+      "name": "c4ai-command-r-v01",
+      "score": 0.3659408244680851,
+      "rank": 29,
+      "best": 29,
+      "worst": 32,
+      "tier": 19
+     },
+     {
+      "name": "Meta-Llama-3_1-8B",
+      "score": 0.36494348404255317,
+      "rank": 30,
+      "best": 29,
+      "worst": 32,
+      "tier": 19
+     },
+     {
+      "name": "Llama-2-70b-hf",
+      "score": 0.3628656914893617,
+      "rank": 31,
+      "best": 29,
+      "worst": 32,
+      "tier": 19
+     },
+     {
+      "name": "Qwen1.5-14B-Chat",
+      "score": 0.36220079787234044,
+      "rank": 32,
+      "best": 29,
+      "worst": 32,
+      "tier": 19
+     },
+     {
+      "name": "Meta-Llama-3-8B",
+      "score": 0.34175531914893614,
+      "rank": 33,
+      "best": 33,
+      "worst": 33,
+      "tier": 20
+     },
+     {
+      "name": "gemma-7b",
+      "score": 0.32355385638297873,
+      "rank": 34,
+      "best": 34,
+      "worst": 34,
+      "tier": 21
+     },
+     {
+      "name": "Mistral-7B-v0.1",
+      "score": 0.2977061170212766,
+      "rank": 35,
+      "best": 35,
+      "worst": 37,
+      "tier": 22
+     },
+     {
+      "name": "Mistral-7B-v0.2-hf",
+      "score": 0.2917220744680851,
+      "rank": 36,
+      "best": 35,
+      "worst": 37,
+      "tier": 22
+     },
+     {
+      "name": "Mistral-7B-Instruct-v0.2",
+      "score": 0.28756648936170215,
+      "rank": 37,
+      "best": 35,
+      "worst": 37,
+      "tier": 22
+     },
+     {
+      "name": "Yi-6b-Chat",
+      "score": 0.26803523936170215,
+      "rank": 38,
+      "best": 38,
+      "worst": 39,
+      "tier": 23
+     },
+     {
+      "name": "Qwen1.5-7B-Chat",
+      "score": 0.2643783244680851,
+      "rank": 39,
+      "best": 38,
+      "worst": 39,
+      "tier": 23
+     },
+     {
+      "name": "Yi-6B",
+      "score": 0.24966755319148937,
+      "rank": 40,
+      "best": 40,
+      "worst": 41,
+      "tier": 24
+     },
+     {
+      "name": "Mistral-7B-Instruct-v0.1",
+      "score": 0.24152260638297873,
+      "rank": 41,
+      "best": 40,
+      "worst": 42,
+      "tier": 24
+     },
+     {
+      "name": "Llama-2-13b-hf",
+      "score": 0.23520611702127658,
+      "rank": 42,
+      "best": 41,
+      "worst": 42,
+      "tier": 25
+     },
+     {
+      "name": "Llama-2-7b-hf",
+      "score": 0.18342752659574468,
+      "rank": 43,
+      "best": 43,
+      "worst": 43,
+      "tier": 26
+     }
+    ],
+    "tiers": 26,
+    "could_be_first": 1,
+    "median_width": 2.0,
+    "neighbours": 42,
+    "neighbours_separated": 22,
+    "pairs_separated": 0.9667774086378738,
+    "detectable_gap": 0.012242466935267095,
+    "alternatives": {
+     "max-T bootstrap": {
+      "could_be_first": 1,
+      "median_width": 2.0,
+      "tiers": 26,
+      "neighbours_separated": 22
+     },
+     "exact tests with Holm": {
+      "could_be_first": 1,
+      "median_width": 3.0,
+      "tiers": 26,
+      "neighbours_separated": 21
+     },
+     "clustered with Holm": {
+      "could_be_first": 1,
+      "median_width": 11.0,
+      "tiers": 11,
+      "neighbours_separated": 2
+     }
+    }
+   },
+   "records": null,
+   "rerun_noise": null
+  },
+  "multi-swe-bench": {
+   "title": "Multi-SWE-bench",
+   "licence": "Apache-2.0",
+   "commit": "6a7d5566f62fa76f4192302cf763051b98e4facc",
+   "systems": 36,
+   "items": 1632,
+   "clusters": 39,
+   "excluded": 11,
+   "ranking": {
+    "method": "max-T bootstrap",
+    "simultaneous_error": 0.0625,
+    "systems": [
+     {
+      "name": "20250426_MopenHands_Gemini-2.5-Pro",
+      "score": 0.14215686274509803,
+      "rank": 1,
+      "best": 1,
+      "worst": 1,
+      "tier": 1
+     },
+     {
+      "name": "20250426_MSWE-agent_Gemini-2.5-Pro",
+      "score": 0.10600490196078431,
+      "rank": 2,
+      "best": 2,
+      "worst": 6,
+      "tier": 2
+     },
+     {
+      "name": "20250329_MopenHands_Claude-3.7-Sonnet",
+      "score": 0.09252450980392157,
+      "rank": 3,
+      "best": 2,
+      "worst": 8,
+      "tier": 2
+     },
+     {
+      "name": "20250426_MagentLess_Gemini-2.5-Pro",
+      "score": 0.08517156862745098,
+      "rank": 4,
+      "best": 2,
+      "worst": 11,
+      "tier": 2
+     },
+     {
+      "name": "20250329_MSWE-agent_Claude-3.7-Sonnet",
+      "score": 0.08394607843137254,
+      "rank": 5,
+      "best": 2,
+      "worst": 12,
+      "tier": 2
+     },
+     {
+      "name": "20250329_MopenHands_Claude-3.5-Sonnet(Oct)",
+      "score": 0.07965686274509803,
+      "rank": 6,
+      "best": 2,
+      "worst": 15,
+      "tier": 2
+     },
+     {
+      "name": "20250329_MSWE-agent_Claude-3.5-Sonnet(Oct)",
+      "score": 0.0704656862745098,
+      "rank": 7,
+      "best": 3,
+      "worst": 18,
+      "tier": 3
+     },
+     {
+      "name": "20250426_MopenHands_Doubao-1.5-thinking",
+      "score": 0.06495098039215687,
+      "rank": 8,
+      "best": 3,
+      "worst": 20,
+      "tier": 3
+     },
+     {
+      "name": "20250329_MagentLess_OpenAI-o1",
+      "score": 0.06433823529411764,
+      "rank": 9,
+      "best": 4,
+      "worst": 20,
+      "tier": 3
+     },
+     {
+      "name": "20250426_MagentLess_Doubao-1.5-thinking",
+      "score": 0.061887254901960786,
+      "rank": 10,
+      "best": 4,
+      "worst": 20,
+      "tier": 3
+     },
+     {
+      "name": "20250426_MagentLess_Llama-4-Maverick",
+      "score": 0.061274509803921566,
+      "rank": 11,
+      "best": 4,
+      "worst": 20,
+      "tier": 3
+     },
+     {
+      "name": "20250329_MagentLess_DeepSeek-R1",
+      "score": 0.058823529411764705,
+      "rank": 12,
+      "best": 5,
+      "worst": 22,
+      "tier": 3
+     },
+     {
+      "name": "20250329_MSWE-agent_OpenAI-o1",
+      "score": 0.056372549019607844,
+      "rank": 13,
+      "best": 6,
+      "worst": 23,
+      "tier": 3
+     },
+     {
+      "name": "20250426_MopenHands_Llama-4-Maverick",
+      "score": 0.05330882352941176,
+      "rank": 14,
+      "best": 6,
+      "worst": 26,
+      "tier": 3
+     },
+     {
+      "name": "20250329_MSWE-agent_OpenAI-o3-mini-high",
+      "score": 0.05269607843137255,
+      "rank": 15,
+      "best": 6,
+      "worst": 26,
+      "tier": 3
+     },
+     {
+      "name": "20250329_MagentLess_Claude-3.7-Sonnet",
+      "score": 0.0508578431372549,
+      "rank": 16,
+      "best": 7,
+      "worst": 26,
+      "tier": 3
+     },
+     {
+      "name": "20250329_MagentLess_Claude-3.5-Sonnet(Oct)",
+      "score": 0.04718137254901961,
+      "rank": 17,
+      "best": 7,
+      "worst": 29,
+      "tier": 3
+     },
+     {
+      "name": "20250329_MagentLess_DeepSeek-V3",
+      "score": 0.04718137254901961,
+      "rank": 18,
+      "best": 7,
+      "worst": 29,
+      "tier": 3
+     },
+     {
+      "name": "20250329_MSWE-agent_DeepSeek-V3",
+      "score": 0.04656862745098039,
+      "rank": 19,
+      "best": 8,
+      "worst": 29,
+      "tier": 4
+     },
+     {
+      "name": "20250426_MSWE-agent_Doubao-1.5-thinking",
+      "score": 0.0428921568627451,
+      "rank": 20,
+      "best": 8,
+      "worst": 32,
+      "tier": 4
+     },
+     {
+      "name": "20250329_MagentLess_GPT-4o-1120",
+      "score": 0.03799019607843137,
+      "rank": 21,
+      "best": 12,
+      "worst": 33,
+      "tier": 4
+     },
+     {
+      "name": "20250329_MagentLess_OpenAI-o3-mini-high",
+      "score": 0.03615196078431373,
+      "rank": 22,
+      "best": 13,
+      "worst": 33,
+      "tier": 4
+     },
+     {
+      "name": "20250329_MopenHands_OpenAI-o3-mini-high",
+      "score": 0.03615196078431373,
+      "rank": 23,
+      "best": 12,
+      "worst": 33,
+      "tier": 4
+     },
+     {
+      "name": "20250329_MSWE-agent_DeepSeek-R1",
+      "score": 0.032475490196078434,
+      "rank": 24,
+      "best": 14,
+      "worst": 33,
+      "tier": 4
+     },
+     {
+      "name": "20250426_MSWE-agent_Llama-4-Maverick",
+      "score": 0.032475490196078434,
+      "rank": 25,
+      "best": 14,
+      "worst": 33,
+      "tier": 4
+     },
+     {
+      "name": "20250329_MopenHands_OpenAI-o1",
+      "score": 0.030637254901960783,
+      "rank": 26,
+      "best": 14,
+      "worst": 33,
+      "tier": 4
+     },
+     {
+      "name": "20250329_MopenHands_DeepSeek-V3",
+      "score": 0.028799019607843136,
+      "rank": 27,
+      "best": 17,
+      "worst": 34,
+      "tier": 4
+     },
+     {
+      "name": "20250329_MopenHands_GPT-4o-1120",
+      "score": 0.028799019607843136,
+      "rank": 28,
+      "best": 17,
+      "worst": 34,
+      "tier": 4
+     },
+     {
+      "name": "20250329_MSWE-agent_Doubao-1.5-pro",
+      "score": 0.025735294117647058,
+      "rank": 29,
+      "best": 18,
+      "worst": 35,
+      "tier": 5
+     },
+     {
+      "name": "20250329_MagentLess_Qwen2.5-72B-Instruct",
+      "score": 0.025735294117647058,
+      "rank": 30,
+      "best": 19,
+      "worst": 35,
+      "tier": 5
+     },
+     {
+      "name": "20250329_MopenHands_DeepSeek-R1",
+      "score": 0.025122549019607844,
+      "rank": 31,
+      "best": 20,
+      "worst": 35,
+      "tier": 5
+     },
+     {
+      "name": "20250329_MSWE-agent_GPT-4o-1120",
+      "score": 0.024509803921568627,
+      "rank": 32,
+      "best": 20,
+      "worst": 35,
+      "tier": 5
+     },
+     {
+      "name": "20250329_MagentLess_Doubao-1.5-pro",
+      "score": 0.022058823529411766,
+      "rank": 33,
+      "best": 21,
+      "worst": 35,
+      "tier": 5
+     },
+     {
+      "name": "20250329_MopenHands_Qwen2.5-72B-Instruct",
+      "score": 0.012867647058823529,
+      "rank": 34,
+      "best": 27,
+      "worst": 36,
+      "tier": 5
+     },
+     {
+      "name": "20250329_MopenHands_Doubao-1.5-pro",
+      "score": 0.011029411764705883,
+      "rank": 35,
+      "best": 29,
+      "worst": 36,
+      "tier": 5
+     },
+     {
+      "name": "20250329_MSWE-agent_Qwen2.5-72B-Instruct",
+      "score": 0.006127450980392157,
+      "rank": 36,
+      "best": 34,
+      "worst": 36,
+      "tier": 6
+     }
+    ],
+    "tiers": 6,
+    "could_be_first": 1,
+    "median_width": 18.0,
+    "neighbours": 35,
+    "neighbours_separated": 1,
+    "pairs_separated": 0.5619047619047619,
+    "detectable_gap": 0.018966047443718288,
+    "alternatives": {
+     "max-T bootstrap": {
+      "could_be_first": 1,
+      "median_width": 18.0,
+      "tiers": 6,
+      "neighbours_separated": 1
+     },
+     "exact tests with Holm": {
+      "could_be_first": 1,
+      "median_width": 19.0,
+      "tiers": 6,
+      "neighbours_separated": 1
+     },
+     "clustered with Holm": {
+      "could_be_first": 6,
+      "median_width": 30.0,
+      "tiers": 3,
+      "neighbours_separated": 0
+     }
+    }
+   },
+   "records": {
+    "events": [
+     {
+      "date": "2025-04-26",
+      "new": "20250426_MopenHands_Gemini-2.5-Pro",
+      "old": "20250329_MopenHands_Claude-3.7-Sonnet",
+      "new_score": 0.14215686274509803,
+      "old_score": 0.09252450980392157,
+      "gap": 0.04963235294117647,
+      "low": 0.03437506259667085,
+      "high": 0.06488964328568209,
+      "p": 6.021680376400345e-08,
+      "verdict": "separated",
+      "wins": 157,
+      "losses": 76,
+      "p_clustered": 0.03949831763390822
+     }
+    ],
+    "separated": 1,
+    "separated_two_sided": 1,
+    "separated_holm": 1,
+    "practically_equal": 0,
+    "confirmed_steps": 1,
+    "confirmed_chain": [
+     {
+      "name": "20250329_MopenHands_Claude-3.7-Sonnet",
+      "date": "2025-03-29",
+      "score": 0.09252450980392157
+     },
+     {
+      "name": "20250426_MopenHands_Gemini-2.5-Pro",
+      "date": "2025-04-26",
+      "score": 0.14215686274509803
+     }
+    ],
+    "every_submission": {
+     "records": 24,
+     "separated": 2
+    },
+    "separated_clustered": 1,
+    "separated_without_cluster": {
+     "BurntSushi__ripgrep": 1,
+     "Kong__insomnia": 1,
+     "alibaba__fastjson2": 1,
+     "anuraghazra__github-readme-stats": 1,
+     "apache__dubbo": 1,
+     "axios__axios": 1,
+     "catchorg__Catch2": 1,
+     "clap-rs__clap": 1,
+     "cli__cli": 1,
+     "darkreader__darkreader": 1,
+     "elastic__logstash": 1,
+     "expressjs__express": 1,
+     "facebook__zstd": 1,
+     "fasterxml__jackson-core": 1,
+     "fasterxml__jackson-databind": 1,
+     "fasterxml__jackson-dataformat-xml": 1,
+     "fmtlib__fmt": 1,
+     "google__gson": 1,
+     "googlecontainertools__jib": 1,
+     "grpc__grpc-go": 1,
+     "iamkun__dayjs": 1,
+     "jqlang__jq": 1,
+     "mockito__mockito": 1,
+     "mui__material-ui": 1,
+     "nlohmann__json": 1,
+     "nushell__nushell": 1,
+     "ponylang__ponyc": 1,
+     "rayon-rs__rayon": 1,
+     "serde-rs__serde": 1,
+     "sharkdp__bat": 1,
+     "sharkdp__fd": 1,
+     "simdjson__simdjson": 1,
+     "sveltejs__svelte": 1,
+     "tokio-rs__bytes": 1,
+     "tokio-rs__tokio": 1,
+     "tokio-rs__tracing": 1,
+     "vuejs__core": 1,
+     "yhirose__cpp-httplib": 1,
+     "zeromicro__go-zero": 1
+    }
+   },
+   "rerun_noise": null
+  },
+  "swebench-lite": {
+   "title": "SWE-bench Lite",
+   "licence": null,
+   "commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+   "systems": 84,
+   "items": 300,
+   "clusters": 12,
+   "excluded": 0,
+   "ranking": {
+    "method": "exact tests with Holm",
+    "simultaneous_error": 0.15,
+    "systems": [
+     {
+      "name": "20250625_ExpeRepair-v1_claude-4-sonnet-20250514",
+      "score": 0.6033333333333334,
+      "rank": 1,
+      "best": 1,
+      "worst": 6,
+      "tier": 1
+     },
+     {
+      "name": "20250425_Refact_Agent",
+      "score": 0.6,
+      "rank": 2,
+      "best": 1,
+      "worst": 10,
+      "tier": 1
+     },
+     {
+      "name": "20250906_KGCompass_claude-4-sonnet-20250514",
+      "score": 0.5833333333333334,
+      "rank": 3,
+      "best": 1,
+      "worst": 17,
+      "tier": 1
+     },
+     {
+      "name": "20250526_sweagent_claude-4-sonnet-20250514",
+      "score": 0.5666666666666667,
+      "rank": 4,
+      "best": 1,
+      "worst": 18,
+      "tier": 1
+     },
+     {
+      "name": "20250114_Isoform",
+      "score": 0.55,
+      "rank": 5,
+      "best": 1,
+      "worst": 22,
+      "tier": 1
+     },
+     {
+      "name": "20250625_SemAgent_Multi-v1_Claude3.7Sonnet_Gemini2.5Pro",
+      "score": 0.5166666666666667,
+      "rank": 6,
+      "best": 1,
+      "worst": 25,
+      "tier": 1
+     },
+     {
+      "name": "20250911_isea_claude-3.5-sonnet-20241022",
+      "score": 0.5133333333333333,
+      "rank": 7,
+      "best": 2,
+      "worst": 25,
+      "tier": 2
+     },
+     {
+      "name": "20250901_entroPO_R2E_QwenCoder30BA3B_tts",
+      "score": 0.49666666666666665,
+      "rank": 8,
+      "best": 2,
+      "worst": 32,
+      "tier": 2
+     },
+     {
+      "name": "20241220_blackboxai_agent_v1",
+      "score": 0.49,
+      "rank": 9,
+      "best": 3,
+      "worst": 33,
+      "tier": 2
+     },
+     {
+      "name": "20250528_Codev",
+      "score": 0.49,
+      "rank": 10,
+      "best": 2,
+      "worst": 34,
+      "tier": 2
+     },
+     {
+      "name": "20241208_gru",
+      "score": 0.4866666666666667,
+      "rank": 11,
+      "best": 2,
+      "worst": 34,
+      "tier": 2
+     },
+     {
+      "name": "20241127_globant_codefixer_agent",
+      "score": 0.48333333333333334,
+      "rank": 12,
+      "best": 3,
+      "worst": 36,
+      "tier": 2
+     },
+     {
+      "name": "20250613_ExpeRepair-v1.0",
+      "score": 0.48333333333333334,
+      "rank": 13,
+      "best": 3,
+      "worst": 36,
+      "tier": 2
+     },
+     {
+      "name": "20250226_sweagent_claude-3-7-sonnet-20250219",
+      "score": 0.48,
+      "rank": 14,
+      "best": 3,
+      "worst": 35,
+      "tier": 2
+     },
+     {
+      "name": "20241122_devlo",
+      "score": 0.47333333333333333,
+      "rank": 15,
+      "best": 3,
+      "worst": 37,
+      "tier": 2
+     },
+     {
+      "name": "20250205_dars_agent_claude_3.5_sonnet_deepseek_r1",
+      "score": 0.47,
+      "rank": 16,
+      "best": 3,
+      "worst": 40,
+      "tier": 2
+     },
+     {
+      "name": "20250619_KGCompass_claude-3.5-sonnet-20241022",
+      "score": 0.46,
+      "rank": 17,
+      "best": 4,
+      "worst": 44,
+      "tier": 2
+     },
+     {
+      "name": "20250901_entroPO_R2E_QwenCoder30BA3B",
+      "score": 0.45,
+      "rank": 18,
+      "best": 5,
+      "worst": 42,
+      "tier": 2
+     },
+     {
+      "name": "20241207_kodu_sonnet_v1",
+      "score": 0.44666666666666666,
+      "rank": 19,
+      "best": 3,
+      "worst": 49,
+      "tier": 2
+     },
+     {
+      "name": "20250310_codefuse-cgm",
+      "score": 0.44,
+      "rank": 20,
+      "best": 5,
+      "worst": 43,
+      "tier": 2
+     },
+     {
+      "name": "20240702_codestory_aide_mixed",
+      "score": 0.43,
+      "rank": 21,
+      "best": 5,
+      "worst": 46,
+      "tier": 2
+     },
+     {
+      "name": "20250509_Lingxi_claude-3-5-sonnet-20241022",
+      "score": 0.4266666666666667,
+      "rank": 22,
+      "best": 6,
+      "worst": 47,
+      "tier": 2
+     },
+     {
+      "name": "20241025_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "score": 0.4166666666666667,
+      "rank": 23,
+      "best": 6,
+      "worst": 53,
+      "tier": 2
+     },
+     {
+      "name": "20250515_codartai",
+      "score": 0.4166666666666667,
+      "rank": 24,
+      "best": 5,
+      "worst": 54,
+      "tier": 2
+     },
+     {
+      "name": "20241220_PatchKitty-0.9_claude-3.5-sonnet-20241022",
+      "score": 0.41333333333333333,
+      "rank": 25,
+      "best": 7,
+      "worst": 51,
+      "tier": 3
+     },
+     {
+      "name": "20241030_composio_swekit",
+      "score": 0.41,
+      "rank": 26,
+      "best": 8,
+      "worst": 53,
+      "tier": 3
+     },
+     {
+      "name": "20250113_OrcaLoca",
+      "score": 0.41,
+      "rank": 27,
+      "best": 7,
+      "worst": 53,
+      "tier": 3
+     },
+     {
+      "name": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+      "score": 0.4066666666666667,
+      "rank": 28,
+      "best": 8,
+      "worst": 53,
+      "tier": 3
+     },
+     {
+      "name": "20250113_OpenCSG-Starship-Agentic-Coder_gpt4o",
+      "score": 0.39666666666666667,
+      "rank": 29,
+      "best": 8,
+      "worst": 53,
+      "tier": 3
+     },
+     {
+      "name": "20240912_marscode-agent-dev",
+      "score": 0.3933333333333333,
+      "rank": 30,
+      "best": 8,
+      "worst": 55,
+      "tier": 3
+     },
+     {
+      "name": "20250114_moatless_claude-3.5-sonnet-20241022",
+      "score": 0.39,
+      "rank": 31,
+      "best": 8,
+      "worst": 59,
+      "tier": 3
+     },
+     {
+      "name": "20240820_honeycomb",
+      "score": 0.38333333333333336,
+      "rank": 32,
+      "best": 9,
+      "worst": 57,
+      "tier": 3
+     },
+     {
+      "name": "20241117_moatless_claude-3.5-sonnet-20241022",
+      "score": 0.38333333333333336,
+      "rank": 33,
+      "best": 13,
+      "worst": 56,
+      "tier": 3
+     },
+     {
+      "name": "20240627_abanteai_mentatbot_gpt4o",
+      "score": 0.38,
+      "rank": 34,
+      "best": 8,
+      "worst": 61,
+      "tier": 3
+     },
+     {
+      "name": "20250104_patched_codes_claude-3.5-sonnet-20241022",
+      "score": 0.37,
+      "rank": 35,
+      "best": 12,
+      "worst": 64,
+      "tier": 3
+     },
+     {
+      "name": "20250609_KGCompass_deepseek-v3",
+      "score": 0.36666666666666664,
+      "rank": 36,
+      "best": 10,
+      "worst": 66,
+      "tier": 3
+     },
+     {
+      "name": "20241113_navie-2-gpt4o-sonnet",
+      "score": 0.36,
+      "rank": 37,
+      "best": 15,
+      "worst": 64,
+      "tier": 3
+     },
+     {
+      "name": "20240811_gru",
+      "score": 0.3566666666666667,
+      "rank": 38,
+      "best": 16,
+      "worst": 64,
+      "tier": 3
+     },
+     {
+      "name": "20250104_codefuse-aais",
+      "score": 0.3566666666666667,
+      "rank": 39,
+      "best": 16,
+      "worst": 66,
+      "tier": 3
+     },
+     {
+      "name": "20240829_Isoform",
+      "score": 0.35,
+      "rank": 40,
+      "best": 16,
+      "worst": 67,
+      "tier": 3
+     },
+     {
+      "name": "20240723_marscode-agent-dev",
+      "score": 0.34,
+      "rank": 41,
+      "best": 18,
+      "worst": 69,
+      "tier": 3
+     },
+     {
+      "name": "20240806_SuperCoder2.0",
+      "score": 0.34,
+      "rank": 42,
+      "best": 17,
+      "worst": 70,
+      "tier": 3
+     },
+     {
+      "name": "20240622_Lingma_Agent",
+      "score": 0.33,
+      "rank": 43,
+      "best": 20,
+      "worst": 70,
+      "tier": 3
+     },
+     {
+      "name": "20250214_agentless_lite_o3_mini",
+      "score": 0.3233333333333333,
+      "rank": 44,
+      "best": 17,
+      "worst": 72,
+      "tier": 3
+     },
+     {
+      "name": "20241028_agentless-1.5_gpt4o",
+      "score": 0.32,
+      "rank": 45,
+      "best": 20,
+      "worst": 72,
+      "tier": 3
+     },
+     {
+      "name": "20240617_factory_code_droid",
+      "score": 0.31333333333333335,
+      "rank": 46,
+      "best": 21,
+      "worst": 73,
+      "tier": 3
+     },
+     {
+      "name": "20241111_codeshelltester_gpt4o",
+      "score": 0.31333333333333335,
+      "rank": 47,
+      "best": 20,
+      "worst": 73,
+      "tier": 3
+     },
+     {
+      "name": "20240621_autocoderover-v20240620",
+      "score": 0.30666666666666664,
+      "rank": 48,
+      "best": 22,
+      "worst": 73,
+      "tier": 3
+     },
+     {
+      "name": "20250111_moatless_deepseek_v3",
+      "score": 0.30666666666666664,
+      "rank": 49,
+      "best": 25,
+      "worst": 73,
+      "tier": 4
+     },
+     {
+      "name": "20250207_aegis_o3mini",
+      "score": 0.30333333333333334,
+      "rank": 50,
+      "best": 21,
+      "worst": 74,
+      "tier": 4
+     },
+     {
+      "name": "20240908_infant_gpt4o",
+      "score": 0.3,
+      "rank": 51,
+      "best": 23,
+      "worst": 73,
+      "tier": 4
+     },
+     {
+      "name": "20241203_KortixAI-AgentPress-sonnet-20241022",
+      "score": 0.3,
+      "rank": 52,
+      "best": 23,
+      "worst": 75,
+      "tier": 4
+     },
+     {
+      "name": "20240721_amazon-q-developer-agent-20240719-dev",
+      "score": 0.2966666666666667,
+      "rank": 53,
+      "best": 25,
+      "worst": 73,
+      "tier": 4
+     },
+     {
+      "name": "20240808_RepoGraph_gpt4o",
+      "score": 0.2966666666666667,
+      "rank": 54,
+      "best": 27,
+      "worst": 74,
+      "tier": 4
+     },
+     {
+      "name": "20240604_CodeR",
+      "score": 0.2833333333333333,
+      "rank": 55,
+      "best": 31,
+      "worst": 75,
+      "tier": 4
+     },
+     {
+      "name": "20241117_reproducedRG_gpt4o",
+      "score": 0.28,
+      "rank": 56,
+      "best": 31,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240706_sima_gpt4o",
+      "score": 0.27666666666666667,
+      "rank": 57,
+      "best": 33,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240612_MASAI_gpt4o",
+      "score": 0.2733333333333333,
+      "rank": 58,
+      "best": 33,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240630_agentless_gpt4o",
+      "score": 0.2733333333333333,
+      "rank": 59,
+      "best": 32,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240612_IBM_Research_Agent101",
+      "score": 0.26666666666666666,
+      "rank": 60,
+      "best": 35,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240623_moatless_claude35sonnet",
+      "score": 0.26666666666666666,
+      "rank": 61,
+      "best": 34,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240725_opendevin_codeact_v1.8_claude35sonnet",
+      "score": 0.26666666666666666,
+      "rank": 62,
+      "best": 33,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240523_aider",
+      "score": 0.2633333333333333,
+      "rank": 63,
+      "best": 35,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240925_hyperagent_lite1",
+      "score": 0.25333333333333335,
+      "rank": 64,
+      "best": 35,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240617_moatless_gpt4o",
+      "score": 0.24666666666666667,
+      "rank": 65,
+      "best": 38,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+      "score": 0.24666666666666667,
+      "rank": 66,
+      "best": 38,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240524_opencsg_starship_gpt4",
+      "score": 0.23666666666666666,
+      "rank": 67,
+      "best": 41,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20241016_IBM-SWE-1.0",
+      "score": 0.23666666666666666,
+      "rank": 68,
+      "best": 41,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+      "score": 0.23333333333333334,
+      "rank": 69,
+      "best": 42,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240620_sweagent_claude3.5sonnet",
+      "score": 0.23,
+      "rank": 70,
+      "best": 40,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240615_appmap-navie_gpt4o",
+      "score": 0.21666666666666667,
+      "rank": 71,
+      "best": 44,
+      "worst": 78,
+      "tier": 4
+     },
+     {
+      "name": "20240828_autose_mixed",
+      "score": 0.21666666666666667,
+      "rank": 72,
+      "best": 44,
+      "worst": 77,
+      "tier": 4
+     },
+     {
+      "name": "20240509_amazon-q-developer-agent-20240430-dev",
+      "score": 0.20333333333333334,
+      "rank": 73,
+      "best": 46,
+      "worst": 78,
+      "tier": 4
+     },
+     {
+      "name": "20240530_autocoderover-v20240408",
+      "score": 0.19,
+      "rank": 74,
+      "best": 52,
+      "worst": 78,
+      "tier": 5
+     },
+     {
+      "name": "20240728_sweagent_gpt4o",
+      "score": 0.18333333333333332,
+      "rank": 75,
+      "best": 54,
+      "worst": 78,
+      "tier": 5
+     },
+     {
+      "name": "20240402_sweagent_gpt4",
+      "score": 0.18,
+      "rank": 76,
+      "best": 56,
+      "worst": 78,
+      "tier": 5
+     },
+     {
+      "name": "20250627_agentless_MCTS-Refine-7B",
+      "score": 0.16333333333333333,
+      "rank": 77,
+      "best": 56,
+      "worst": 78,
+      "tier": 5
+     },
+     {
+      "name": "20240402_sweagent_claude3opus",
+      "score": 0.11666666666666667,
+      "rank": 78,
+      "best": 72,
+      "worst": 79,
+      "tier": 5
+     },
+     {
+      "name": "20240402_rag_claude3opus",
+      "score": 0.043333333333333335,
+      "rank": 79,
+      "best": 78,
+      "worst": 84,
+      "tier": 6
+     },
+     {
+      "name": "20231010_rag_claude2",
+      "score": 0.03,
+      "rank": 80,
+      "best": 79,
+      "worst": 84,
+      "tier": 6
+     },
+     {
+      "name": "20240402_rag_gpt4",
+      "score": 0.02666666666666667,
+      "rank": 81,
+      "best": 79,
+      "worst": 84,
+      "tier": 6
+     },
+     {
+      "name": "20231010_rag_swellama7b",
+      "score": 0.013333333333333334,
+      "rank": 82,
+      "best": 79,
+      "worst": 84,
+      "tier": 6
+     },
+     {
+      "name": "20231010_rag_swellama13b",
+      "score": 0.01,
+      "rank": 83,
+      "best": 79,
+      "worst": 84,
+      "tier": 6
+     },
+     {
+      "name": "20231010_rag_gpt35",
+      "score": 0.0033333333333333335,
+      "rank": 84,
+      "best": 79,
+      "worst": 84,
+      "tier": 6
+     }
+    ],
+    "tiers": 6,
+    "could_be_first": 6,
+    "median_width": 43.0,
+    "neighbours": 83,
+    "neighbours_separated": 0,
+    "pairs_separated": 0.5519219736087206,
+    "detectable_gap": 0.06935954932575204,
+    "alternatives": {
+     "max-T bootstrap": {
+      "could_be_first": 6,
+      "median_width": 40.0,
+      "tiers": 6,
+      "neighbours_separated": 0
+     },
+     "exact tests with Holm": {
+      "could_be_first": 6,
+      "median_width": 43.0,
+      "tiers": 6,
+      "neighbours_separated": 0
+     },
+     "clustered with Holm": {
+      "could_be_first": 17,
+      "median_width": 58.5,
+      "tiers": 5,
+      "neighbours_separated": 0
+     }
+    }
+   },
+   "records": {
+    "events": [
+     {
+      "date": "2024-04-02",
+      "new": "20240402_sweagent_gpt4",
+      "old": "20231010_rag_claude2",
+      "new_score": 0.18,
+      "old_score": 0.03,
+      "gap": 0.15,
+      "low": 0.11346355246705342,
+      "high": 0.18653644753294657,
+      "p": 9.837464176598587e-12,
+      "verdict": "separated",
+      "wins": 48,
+      "losses": 3,
+      "p_clustered": 0.00013294847261034433
+     },
+     {
+      "date": "2024-05-09",
+      "new": "20240509_amazon-q-developer-agent-20240430-dev",
+      "old": "20240402_sweagent_gpt4",
+      "new_score": 0.20333333333333334,
+      "old_score": 0.18,
+      "gap": 0.023333333333333334,
+      "low": -0.018796885104843054,
+      "high": 0.06546355177150973,
+      "p": 0.21749640256107672,
+      "verdict": "unresolved",
+      "wins": 33,
+      "losses": 26,
+      "p_clustered": 0.1397338027042708
+     },
+     {
+      "date": "2024-05-23",
+      "new": "20240523_aider",
+      "old": "20240509_amazon-q-developer-agent-20240430-dev",
+      "new_score": 0.2633333333333333,
+      "old_score": 0.20333333333333334,
+      "gap": 0.06,
+      "low": 0.014402365279712954,
+      "high": 0.10559763472028705,
+      "p": 0.02069571433695773,
+      "verdict": "separated",
+      "wins": 44,
+      "losses": 26,
+      "p_clustered": 0.004254649269888587
+     },
+     {
+      "date": "2024-06-04",
+      "new": "20240604_CodeR",
+      "old": "20240523_aider",
+      "new_score": 0.2833333333333333,
+      "old_score": 0.2633333333333333,
+      "gap": 0.02,
+      "low": -0.023206076800188272,
+      "high": 0.06320607680018828,
+      "p": 0.262886680087825,
+      "verdict": "unresolved",
+      "wins": 34,
+      "losses": 28,
+      "p_clustered": 0.3122603703341586
+     },
+     {
+      "date": "2024-06-17",
+      "new": "20240617_factory_code_droid",
+      "old": "20240604_CodeR",
+      "new_score": 0.31333333333333335,
+      "old_score": 0.2833333333333333,
+      "gap": 0.03,
+      "low": -0.015534739118119298,
+      "high": 0.0755347391181193,
+      "p": 0.1677788091170076,
+      "verdict": "unresolved",
+      "wins": 39,
+      "losses": 30,
+      "p_clustered": 0.2579475849460769
+     },
+     {
+      "date": "2024-06-22",
+      "new": "20240622_Lingma_Agent",
+      "old": "20240617_factory_code_droid",
+      "new_score": 0.33,
+      "old_score": 0.31333333333333335,
+      "gap": 0.016666666666666666,
+      "low": -0.027586849833085434,
+      "high": 0.06092018316641877,
+      "p": 0.31007238254065145,
+      "verdict": "unresolved",
+      "wins": 35,
+      "losses": 30,
+      "p_clustered": 0.25306249230891714
+     },
+     {
+      "date": "2024-06-27",
+      "new": "20240627_abanteai_mentatbot_gpt4o",
+      "old": "20240622_Lingma_Agent",
+      "new_score": 0.38,
+      "old_score": 0.33,
+      "gap": 0.05,
+      "low": 0.008080350223949734,
+      "high": 0.09191964977605027,
+      "p": 0.03372230595039449,
+      "verdict": "separated",
+      "wins": 37,
+      "losses": 22,
+      "p_clustered": 0.02663355204341123
+     },
+     {
+      "date": "2024-07-02",
+      "new": "20240702_codestory_aide_mixed",
+      "old": "20240627_abanteai_mentatbot_gpt4o",
+      "new_score": 0.43,
+      "old_score": 0.38,
+      "gap": 0.05,
+      "low": 0.00808035022394974,
+      "high": 0.09191964977605027,
+      "p": 0.03372230595039449,
+      "verdict": "separated",
+      "wins": 37,
+      "losses": 22,
+      "p_clustered": 0.16619579412977017
+     },
+     {
+      "date": "2024-11-22",
+      "new": "20241122_devlo",
+      "old": "20240702_codestory_aide_mixed",
+      "new_score": 0.47333333333333333,
+      "old_score": 0.43,
+      "gap": 0.043333333333333335,
+      "low": -6.664726207595423e-05,
+      "high": 0.08673331392874262,
+      "p": 0.06495896151127627,
+      "verdict": "unresolved",
+      "wins": 38,
+      "losses": 25,
+      "p_clustered": 0.14826231981375615
+     },
+     {
+      "date": "2024-11-27",
+      "new": "20241127_globant_codefixer_agent",
+      "old": "20241122_devlo",
+      "new_score": 0.48333333333333334,
+      "old_score": 0.47333333333333333,
+      "gap": 0.01,
+      "low": -0.034271691362266786,
+      "high": 0.05427169136226679,
+      "p": 0.4021585000966992,
+      "verdict": "unresolved",
+      "wins": 34,
+      "losses": 31,
+      "p_clustered": 0.3931616695438867
+     },
+     {
+      "date": "2024-12-08",
+      "new": "20241208_gru",
+      "old": "20241127_globant_codefixer_agent",
+      "new_score": 0.4866666666666667,
+      "old_score": 0.48333333333333334,
+      "gap": 0.0033333333333333335,
+      "low": -0.038132883042413475,
+      "high": 0.04479954970908014,
+      "p": 0.5,
+      "verdict": "unresolved",
+      "wins": 29,
+      "losses": 28,
+      "p_clustered": 0.4187861767024589
+     },
+     {
+      "date": "2024-12-20",
+      "new": "20241220_blackboxai_agent_v1",
+      "old": "20241208_gru",
+      "new_score": 0.49,
+      "old_score": 0.4866666666666667,
+      "gap": 0.0033333333333333335,
+      "low": -0.038132883042413475,
+      "high": 0.04479954970908014,
+      "p": 0.5,
+      "verdict": "unresolved",
+      "wins": 29,
+      "losses": 28,
+      "p_clustered": 0.42986612655992734
+     },
+     {
+      "date": "2025-01-14",
+      "new": "20250114_Isoform",
+      "old": "20241220_blackboxai_agent_v1",
+      "new_score": 0.55,
+      "old_score": 0.49,
+      "gap": 0.06,
+      "low": 0.020806515312905602,
+      "high": 0.0991934846870944,
+      "p": 0.008766617649542452,
+      "verdict": "separated",
+      "wins": 35,
+      "losses": 17,
+      "p_clustered": 0.04528495419379631
+     },
+     {
+      "date": "2025-04-25",
+      "new": "20250425_Refact_Agent",
+      "old": "20250114_Isoform",
+      "new_score": 0.6,
+      "old_score": 0.55,
+      "gap": 0.05,
+      "low": 0.009545247174176943,
+      "high": 0.09045475282582306,
+      "p": 0.029032073396204526,
+      "verdict": "separated",
+      "wins": 35,
+      "losses": 20,
+      "p_clustered": 0.0857772378416897
+     },
+     {
+      "date": "2025-06-25",
+      "new": "20250625_ExpeRepair-v1_claude-4-sonnet-20250514",
+      "old": "20250425_Refact_Agent",
+      "new_score": 0.6033333333333334,
+      "old_score": 0.6,
+      "gap": 0.0033333333333333335,
+      "low": -0.03431998089861141,
+      "high": 0.040986647565278075,
+      "p": 0.4999999999999999,
+      "verdict": "unresolved",
+      "wins": 24,
+      "losses": 23,
+      "p_clustered": 0.4195687147864708
+     }
+    ],
+    "separated": 6,
+    "separated_two_sided": 3,
+    "separated_holm": 1,
+    "practically_equal": 0,
+    "confirmed_steps": 8,
+    "confirmed_chain": [
+     {
+      "name": "20231010_rag_claude2",
+      "date": "2023-10-10",
+      "score": 0.03
+     },
+     {
+      "name": "20240402_sweagent_gpt4",
+      "date": "2024-04-02",
+      "score": 0.18
+     },
+     {
+      "name": "20240523_aider",
+      "date": "2024-05-23",
+      "score": 0.2633333333333333
+     },
+     {
+      "name": "20240617_factory_code_droid",
+      "date": "2024-06-17",
+      "score": 0.31333333333333335
+     },
+     {
+      "name": "20240627_abanteai_mentatbot_gpt4o",
+      "date": "2024-06-27",
+      "score": 0.38
+     },
+     {
+      "name": "20240702_codestory_aide_mixed",
+      "date": "2024-07-02",
+      "score": 0.43
+     },
+     {
+      "name": "20241127_globant_codefixer_agent",
+      "date": "2024-11-27",
+      "score": 0.48333333333333334
+     },
+     {
+      "name": "20250114_Isoform",
+      "date": "2025-01-14",
+      "score": 0.55
+     },
+     {
+      "name": "20250425_Refact_Agent",
+      "date": "2025-04-25",
+      "score": 0.6
+     }
+    ],
+    "every_submission": {
+     "records": 20,
+     "separated": 7
+    },
+    "separated_clustered": 4,
+    "separated_without_cluster": {
+     "astropy__astropy": 6,
+     "django__django": 4,
+     "matplotlib__matplotlib": 4,
+     "mwaskom__seaborn": 6,
+     "pallets__flask": 6,
+     "psf__requests": 5,
+     "pydata__xarray": 6,
+     "pylint-dev__pylint": 7,
+     "pytest-dev__pytest": 6,
+     "scikit-learn__scikit-learn": 4,
+     "sphinx-doc__sphinx": 5,
+     "sympy__sympy": 5
+    }
+   },
+   "rerun_noise": null
+  },
+  "swebench-test": {
+   "title": "SWE-bench Test",
+   "licence": null,
+   "commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+   "systems": 24,
+   "items": 2294,
+   "clusters": 12,
+   "excluded": 0,
+   "ranking": {
+    "method": "max-T bootstrap",
+    "simultaneous_error": 0.0675,
+    "systems": [
+     {
+      "name": "20251219_sonar-foundation-agent_claude-opus-4-5",
+      "score": 0.52615518744551,
+      "rank": 1,
+      "best": 1,
+      "worst": 1,
+      "tier": 1
+     },
+     {
+      "name": "20251027_salesforce_SAGE",
+      "score": 0.44245858761987794,
+      "rank": 2,
+      "best": 2,
+      "worst": 3,
+      "tier": 2
+     },
+     {
+      "name": "20250605_atlassian-rovo-dev",
+      "score": 0.4197907585004359,
+      "rank": 3,
+      "best": 2,
+      "worst": 3,
+      "tier": 2
+     },
+     {
+      "name": "20250522_amazon-q-developer-agent-20250405-dev",
+      "score": 0.3709677419354839,
+      "rank": 4,
+      "best": 4,
+      "worst": 4,
+      "tier": 3
+     },
+     {
+      "name": "20250227_sweagent-claude-3-7-20250219",
+      "score": 0.33827375762859635,
+      "rank": 5,
+      "best": 5,
+      "worst": 5,
+      "tier": 4
+     },
+     {
+      "name": "20250131_amazon-q-developer-agent-20241202-dev",
+      "score": 0.2999128160418483,
+      "rank": 6,
+      "best": 6,
+      "worst": 7,
+      "tier": 5
+     },
+     {
+      "name": "20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "score": 0.2938099389712293,
+      "rank": 7,
+      "best": 6,
+      "worst": 7,
+      "tier": 5
+     },
+     {
+      "name": "20241121_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+      "score": 0.24891020052310375,
+      "rank": 8,
+      "best": 8,
+      "worst": 8,
+      "tier": 6
+     },
+     {
+      "name": "20240820_honeycomb",
+      "score": 0.22057541412380122,
+      "rank": 9,
+      "best": 9,
+      "worst": 9,
+      "tier": 7
+     },
+     {
+      "name": "20240721_amazon-q-developer-agent-20240719-dev",
+      "score": 0.1974716652136007,
+      "rank": 10,
+      "best": 10,
+      "worst": 13,
+      "tier": 8
+     },
+     {
+      "name": "20240617_factory_code_droid",
+      "score": 0.1926765475152572,
+      "rank": 11,
+      "best": 10,
+      "worst": 13,
+      "tier": 8
+     },
+     {
+      "name": "20240628_autocoderover-v20240620",
+      "score": 0.18831734960767219,
+      "rank": 12,
+      "best": 10,
+      "worst": 13,
+      "tier": 8
+     },
+     {
+      "name": "20240620_sweagent_claude3.5sonnet",
+      "score": 0.18134263295553618,
+      "rank": 13,
+      "best": 10,
+      "worst": 13,
+      "tier": 8
+     },
+     {
+      "name": "20240615_appmap-navie_gpt4o",
+      "score": 0.14603312990409764,
+      "rank": 14,
+      "best": 14,
+      "worst": 16,
+      "tier": 9
+     },
+     {
+      "name": "20240509_amazon-q-developer-agent-20240430-dev",
+      "score": 0.13818657367044465,
+      "rank": 15,
+      "best": 14,
+      "worst": 17,
+      "tier": 9
+     },
+     {
+      "name": "20240402_sweagent_gpt4",
+      "score": 0.12467306015693112,
+      "rank": 16,
+      "best": 14,
+      "worst": 17,
+      "tier": 9
+     },
+     {
+      "name": "20240728_sweagent_gpt4o",
+      "score": 0.11987794245858761,
+      "rank": 17,
+      "best": 15,
+      "worst": 17,
+      "tier": 10
+     },
+     {
+      "name": "20240402_sweagent_claude3opus",
+      "score": 0.0928509154315606,
+      "rank": 18,
+      "best": 18,
+      "worst": 18,
+      "tier": 11
+     },
+     {
+      "name": "20240402_rag_claude3opus",
+      "score": 0.03792502179598954,
+      "rank": 19,
+      "best": 19,
+      "worst": 19,
+      "tier": 12
+     },
+     {
+      "name": "20231010_rag_claude2",
+      "score": 0.01961639058413252,
+      "rank": 20,
+      "best": 20,
+      "worst": 21,
+      "tier": 13
+     },
+     {
+      "name": "20240402_rag_gpt4",
+      "score": 0.013077593722755012,
+      "rank": 21,
+      "best": 20,
+      "worst": 23,
+      "tier": 13
+     },
+     {
+      "name": "20231010_rag_swellama13b",
+      "score": 0.006974716652136007,
+      "rank": 22,
+      "best": 21,
+      "worst": 24,
+      "tier": 14
+     },
+     {
+      "name": "20231010_rag_swellama7b",
+      "score": 0.006974716652136007,
+      "rank": 23,
+      "best": 21,
+      "worst": 24,
+      "tier": 14
+     },
+     {
+      "name": "20231010_rag_gpt35",
+      "score": 0.0017436791630340018,
+      "rank": 24,
+      "best": 22,
+      "worst": 24,
+      "tier": 14
+     }
+    ],
+    "tiers": 14,
+    "could_be_first": 1,
+    "median_width": 2.5,
+    "neighbours": 23,
+    "neighbours_separated": 11,
+    "pairs_separated": 0.9311594202898551,
+    "detectable_gap": 0.021082556347140048,
+    "alternatives": {
+     "max-T bootstrap": {
+      "could_be_first": 1,
+      "median_width": 2.5,
+      "tiers": 14,
+      "neighbours_separated": 11
+     },
+     "exact tests with Holm": {
+      "could_be_first": 1,
+      "median_width": 2.5,
+      "tiers": 14,
+      "neighbours_separated": 10
+     },
+     "clustered with Holm": {
+      "could_be_first": 1,
+      "median_width": 5.0,
+      "tiers": 9,
+      "neighbours_separated": 5
+     }
+    }
+   },
+   "records": {
+    "events": [
+     {
+      "date": "2024-04-02",
+      "new": "20240402_sweagent_gpt4",
+      "old": "20231010_rag_claude2",
+      "new_score": 0.12467306015693112,
+      "old_score": 0.01961639058413252,
+      "gap": 0.1050566695727986,
+      "low": 0.09358790369355678,
+      "high": 0.11652543545204043,
+      "p": 5.397740435635093e-55,
+      "verdict": "separated",
+      "wins": 261,
+      "losses": 20,
+      "p_clustered": 5.44059180997003e-06
+     },
+     {
+      "date": "2024-05-09",
+      "new": "20240509_amazon-q-developer-agent-20240430-dev",
+      "old": "20240402_sweagent_gpt4",
+      "new_score": 0.13818657367044465,
+      "old_score": 0.12467306015693112,
+      "gap": 0.013513513513513514,
+      "low": 0.001245046818360799,
+      "high": 0.02578198020866623,
+      "p": 0.03974494999216053,
+      "verdict": "separated",
+      "wins": 162,
+      "losses": 131,
+      "p_clustered": 0.008794049776335161
+     },
+     {
+      "date": "2024-06-15",
+      "new": "20240615_appmap-navie_gpt4o",
+      "old": "20240509_amazon-q-developer-agent-20240430-dev",
+      "new_score": 0.14603312990409764,
+      "old_score": 0.13818657367044465,
+      "gap": 0.007846556233653008,
+      "low": -0.00461490760064983,
+      "high": 0.020308020067955845,
+      "p": 0.16398096545795598,
+      "verdict": "unresolved",
+      "wins": 160,
+      "losses": 142,
+      "p_clustered": 0.13025955492695732
+     },
+     {
+      "date": "2024-06-17",
+      "new": "20240617_factory_code_droid",
+      "old": "20240615_appmap-navie_gpt4o",
+      "new_score": 0.1926765475152572,
+      "old_score": 0.14603312990409764,
+      "gap": 0.046643417611159546,
+      "low": 0.03472746105010213,
+      "high": 0.05855937417221696,
+      "p": 7.738817313171854e-11,
+      "verdict": "separated",
+      "wins": 194,
+      "losses": 87,
+      "p_clustered": 1.231323211233215e-05
+     },
+     {
+      "date": "2024-07-21",
+      "new": "20240721_amazon-q-developer-agent-20240719-dev",
+      "old": "20240617_factory_code_droid",
+      "new_score": 0.1974716652136007,
+      "old_score": 0.1926765475152572,
+      "gap": 0.004795117698343505,
+      "low": -0.007688793710574691,
+      "high": 0.0172790291072617,
+      "p": 0.28285589237755965,
+      "verdict": "practically equal",
+      "wins": 157,
+      "losses": 146,
+      "p_clustered": 0.23104179337253047
+     },
+     {
+      "date": "2024-08-20",
+      "new": "20240820_honeycomb",
+      "old": "20240721_amazon-q-developer-agent-20240719-dev",
+      "new_score": 0.22057541412380122,
+      "old_score": 0.1974716652136007,
+      "gap": 0.023103748910200523,
+      "low": 0.01056169937893349,
+      "high": 0.035645798441467556,
+      "p": 0.0014690004596561263,
+      "verdict": "separated",
+      "wins": 180,
+      "losses": 127,
+      "p_clustered": 0.0008188563839573925
+     },
+     {
+      "date": "2024-11-03",
+      "new": "20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "old": "20240820_honeycomb",
+      "new_score": 0.2938099389712293,
+      "old_score": 0.22057541412380122,
+      "gap": 0.07323452484742807,
+      "low": 0.059556077955208384,
+      "high": 0.08691297173964775,
+      "p": 9.497921351082806e-19,
+      "verdict": "separated",
+      "wins": 272,
+      "losses": 104,
+      "p_clustered": 6.788593048221922e-05
+     },
+     {
+      "date": "2025-01-31",
+      "new": "20250131_amazon-q-developer-agent-20241202-dev",
+      "old": "20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "new_score": 0.2999128160418483,
+      "old_score": 0.2938099389712293,
+      "gap": 0.006102877070619006,
+      "low": -0.006193515456475483,
+      "high": 0.018399269597713496,
+      "p": 0.22420065618069523,
+      "verdict": "practically equal",
+      "wins": 154,
+      "losses": 140,
+      "p_clustered": 0.22806960627538925
+     },
+     {
+      "date": "2025-02-27",
+      "new": "20250227_sweagent-claude-3-7-20250219",
+      "old": "20250131_amazon-q-developer-agent-20241202-dev",
+      "new_score": 0.33827375762859635,
+      "old_score": 0.2999128160418483,
+      "gap": 0.03836094158674804,
+      "low": 0.025279846158658713,
+      "high": 0.05144203701483737,
+      "p": 9.110551706446507e-07,
+      "verdict": "separated",
+      "wins": 212,
+      "losses": 124,
+      "p_clustered": 0.0002515518009053436
+     },
+     {
+      "date": "2025-05-22",
+      "new": "20250522_amazon-q-developer-agent-20250405-dev",
+      "old": "20250227_sweagent-claude-3-7-20250219",
+      "new_score": 0.3709677419354839,
+      "old_score": 0.33827375762859635,
+      "gap": 0.03269398430688753,
+      "low": 0.0210280542213063,
+      "high": 0.044359914392468766,
+      "p": 2.5932530280137335e-06,
+      "verdict": "separated",
+      "wins": 171,
+      "losses": 96,
+      "p_clustered": 0.0006300741696014442
+     },
+     {
+      "date": "2025-06-05",
+      "new": "20250605_atlassian-rovo-dev",
+      "old": "20250522_amazon-q-developer-agent-20250405-dev",
+      "new_score": 0.4197907585004359,
+      "old_score": 0.3709677419354839,
+      "gap": 0.04882301656495205,
+      "low": 0.036682040611555666,
+      "high": 0.06096399251834843,
+      "p": 2.4089766374205098e-11,
+      "verdict": "separated",
+      "wins": 202,
+      "losses": 90,
+      "p_clustered": 3.0340637133813095e-06
+     },
+     {
+      "date": "2025-10-27",
+      "new": "20251027_salesforce_SAGE",
+      "old": "20250605_atlassian-rovo-dev",
+      "new_score": 0.44245858761987794,
+      "old_score": 0.4197907585004359,
+      "gap": 0.022667829119442023,
+      "low": 0.009272029288071974,
+      "high": 0.03606362895081207,
+      "p": 0.0031641215228931908,
+      "verdict": "separated",
+      "wins": 201,
+      "losses": 149,
+      "p_clustered": 0.11765599938193776
+     },
+     {
+      "date": "2025-12-19",
+      "new": "20251219_sonar-foundation-agent_claude-opus-4-5",
+      "old": "20251027_salesforce_SAGE",
+      "new_score": 0.52615518744551,
+      "old_score": 0.44245858761987794,
+      "gap": 0.08369659982563209,
+      "low": 0.07001375985259353,
+      "high": 0.09737943979867064,
+      "p": 6.00085587049999e-24,
+      "verdict": "separated",
+      "wins": 286,
+      "losses": 94,
+      "p_clustered": 0.00032364348957710995
+     }
+    ],
+    "separated": 10,
+    "separated_two_sided": 9,
+    "separated_holm": 9,
+    "practically_equal": 2,
+    "confirmed_steps": 10,
+    "confirmed_chain": [
+     {
+      "name": "20231010_rag_claude2",
+      "date": "2023-10-10",
+      "score": 0.01961639058413252
+     },
+     {
+      "name": "20240402_sweagent_gpt4",
+      "date": "2024-04-02",
+      "score": 0.12467306015693112
+     },
+     {
+      "name": "20240509_amazon-q-developer-agent-20240430-dev",
+      "date": "2024-05-09",
+      "score": 0.13818657367044465
+     },
+     {
+      "name": "20240617_factory_code_droid",
+      "date": "2024-06-17",
+      "score": 0.1926765475152572
+     },
+     {
+      "name": "20240820_honeycomb",
+      "date": "2024-08-20",
+      "score": 0.22057541412380122
+     },
+     {
+      "name": "20241103_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "date": "2024-11-03",
+      "score": 0.2938099389712293
+     },
+     {
+      "name": "20250227_sweagent-claude-3-7-20250219",
+      "date": "2025-02-27",
+      "score": 0.33827375762859635
+     },
+     {
+      "name": "20250522_amazon-q-developer-agent-20250405-dev",
+      "date": "2025-05-22",
+      "score": 0.3709677419354839
+     },
+     {
+      "name": "20250605_atlassian-rovo-dev",
+      "date": "2025-06-05",
+      "score": 0.4197907585004359
+     },
+     {
+      "name": "20251027_salesforce_SAGE",
+      "date": "2025-10-27",
+      "score": 0.44245858761987794
+     },
+     {
+      "name": "20251219_sonar-foundation-agent_claude-opus-4-5",
+      "date": "2025-12-19",
+      "score": 0.52615518744551
+     }
+    ],
+    "every_submission": {
+     "records": 17,
+     "separated": 14
+    },
+    "separated_clustered": 9,
+    "separated_without_cluster": {
+     "astropy__astropy": 9,
+     "django__django": 8,
+     "matplotlib__matplotlib": 10,
+     "mwaskom__seaborn": 10,
+     "pallets__flask": 10,
+     "psf__requests": 10,
+     "pydata__xarray": 9,
+     "pylint-dev__pylint": 10,
+     "pytest-dev__pytest": 10,
+     "scikit-learn__scikit-learn": 10,
+     "sphinx-doc__sphinx": 9,
+     "sympy__sympy": 9
+    }
+   },
+   "rerun_noise": null
+  },
+  "swebench-verified": {
+   "title": "SWE-bench Verified",
+   "licence": null,
+   "commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+   "systems": 173,
+   "items": 500,
+   "clusters": 12,
+   "excluded": 2,
+   "ranking": {
+    "method": "exact tests with Holm",
+    "simultaneous_error": 0.0825,
+    "systems": [
+     {
+      "name": "20251205_sonar-foundation-agent_claude-opus-4-5",
+      "score": 0.792,
+      "rank": 1,
+      "best": 1,
+      "worst": 28,
+      "tier": 1
+     },
+     {
+      "name": "20251215_livesweagent_claude-opus-4-5",
+      "score": 0.792,
+      "rank": 2,
+      "best": 1,
+      "worst": 30,
+      "tier": 1
+     },
+     {
+      "name": "20250928_trae_doubao_seed_code",
+      "score": 0.788,
+      "rank": 3,
+      "best": 1,
+      "worst": 34,
+      "tier": 1
+     },
+     {
+      "name": "20251127_openhands_claude-opus-4-5",
+      "score": 0.776,
+      "rank": 4,
+      "best": 1,
+      "worst": 45,
+      "tier": 1
+     },
+     {
+      "name": "20251120_livesweagent_gemini-3-pro-preview",
+      "score": 0.774,
+      "rank": 5,
+      "best": 1,
+      "worst": 46,
+      "tier": 1
+     },
+     {
+      "name": "20250804_epam-ai-run-claude-4-sonnet",
+      "score": 0.768,
+      "rank": 6,
+      "best": 1,
+      "worst": 47,
+      "tier": 1
+     },
+     {
+      "name": "20250902_atlassian-rovo-dev",
+      "score": 0.768,
+      "rank": 7,
+      "best": 1,
+      "worst": 47,
+      "tier": 1
+     },
+     {
+      "name": "20260217_mini-v2.0.0_claude-4-5-opus-high",
+      "score": 0.768,
+      "rank": 8,
+      "best": 1,
+      "worst": 48,
+      "tier": 1
+     },
+     {
+      "name": "20250819_ACoder",
+      "score": 0.764,
+      "rank": 9,
+      "best": 1,
+      "worst": 48,
+      "tier": 1
+     },
+     {
+      "name": "20260217_mini-v2.0.0_gemini-3-flash-high",
+      "score": 0.758,
+      "rank": 10,
+      "best": 1,
+      "worst": 49,
+      "tier": 1
+     },
+     {
+      "name": "20260217_mini-v2.0.0_minimax-2-5-high",
+      "score": 0.758,
+      "rank": 11,
+      "best": 1,
+      "worst": 50,
+      "tier": 1
+     },
+     {
+      "name": "20250901_warp",
+      "score": 0.756,
+      "rank": 12,
+      "best": 1,
+      "worst": 51,
+      "tier": 1
+     },
+     {
+      "name": "20260217_mini-v2.0.0_claude-4-6-opus",
+      "score": 0.756,
+      "rank": 13,
+      "best": 1,
+      "worst": 51,
+      "tier": 1
+     },
+     {
+      "name": "20250612_trae",
+      "score": 0.752,
+      "rank": 14,
+      "best": 1,
+      "worst": 50,
+      "tier": 1
+     },
+     {
+      "name": "20250731_harness_ai",
+      "score": 0.748,
+      "rank": 15,
+      "best": 1,
+      "worst": 50,
+      "tier": 1
+     },
+     {
+      "name": "20251103_sonar-foundation-agent_claude-sonnet-4-5",
+      "score": 0.748,
+      "rank": 16,
+      "best": 1,
+      "worst": 51,
+      "tier": 1
+     },
+     {
+      "name": "20250720_Lingxi-v1.5_claude-4-sonnet-20250514",
+      "score": 0.746,
+      "rank": 17,
+      "best": 1,
+      "worst": 50,
+      "tier": 1
+     },
+     {
+      "name": "20250915_JoyCode",
+      "score": 0.746,
+      "rank": 18,
+      "best": 1,
+      "worst": 51,
+      "tier": 1
+     },
+     {
+      "name": "20250603_Refact_Agent_claude-4-sonnet",
+      "score": 0.744,
+      "rank": 19,
+      "best": 1,
+      "worst": 51,
+      "tier": 1
+     },
+     {
+      "name": "20251015_Prometheus_v1.2.1_gpt5",
+      "score": 0.744,
+      "rank": 20,
+      "best": 1,
+      "worst": 54,
+      "tier": 1
+     },
+     {
+      "name": "20251124_mini-v1.16.0_claude-opus-4-5-20251101",
+      "score": 0.744,
+      "rank": 21,
+      "best": 1,
+      "worst": 51,
+      "tier": 1
+     },
+     {
+      "name": "20251118_mini-v1.15.0_gemini-3-pro-preview-20251118",
+      "score": 0.742,
+      "rank": 22,
+      "best": 1,
+      "worst": 52,
+      "tier": 1
+     },
+     {
+      "name": "20251103_SalesforceAIResearch_SAGE_OpenHands",
+      "score": 0.738,
+      "rank": 23,
+      "best": 1,
+      "worst": 54,
+      "tier": 1
+     },
+     {
+      "name": "20250522_tools_claude-4-opus",
+      "score": 0.732,
+      "rank": 24,
+      "best": 1,
+      "worst": 63,
+      "tier": 1
+     },
+     {
+      "name": "20251021_SalesforceAIResearch_SAGE_bash_only",
+      "score": 0.73,
+      "rank": 25,
+      "best": 1,
+      "worst": 62,
+      "tier": 1
+     },
+     {
+      "name": "20260217_mini-v2.0.0_glm-5-high",
+      "score": 0.728,
+      "rank": 26,
+      "best": 1,
+      "worst": 65,
+      "tier": 1
+     },
+     {
+      "name": "20260217_mini-v2.0.0_gpt-5-2-high",
+      "score": 0.728,
+      "rank": 27,
+      "best": 1,
+      "worst": 65,
+      "tier": 1
+     },
+     {
+      "name": "20250522_tools_claude-4-sonnet",
+      "score": 0.724,
+      "rank": 28,
+      "best": 2,
+      "worst": 63,
+      "tier": 2
+     },
+     {
+      "name": "20250807_openhands_gpt5",
+      "score": 0.718,
+      "rank": 29,
+      "best": 1,
+      "worst": 67,
+      "tier": 2
+     },
+     {
+      "name": "20251211_mini-v1.17.2_gpt-5.2-2025-12-11-high",
+      "score": 0.718,
+      "rank": 30,
+      "best": 2,
+      "worst": 69,
+      "tier": 2
+     },
+     {
+      "name": "20260217_mini-v2.0.0_claude-4-5-sonnet-high",
+      "score": 0.714,
+      "rank": 31,
+      "best": 4,
+      "worst": 67,
+      "tier": 2
+     },
+     {
+      "name": "20250710_bloop",
+      "score": 0.712,
+      "rank": 32,
+      "best": 4,
+      "worst": 68,
+      "tier": 2
+     },
+     {
+      "name": "20250715_qodo_command",
+      "score": 0.712,
+      "rank": 33,
+      "best": 4,
+      "worst": 70,
+      "tier": 2
+     },
+     {
+      "name": "20250929_Prometheus_v1.2_gpt5",
+      "score": 0.712,
+      "rank": 34,
+      "best": 3,
+      "worst": 72,
+      "tier": 2
+     },
+     {
+      "name": "20251014_Lingxi_kimi_k2",
+      "score": 0.712,
+      "rank": 35,
+      "best": 3,
+      "worst": 67,
+      "tier": 2
+     },
+     {
+      "name": "20250623_warp",
+      "score": 0.71,
+      "rank": 36,
+      "best": 3,
+      "worst": 70,
+      "tier": 2
+     },
+     {
+      "name": "20250611_moatless_claude-4-sonnet-20250514",
+      "score": 0.708,
+      "rank": 37,
+      "best": 4,
+      "worst": 69,
+      "tier": 2
+     },
+     {
+      "name": "20260217_mini-v2.0.0_kimi-k2-5-high",
+      "score": 0.708,
+      "rank": 38,
+      "best": 3,
+      "worst": 71,
+      "tier": 2
+     },
+     {
+      "name": "20250519_trae",
+      "score": 0.706,
+      "rank": 39,
+      "best": 4,
+      "worst": 70,
+      "tier": 2
+     },
+     {
+      "name": "20250929_mini-v1.13.3_sonnet-4-5-20250929",
+      "score": 0.706,
+      "rank": 40,
+      "best": 4,
+      "worst": 72,
+      "tier": 2
+     },
+     {
+      "name": "20250515_Refact_Agent",
+      "score": 0.704,
+      "rank": 41,
+      "best": 4,
+      "worst": 70,
+      "tier": 2
+     },
+     {
+      "name": "20250524_openhands_claude_4_sonnet",
+      "score": 0.704,
+      "rank": 42,
+      "best": 4,
+      "worst": 72,
+      "tier": 2
+     },
+     {
+      "name": "20250610_augment_agent_v1",
+      "score": 0.704,
+      "rank": 43,
+      "best": 4,
+      "worst": 72,
+      "tier": 2
+     },
+     {
+      "name": "20250519_devlo",
+      "score": 0.702,
+      "rank": 44,
+      "best": 6,
+      "worst": 71,
+      "tier": 2
+     },
+     {
+      "name": "20250430_zencoder_ai",
+      "score": 0.7,
+      "rank": 45,
+      "best": 4,
+      "worst": 71,
+      "tier": 2
+     },
+     {
+      "name": "20260217_mini-v2.0.0_deepseek-3-2-high",
+      "score": 0.7,
+      "rank": 46,
+      "best": 5,
+      "worst": 74,
+      "tier": 2
+     },
+     {
+      "name": "20250805_openhands-Qwen3-Coder-480B-A35B-Instruct",
+      "score": 0.696,
+      "rank": 47,
+      "best": 4,
+      "worst": 74,
+      "tier": 2
+     },
+     {
+      "name": "20251211_mini-v1.17.2_gpt-5.2-2025-12-11",
+      "score": 0.69,
+      "rank": 48,
+      "best": 8,
+      "worst": 78,
+      "tier": 2
+     },
+     {
+      "name": "20250516_cortexa_o3",
+      "score": 0.682,
+      "rank": 49,
+      "best": 11,
+      "worst": 78,
+      "tier": 2
+     },
+     {
+      "name": "20250930_zai_glm4-6",
+      "score": 0.682,
+      "rank": 50,
+      "best": 10,
+      "worst": 78,
+      "tier": 2
+     },
+     {
+      "name": "20250802_mini-v1.0.0_claude-4-opus-20250514",
+      "score": 0.676,
+      "rank": 51,
+      "best": 15,
+      "worst": 78,
+      "tier": 2
+     },
+     {
+      "name": "20250522_sweagent_claude-4-sonnet-20250514",
+      "score": 0.666,
+      "rank": 52,
+      "best": 22,
+      "worst": 82,
+      "tier": 2
+     },
+     {
+      "name": "20260217_mini-v2.0.0_claude-4-5-haiku-high",
+      "score": 0.666,
+      "rank": 53,
+      "best": 22,
+      "worst": 82,
+      "tier": 2
+     },
+     {
+      "name": "20250514_aime_coder",
+      "score": 0.664,
+      "rank": 54,
+      "best": 21,
+      "worst": 82,
+      "tier": 2
+     },
+     {
+      "name": "20251120_mini-v1.15.0_gpt-5.1-2025-11-13",
+      "score": 0.66,
+      "rank": 55,
+      "best": 24,
+      "worst": 84,
+      "tier": 2
+     },
+     {
+      "name": "20251124_mini-v1.16.0_gpt-5.1-codex",
+      "score": 0.66,
+      "rank": 56,
+      "best": 24,
+      "worst": 84,
+      "tier": 2
+     },
+     {
+      "name": "20250415_openhands",
+      "score": 0.658,
+      "rank": 57,
+      "best": 24,
+      "worst": 84,
+      "tier": 2
+     },
+     {
+      "name": "20250316_augment_agent_v0",
+      "score": 0.654,
+      "rank": 58,
+      "best": 24,
+      "worst": 85,
+      "tier": 2
+     },
+     {
+      "name": "20250405_amazon-q-developer-agent-20250405-dev",
+      "score": 0.654,
+      "rank": 59,
+      "best": 24,
+      "worst": 86,
+      "tier": 2
+     },
+     {
+      "name": "20250716_openhands_kimi_k2",
+      "score": 0.654,
+      "rank": 60,
+      "best": 24,
+      "worst": 86,
+      "tier": 2
+     },
+     {
+      "name": "20250807_mini-v1.7.0_gpt-5",
+      "score": 0.65,
+      "rank": 61,
+      "best": 24,
+      "worst": 88,
+      "tier": 2
+     },
+     {
+      "name": "20250726_mini-v1.0.0_claude-sonnet-4-20250514",
+      "score": 0.648,
+      "rank": 62,
+      "best": 25,
+      "worst": 88,
+      "tier": 3
+     },
+     {
+      "name": "20250117_wandb_programmer_o1_crosscheck5",
+      "score": 0.646,
+      "rank": 63,
+      "best": 26,
+      "worst": 89,
+      "tier": 3
+     },
+     {
+      "name": "20250503_patchpilot-v1.1-o4-mini",
+      "score": 0.646,
+      "rank": 64,
+      "best": 25,
+      "worst": 90,
+      "tier": 3
+     },
+     {
+      "name": "20250728_zai_glm4-5",
+      "score": 0.642,
+      "rank": 65,
+      "best": 28,
+      "worst": 91,
+      "tier": 3
+     },
+     {
+      "name": "20250206_agentscope",
+      "score": 0.634,
+      "rank": 66,
+      "best": 30,
+      "worst": 91,
+      "tier": 3
+     },
+     {
+      "name": "20251210_mini-v1.17.2_kimi-k2-thinking",
+      "score": 0.634,
+      "rank": 67,
+      "best": 34,
+      "worst": 93,
+      "tier": 3
+     },
+     {
+      "name": "20250224_tools_claude-3-7-sonnet",
+      "score": 0.632,
+      "rank": 68,
+      "best": 33,
+      "worst": 94,
+      "tier": 3
+     },
+     {
+      "name": "20250110_blackboxai_agent_v1.1",
+      "score": 0.628,
+      "rank": 69,
+      "best": 30,
+      "worst": 97,
+      "tier": 3
+     },
+     {
+      "name": "20250228_epam-ai-run-claude-3-5-sonnet",
+      "score": 0.628,
+      "rank": 70,
+      "best": 31,
+      "worst": 94,
+      "tier": 3
+     },
+     {
+      "name": "20250225_sweagent_claude-3-7-sonnet",
+      "score": 0.624,
+      "rank": 71,
+      "best": 41,
+      "worst": 98,
+      "tier": 3
+     },
+     {
+      "name": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+      "score": 0.622,
+      "rank": 72,
+      "best": 39,
+      "worst": 98,
+      "tier": 3
+     },
+     {
+      "name": "20251124_mini-v1.17.0_minimax-m2",
+      "score": 0.61,
+      "rank": 73,
+      "best": 47,
+      "worst": 105,
+      "tier": 3
+     },
+     {
+      "name": "20250203_openhands_4x_scaled",
+      "score": 0.608,
+      "rank": 74,
+      "best": 47,
+      "worst": 101,
+      "tier": 3
+     },
+     {
+      "name": "20250901_entroPO_R2E_QwenCoder30BA3B_tts",
+      "score": 0.604,
+      "rank": 75,
+      "best": 48,
+      "worst": 105,
+      "tier": 3
+     },
+     {
+      "name": "20250110_learn_by_interact_claude3.5",
+      "score": 0.602,
+      "rank": 76,
+      "best": 46,
+      "worst": 107,
+      "tier": 3
+     },
+     {
+      "name": "20251201_mini-v1.17.1_deepseek-v3.2-reasoner",
+      "score": 0.6,
+      "rank": 77,
+      "best": 48,
+      "worst": 107,
+      "tier": 3
+     },
+     {
+      "name": "20250807_mini-v1.7.0_gpt-5-mini",
+      "score": 0.598,
+      "rank": 78,
+      "best": 48,
+      "worst": 106,
+      "tier": 3
+     },
+     {
+      "name": "20250629_deepswerl_r2eagent_tts",
+      "score": 0.588,
+      "rank": 79,
+      "best": 52,
+      "worst": 108,
+      "tier": 3
+     },
+     {
+      "name": "20250726_mini-v1.0.0_o3-2025-04-16",
+      "score": 0.584,
+      "rank": 80,
+      "best": 52,
+      "worst": 111,
+      "tier": 3
+     },
+     {
+      "name": "20241213_devlo",
+      "score": 0.582,
+      "rank": 81,
+      "best": 52,
+      "worst": 109,
+      "tier": 3
+     },
+     {
+      "name": "20250410_cortexa",
+      "score": 0.582,
+      "rank": 82,
+      "best": 52,
+      "worst": 108,
+      "tier": 3
+     },
+     {
+      "name": "20241223_emergent",
+      "score": 0.572,
+      "rank": 83,
+      "best": 56,
+      "worst": 110,
+      "tier": 3
+     },
+     {
+      "name": "20241208_gru",
+      "score": 0.57,
+      "rank": 84,
+      "best": 55,
+      "worst": 111,
+      "tier": 3
+     },
+     {
+      "name": "20250924_artemis_agent_v2",
+      "score": 0.57,
+      "rank": 85,
+      "best": 58,
+      "worst": 112,
+      "tier": 3
+     },
+     {
+      "name": "20250405_swe-rizzo_claude37",
+      "score": 0.566,
+      "rank": 86,
+      "best": 61,
+      "worst": 112,
+      "tier": 3
+     },
+     {
+      "name": "20251209_mini-v1.17.2_devstral-small-2512",
+      "score": 0.564,
+      "rank": 87,
+      "best": 58,
+      "worst": 116,
+      "tier": 3
+     },
+     {
+      "name": "20260217_mini-v2.0.0_gpt-5-mini",
+      "score": 0.562,
+      "rank": 88,
+      "best": 61,
+      "worst": 115,
+      "tier": 3
+     },
+     {
+      "name": "20241212_epam-ai-run-claude-3-5-sonnet",
+      "score": 0.554,
+      "rank": 89,
+      "best": 67,
+      "worst": 115,
+      "tier": 4
+     },
+     {
+      "name": "20250802_mini-v1.0.0_qwen3-coder-480b-a35b-instruct",
+      "score": 0.554,
+      "rank": 90,
+      "best": 64,
+      "worst": 118,
+      "tier": 4
+     },
+     {
+      "name": "20251201_mini-v1.17.1_glm-4.6",
+      "score": 0.554,
+      "rank": 91,
+      "best": 63,
+      "worst": 120,
+      "tier": 4
+     },
+     {
+      "name": "20241202_amazon-q-developer-agent-20241202-dev",
+      "score": 0.55,
+      "rank": 92,
+      "best": 67,
+      "worst": 117,
+      "tier": 4
+     },
+     {
+      "name": "20241108_devlo",
+      "score": 0.542,
+      "rank": 93,
+      "best": 69,
+      "worst": 122,
+      "tier": 4
+     },
+     {
+      "name": "20250822_mini-v1.9.1_glm-4.5",
+      "score": 0.542,
+      "rank": 94,
+      "best": 68,
+      "worst": 122,
+      "tier": 4
+     },
+     {
+      "name": "20251209_mini-v1.17.2_devstral-2512",
+      "score": 0.538,
+      "rank": 95,
+      "best": 67,
+      "worst": 124,
+      "tier": 4
+     },
+     {
+      "name": "20250726_mini-v1.0.0_gemini-2.5-pro",
+      "score": 0.536,
+      "rank": 96,
+      "best": 71,
+      "worst": 124,
+      "tier": 4
+     },
+     {
+      "name": "20251110_frogboss-32b",
+      "score": 0.536,
+      "rank": 97,
+      "best": 69,
+      "worst": 123,
+      "tier": 4
+     },
+     {
+      "name": "20250804_codesweep_sweagent_kimi_k2_instruct",
+      "score": 0.534,
+      "rank": 98,
+      "best": 72,
+      "worst": 123,
+      "tier": 4
+     },
+     {
+      "name": "20250120_Bracket",
+      "score": 0.532,
+      "rank": 99,
+      "best": 71,
+      "worst": 125,
+      "tier": 4
+     },
+     {
+      "name": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "score": 0.53,
+      "rank": 100,
+      "best": 74,
+      "worst": 123,
+      "tier": 4
+     },
+     {
+      "name": "20241212_google_jules_gemini_2.0_flash_experimental",
+      "score": 0.522,
+      "rank": 101,
+      "best": 73,
+      "worst": 127,
+      "tier": 4
+     },
+     {
+      "name": "20250901_entroPO_R2E_QwenCoder30BA3B",
+      "score": 0.522,
+      "rank": 102,
+      "best": 73,
+      "worst": 126,
+      "tier": 4
+     },
+     {
+      "name": "20241125_enginelabs",
+      "score": 0.518,
+      "rank": 103,
+      "best": 74,
+      "worst": 127,
+      "tier": 4
+     },
+     {
+      "name": "20250122_autocoderover-v2.1-claude-3-5-sonnet-20241022",
+      "score": 0.516,
+      "rank": 104,
+      "best": 74,
+      "worst": 127,
+      "tier": 4
+     },
+     {
+      "name": "20250805_openhands-Qwen3-Coder-30B-A3B-Instruct",
+      "score": 0.516,
+      "rank": 105,
+      "best": 75,
+      "worst": 128,
+      "tier": 4
+     },
+     {
+      "name": "20241202_agentless-1.5_claude-3.5-sonnet-20241022",
+      "score": 0.508,
+      "rank": 106,
+      "best": 75,
+      "worst": 130,
+      "tier": 4
+     },
+     {
+      "name": "20241028_solver",
+      "score": 0.5,
+      "rank": 107,
+      "best": 79,
+      "worst": 133,
+      "tier": 4
+     },
+     {
+      "name": "20241125_marscode-agent-dev",
+      "score": 0.5,
+      "rank": 108,
+      "best": 77,
+      "worst": 134,
+      "tier": 4
+     },
+     {
+      "name": "20241105_nfactorial",
+      "score": 0.492,
+      "rank": 109,
+      "best": 81,
+      "worst": 136,
+      "tier": 4
+     },
+     {
+      "name": "20241022_tools_claude-3-5-sonnet-updated",
+      "score": 0.49,
+      "rank": 110,
+      "best": 82,
+      "worst": 137,
+      "tier": 4
+     },
+     {
+      "name": "20241025_composio_swekit",
+      "score": 0.486,
+      "rank": 111,
+      "best": 83,
+      "worst": 136,
+      "tier": 4
+     },
+     {
+      "name": "20241106_navie-2-gpt4o-sonnet",
+      "score": 0.472,
+      "rank": 112,
+      "best": 85,
+      "worst": 143,
+      "tier": 4
+     },
+     {
+      "name": "20250616_Skywork-SWE-32B+TTS_Bo8",
+      "score": 0.47,
+      "rank": 113,
+      "best": 87,
+      "worst": 142,
+      "tier": 4
+     },
+     {
+      "name": "20250520_openhands_devstral_small",
+      "score": 0.468,
+      "rank": 114,
+      "best": 87,
+      "worst": 143,
+      "tier": 4
+     },
+     {
+      "name": "20241023_emergent",
+      "score": 0.466,
+      "rank": 115,
+      "best": 87,
+      "worst": 142,
+      "tier": 4
+     },
+     {
+      "name": "20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022",
+      "score": 0.462,
+      "rank": 116,
+      "best": 89,
+      "worst": 143,
+      "tier": 5
+     },
+     {
+      "name": "20250528_patchpilot_Co-PatcheR",
+      "score": 0.46,
+      "rank": 117,
+      "best": 90,
+      "worst": 143,
+      "tier": 5
+     },
+     {
+      "name": "20240924_solver",
+      "score": 0.454,
+      "rank": 118,
+      "best": 91,
+      "worst": 143,
+      "tier": 5
+     },
+     {
+      "name": "20240824_gru",
+      "score": 0.452,
+      "rank": 119,
+      "best": 92,
+      "worst": 143,
+      "tier": 5
+     },
+     {
+      "name": "20250726_mini-v1.0.0_o4-mini-2025-04-16",
+      "score": 0.45,
+      "rank": 120,
+      "best": 93,
+      "worst": 144,
+      "tier": 5
+     },
+     {
+      "name": "20251110_frogmini-14b",
+      "score": 0.45,
+      "rank": 121,
+      "best": 92,
+      "worst": 144,
+      "tier": 5
+     },
+     {
+      "name": "20250118_codeshellagent_gemini_2.0_flash_experimental",
+      "score": 0.442,
+      "rank": 122,
+      "best": 94,
+      "worst": 144,
+      "tier": 5
+     },
+     {
+      "name": "20250807_mini-v1.7.0_kimi-k2-instruct",
+      "score": 0.438,
+      "rank": 123,
+      "best": 94,
+      "worst": 147,
+      "tier": 5
+     },
+     {
+      "name": "20240920_solver",
+      "score": 0.436,
+      "rank": 124,
+      "best": 98,
+      "worst": 144,
+      "tier": 5
+     },
+     {
+      "name": "20250214_agentless_lite_o3_mini",
+      "score": 0.424,
+      "rank": 125,
+      "best": 100,
+      "worst": 147,
+      "tier": 5
+     },
+     {
+      "name": "20250527_amazon.nova-premier-v1.0",
+      "score": 0.424,
+      "rank": 126,
+      "best": 102,
+      "worst": 147,
+      "tier": 5
+     },
+     {
+      "name": "20250629_deepswerl_r2eagent",
+      "score": 0.422,
+      "rank": 127,
+      "best": 101,
+      "worst": 148,
+      "tier": 5
+     },
+     {
+      "name": "20250806_SWE-Exp_DeepSeek-V3",
+      "score": 0.42,
+      "rank": 128,
+      "best": 105,
+      "worst": 147,
+      "tier": 5
+     },
+     {
+      "name": "20241030_nfactorial",
+      "score": 0.416,
+      "rank": 129,
+      "best": 106,
+      "worst": 148,
+      "tier": 5
+     },
+     {
+      "name": "20250112_ugaiforge",
+      "score": 0.416,
+      "rank": 130,
+      "best": 107,
+      "worst": 147,
+      "tier": 5
+     },
+     {
+      "name": "20250226_swerl_llama3_70b",
+      "score": 0.412,
+      "rank": 131,
+      "best": 106,
+      "worst": 149,
+      "tier": 5
+     },
+     {
+      "name": "20240820_honeycomb",
+      "score": 0.406,
+      "rank": 132,
+      "best": 107,
+      "worst": 149,
+      "tier": 5
+     },
+     {
+      "name": "20241016_composio_swekit",
+      "score": 0.406,
+      "rank": 133,
+      "best": 108,
+      "worst": 148,
+      "tier": 5
+     },
+     {
+      "name": "20241022_tools_claude-3-5-haiku",
+      "score": 0.406,
+      "rank": 134,
+      "best": 109,
+      "worst": 149,
+      "tier": 5
+     },
+     {
+      "name": "20241113_nebius-search-open-weight-models-11-24",
+      "score": 0.406,
+      "rank": 135,
+      "best": 107,
+      "worst": 149,
+      "tier": 5
+     },
+     {
+      "name": "20250511_sweagent_lm_32b",
+      "score": 0.402,
+      "rank": 136,
+      "best": 109,
+      "worst": 149,
+      "tier": 5
+     },
+     {
+      "name": "20241029_epam-ai-run-claude-3-5-sonnet",
+      "score": 0.396,
+      "rank": 137,
+      "best": 111,
+      "worst": 150,
+      "tier": 5
+     },
+     {
+      "name": "20240721_amazon-q-developer-agent-20240719-dev",
+      "score": 0.388,
+      "rank": 138,
+      "best": 112,
+      "worst": 150,
+      "tier": 5
+     },
+     {
+      "name": "20241028_agentless-1.5_gpt4o",
+      "score": 0.388,
+      "rank": 139,
+      "best": 112,
+      "worst": 150,
+      "tier": 5
+     },
+     {
+      "name": "20240628_autocoderover-v20240620",
+      "score": 0.384,
+      "rank": 140,
+      "best": 112,
+      "worst": 150,
+      "tier": 5
+     },
+     {
+      "name": "20250616_Skywork-SWE-32B",
+      "score": 0.38,
+      "rank": 141,
+      "best": 113,
+      "worst": 151,
+      "tier": 5
+     },
+     {
+      "name": "20250725_sweagent_devstral_small_2507",
+      "score": 0.38,
+      "rank": 142,
+      "best": 112,
+      "worst": 151,
+      "tier": 5
+     },
+     {
+      "name": "20240617_factory_code_droid",
+      "score": 0.37,
+      "rank": 143,
+      "best": 113,
+      "worst": 151,
+      "tier": 5
+     },
+     {
+      "name": "20250807_mini-v1.7.0_gpt-5-nano",
+      "score": 0.348,
+      "rank": 144,
+      "best": 120,
+      "worst": 156,
+      "tier": 6
+     },
+     {
+      "name": "20240620_sweagent_claude3.5sonnet",
+      "score": 0.336,
+      "rank": 145,
+      "best": 124,
+      "worst": 159,
+      "tier": 6
+     },
+     {
+      "name": "20250306_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor",
+      "score": 0.328,
+      "rank": 146,
+      "best": 124,
+      "worst": 160,
+      "tier": 6
+     },
+     {
+      "name": "20240612_MASAI_gpt4o",
+      "score": 0.326,
+      "rank": 147,
+      "best": 125,
+      "worst": 159,
+      "tier": 6
+     },
+     {
+      "name": "20241120_artemis_agent",
+      "score": 0.32,
+      "rank": 148,
+      "best": 128,
+      "worst": 161,
+      "tier": 6
+     },
+     {
+      "name": "20241007_nfactorial",
+      "score": 0.316,
+      "rank": 149,
+      "best": 132,
+      "worst": 160,
+      "tier": 6
+     },
+     {
+      "name": "20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128",
+      "score": 0.302,
+      "rank": 150,
+      "best": 137,
+      "worst": 162,
+      "tier": 6
+     },
+     {
+      "name": "20241002_lingma-agent_lingma-swe-gpt-72b",
+      "score": 0.288,
+      "rank": 151,
+      "best": 141,
+      "worst": 162,
+      "tier": 6
+     },
+     {
+      "name": "20241016_epam-ai-run-gpt-4o",
+      "score": 0.27,
+      "rank": 152,
+      "best": 144,
+      "worst": 163,
+      "tier": 6
+     },
+     {
+      "name": "20240615_appmap-navie_gpt4o",
+      "score": 0.262,
+      "rank": 153,
+      "best": 144,
+      "worst": 163,
+      "tier": 6
+     },
+     {
+      "name": "20250807_mini-v1.7.0_gpt-oss-120b",
+      "score": 0.26,
+      "rank": 154,
+      "best": 144,
+      "worst": 163,
+      "tier": 6
+     },
+     {
+      "name": "20241001_nfactorial",
+      "score": 0.258,
+      "rank": 155,
+      "best": 144,
+      "worst": 163,
+      "tier": 6
+     },
+     {
+      "name": "20240509_amazon-q-developer-agent-20240430-dev",
+      "score": 0.256,
+      "rank": 156,
+      "best": 144,
+      "worst": 163,
+      "tier": 6
+     },
+     {
+      "name": "20240918_lingma-agent_lingma-swe-gpt-72b",
+      "score": 0.25,
+      "rank": 157,
+      "best": 145,
+      "worst": 163,
+      "tier": 7
+     },
+     {
+      "name": "20240820_epam-ai-run-gpt-4o",
+      "score": 0.24,
+      "rank": 158,
+      "best": 145,
+      "worst": 164,
+      "tier": 7
+     },
+     {
+      "name": "20240728_sweagent_gpt4o",
+      "score": 0.232,
+      "rank": 159,
+      "best": 147,
+      "worst": 164,
+      "tier": 7
+     },
+     {
+      "name": "20250627_agentless_MCTS-Refine-7B",
+      "score": 0.232,
+      "rank": 160,
+      "best": 145,
+      "worst": 164,
+      "tier": 7
+     },
+     {
+      "name": "20240402_sweagent_gpt4",
+      "score": 0.224,
+      "rank": 161,
+      "best": 149,
+      "worst": 164,
+      "tier": 7
+     },
+     {
+      "name": "20250720_mini-v0.0.0-Llama-4-Maverick-17B-Instruct",
+      "score": 0.21,
+      "rank": 162,
+      "best": 150,
+      "worst": 164,
+      "tier": 7
+     },
+     {
+      "name": "20241002_lingma-agent_lingma-swe-gpt-7b",
+      "score": 0.182,
+      "rank": 163,
+      "best": 152,
+      "worst": 165,
+      "tier": 7
+     },
+     {
+      "name": "20240402_sweagent_claude3opus",
+      "score": 0.158,
+      "rank": 164,
+      "best": 158,
+      "worst": 167,
+      "tier": 8
+     },
+     {
+      "name": "20240918_lingma-agent_lingma-swe-gpt-7b",
+      "score": 0.102,
+      "rank": 165,
+      "best": 164,
+      "worst": 169,
+      "tier": 8
+     },
+     {
+      "name": "20250720_mini-v0.0.0-claude-3-7-sonnet-20250219",
+      "score": 0.102,
+      "rank": 166,
+      "best": 163,
+      "worst": 169,
+      "tier": 8
+     },
+     {
+      "name": "20250803_mini-v1.0.0_qwen2-5-coder-32b-instruct",
+      "score": 0.09,
+      "rank": 167,
+      "best": 164,
+      "worst": 169,
+      "tier": 8
+     },
+     {
+      "name": "20240402_rag_claude3opus",
+      "score": 0.07,
+      "rank": 168,
+      "best": 165,
+      "worst": 171,
+      "tier": 9
+     },
+     {
+      "name": "20231010_rag_claude2",
+      "score": 0.044,
+      "rank": 169,
+      "best": 165,
+      "worst": 172,
+      "tier": 9
+     },
+     {
+      "name": "20240402_rag_gpt4",
+      "score": 0.028,
+      "rank": 170,
+      "best": 168,
+      "worst": 173,
+      "tier": 9
+     },
+     {
+      "name": "20231010_rag_swellama7b",
+      "score": 0.014,
+      "rank": 171,
+      "best": 168,
+      "worst": 173,
+      "tier": 9
+     },
+     {
+      "name": "20231010_rag_swellama13b",
+      "score": 0.012,
+      "rank": 172,
+      "best": 169,
+      "worst": 173,
+      "tier": 10
+     },
+     {
+      "name": "20231010_rag_gpt35",
+      "score": 0.004,
+      "rank": 173,
+      "best": 170,
+      "worst": 173,
+      "tier": 10
+     }
+    ],
+    "tiers": 10,
+    "could_be_first": 28,
+    "median_width": 54.0,
+    "neighbours": 172,
+    "neighbours_separated": 0,
+    "pairs_separated": 0.7207285925527624,
+    "detectable_gap": 0.0436225980779317,
+    "alternatives": {
+     "max-T bootstrap": {
+      "could_be_first": 27,
+      "median_width": 51.0,
+      "tiers": 10,
+      "neighbours_separated": 0
+     },
+     "exact tests with Holm": {
+      "could_be_first": 28,
+      "median_width": 54.0,
+      "tiers": 10,
+      "neighbours_separated": 0
+     },
+     "clustered with Holm": {
+      "could_be_first": 47,
+      "median_width": 88.0,
+      "tiers": 8,
+      "neighbours_separated": 0
+     }
+    }
+   },
+   "records": {
+    "events": [
+     {
+      "date": "2024-04-02",
+      "new": "20240402_sweagent_gpt4",
+      "old": "20231010_rag_claude2",
+      "new_score": 0.224,
+      "old_score": 0.044,
+      "gap": 0.18,
+      "low": 0.1487917946019266,
+      "high": 0.2112082053980734,
+      "p": 4.039979409916725e-21,
+      "verdict": "separated",
+      "wins": 98,
+      "losses": 8,
+      "p_clustered": 6.69845779554447e-08
+     },
+     {
+      "date": "2024-05-09",
+      "new": "20240509_amazon-q-developer-agent-20240430-dev",
+      "old": "20240402_sweagent_gpt4",
+      "new_score": 0.256,
+      "old_score": 0.224,
+      "gap": 0.032,
+      "low": -0.0018245600492460198,
+      "high": 0.06582456004924603,
+      "p": 0.07239116966502518,
+      "verdict": "unresolved",
+      "wins": 61,
+      "losses": 45,
+      "p_clustered": 0.03013634410408849
+     },
+     {
+      "date": "2024-06-12",
+      "new": "20240612_MASAI_gpt4o",
+      "old": "20240509_amazon-q-developer-agent-20240430-dev",
+      "new_score": 0.326,
+      "old_score": 0.256,
+      "gap": 0.07,
+      "low": 0.03632615985635081,
+      "high": 0.10367384014364919,
+      "p": 0.00046157899790167745,
+      "verdict": "separated",
+      "wins": 71,
+      "losses": 36,
+      "p_clustered": 0.0019199731752611218
+     },
+     {
+      "date": "2024-06-17",
+      "new": "20240617_factory_code_droid",
+      "old": "20240612_MASAI_gpt4o",
+      "new_score": 0.37,
+      "old_score": 0.326,
+      "gap": 0.044,
+      "low": 0.009928798601612839,
+      "high": 0.07807120139838716,
+      "p": 0.021403610399612784,
+      "verdict": "separated",
+      "wins": 65,
+      "losses": 43,
+      "p_clustered": 0.021967925909418384
+     },
+     {
+      "date": "2024-06-28",
+      "new": "20240628_autocoderover-v20240620",
+      "old": "20240617_factory_code_droid",
+      "new_score": 0.384,
+      "old_score": 0.37,
+      "gap": 0.014,
+      "low": -0.01973047922365341,
+      "high": 0.04773047922365341,
+      "p": 0.2791971455827956,
+      "verdict": "unresolved",
+      "wins": 56,
+      "losses": 49,
+      "p_clustered": 0.3348598699374601
+     },
+     {
+      "date": "2024-07-21",
+      "new": "20240721_amazon-q-developer-agent-20240719-dev",
+      "old": "20240628_autocoderover-v20240620",
+      "new_score": 0.388,
+      "old_score": 0.384,
+      "gap": 0.004,
+      "low": -0.030223657382712595,
+      "high": 0.03822365738271259,
+      "p": 0.4617005187972985,
+      "verdict": "unresolved",
+      "wins": 55,
+      "losses": 53,
+      "p_clustered": 0.44431049795501404
+     },
+     {
+      "date": "2024-08-20",
+      "new": "20240820_honeycomb",
+      "old": "20240721_amazon-q-developer-agent-20240719-dev",
+      "new_score": 0.406,
+      "old_score": 0.388,
+      "gap": 0.018,
+      "low": -0.015720188285298645,
+      "high": 0.051720188285298646,
+      "p": 0.21755724744615035,
+      "verdict": "unresolved",
+      "wins": 57,
+      "losses": 48,
+      "p_clustered": 0.10615288194819517
+     },
+     {
+      "date": "2024-08-24",
+      "new": "20240824_gru",
+      "old": "20240820_honeycomb",
+      "new_score": 0.452,
+      "old_score": 0.406,
+      "gap": 0.046,
+      "low": 0.01023445301827744,
+      "high": 0.08176554698172256,
+      "p": 0.02163413128730436,
+      "verdict": "separated",
+      "wins": 71,
+      "losses": 48,
+      "p_clustered": 0.02357957788706429
+     },
+     {
+      "date": "2024-09-24",
+      "new": "20240924_solver",
+      "old": "20240824_gru",
+      "new_score": 0.454,
+      "old_score": 0.452,
+      "gap": 0.002,
+      "low": -0.029415686248830696,
+      "high": 0.0334156862488307,
+      "p": 0.5000000000000004,
+      "verdict": "unresolved",
+      "wins": 46,
+      "losses": 45,
+      "p_clustered": 0.4606144402110095
+     },
+     {
+      "date": "2024-10-22",
+      "new": "20241022_tools_claude-3-5-sonnet-updated",
+      "old": "20240924_solver",
+      "new_score": 0.49,
+      "old_score": 0.454,
+      "gap": 0.036,
+      "low": 0.0035060082137572945,
+      "high": 0.0684939917862427,
+      "p": 0.04270529455640222,
+      "verdict": "separated",
+      "wins": 58,
+      "losses": 40,
+      "p_clustered": 0.006609535278128461
+     },
+     {
+      "date": "2024-10-28",
+      "new": "20241028_solver",
+      "old": "20241022_tools_claude-3-5-sonnet-updated",
+      "new_score": 0.5,
+      "old_score": 0.49,
+      "gap": 0.01,
+      "low": -0.024375121715944102,
+      "high": 0.044375121715944106,
+      "p": 0.35090559103234165,
+      "verdict": "unresolved",
+      "wins": 57,
+      "losses": 52,
+      "p_clustered": 0.29892969435245526
+     },
+     {
+      "date": "2024-10-29",
+      "new": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "old": "20241028_solver",
+      "new_score": 0.53,
+      "old_score": 0.5,
+      "gap": 0.03,
+      "low": -0.002022954176471234,
+      "high": 0.06202295417647123,
+      "p": 0.07525903194511475,
+      "verdict": "unresolved",
+      "wins": 55,
+      "losses": 40,
+      "p_clustered": 0.02588815127926214
+     },
+     {
+      "date": "2024-11-08",
+      "new": "20241108_devlo",
+      "old": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "new_score": 0.542,
+      "old_score": 0.53,
+      "gap": 0.012,
+      "low": -0.018170608147532984,
+      "high": 0.042170608147532984,
+      "p": 0.2928233973606128,
+      "verdict": "unresolved",
+      "wins": 45,
+      "losses": 39,
+      "p_clustered": 0.1429861103088485
+     },
+     {
+      "date": "2024-12-02",
+      "new": "20241202_amazon-q-developer-agent-20241202-dev",
+      "old": "20241108_devlo",
+      "new_score": 0.55,
+      "old_score": 0.542,
+      "gap": 0.008,
+      "low": -0.022177796931772714,
+      "high": 0.038177796931772714,
+      "p": 0.37182209305260194,
+      "verdict": "unresolved",
+      "wins": 44,
+      "losses": 40,
+      "p_clustered": 0.3360671150583541
+     },
+     {
+      "date": "2024-12-08",
+      "new": "20241208_gru",
+      "old": "20241202_amazon-q-developer-agent-20241202-dev",
+      "new_score": 0.57,
+      "old_score": 0.55,
+      "gap": 0.02,
+      "low": -0.012568672322243454,
+      "high": 0.05256867232224345,
+      "p": 0.1816770938320267,
+      "verdict": "unresolved",
+      "wins": 54,
+      "losses": 44,
+      "p_clustered": 0.2119726458113308
+     },
+     {
+      "date": "2024-12-13",
+      "new": "20241213_devlo",
+      "old": "20241208_gru",
+      "new_score": 0.582,
+      "old_score": 0.57,
+      "gap": 0.012,
+      "low": -0.018170608147532984,
+      "high": 0.042170608147532984,
+      "p": 0.2928233973606128,
+      "verdict": "unresolved",
+      "wins": 45,
+      "losses": 39,
+      "p_clustered": 0.27120643888918894
+     },
+     {
+      "date": "2024-12-21",
+      "new": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+      "old": "20241213_devlo",
+      "new_score": 0.622,
+      "old_score": 0.582,
+      "gap": 0.04,
+      "low": 0.008896228376313643,
+      "high": 0.07110377162368636,
+      "p": 0.02229876231395796,
+      "verdict": "separated",
+      "wins": 55,
+      "losses": 35,
+      "p_clustered": 0.08996625562985466
+     },
+     {
+      "date": "2025-01-10",
+      "new": "20250110_blackboxai_agent_v1.1",
+      "old": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+      "new_score": 0.628,
+      "old_score": 0.622,
+      "gap": 0.006,
+      "low": -0.026096027420107692,
+      "high": 0.03809602742010769,
+      "p": 0.4187780353645368,
+      "verdict": "unresolved",
+      "wins": 49,
+      "losses": 46,
+      "p_clustered": 0.37027194994740154
+     },
+     {
+      "date": "2025-01-17",
+      "new": "20250117_wandb_programmer_o1_crosscheck5",
+      "old": "20250110_blackboxai_agent_v1.1",
+      "new_score": 0.646,
+      "old_score": 0.628,
+      "gap": 0.018,
+      "low": -0.014741049899125013,
+      "high": 0.05074104989912501,
+      "p": 0.21076167180788485,
+      "verdict": "unresolved",
+      "wins": 54,
+      "losses": 45,
+      "p_clustered": 0.16677254210435977
+     },
+     {
+      "date": "2025-03-16",
+      "new": "20250316_augment_agent_v0",
+      "old": "20250117_wandb_programmer_o1_crosscheck5",
+      "new_score": 0.654,
+      "old_score": 0.646,
+      "gap": 0.008,
+      "low": -0.022888227433570482,
+      "high": 0.03888822743357048,
+      "p": 0.3746645016011401,
+      "verdict": "unresolved",
+      "wins": 46,
+      "losses": 42,
+      "p_clustered": 0.30733626180687484
+     },
+     {
+      "date": "2025-04-15",
+      "new": "20250415_openhands",
+      "old": "20250316_augment_agent_v0",
+      "new_score": 0.658,
+      "old_score": 0.654,
+      "gap": 0.004,
+      "low": -0.024708768590588764,
+      "high": 0.032708768590588765,
+      "p": 0.45438846263774635,
+      "verdict": "unresolved",
+      "wins": 39,
+      "losses": 37,
+      "p_clustered": 0.4190675153170785
+     },
+     {
+      "date": "2025-04-30",
+      "new": "20250430_zencoder_ai",
+      "old": "20250415_openhands",
+      "new_score": 0.7,
+      "old_score": 0.658,
+      "gap": 0.042,
+      "low": 0.01289241427232778,
+      "high": 0.07110758572767223,
+      "p": 0.01190989642900064,
+      "verdict": "separated",
+      "wins": 50,
+      "losses": 29,
+      "p_clustered": 0.009054006020868598
+     },
+     {
+      "date": "2025-05-15",
+      "new": "20250515_Refact_Agent",
+      "old": "20250430_zencoder_ai",
+      "new_score": 0.704,
+      "old_score": 0.7,
+      "gap": 0.004,
+      "low": -0.02150805223174272,
+      "high": 0.02950805223174272,
+      "p": 0.44871091349571535,
+      "verdict": "unresolved",
+      "wins": 31,
+      "losses": 29,
+      "p_clustered": 0.4371053707047416
+     },
+     {
+      "date": "2025-05-19",
+      "new": "20250519_trae",
+      "old": "20250515_Refact_Agent",
+      "new_score": 0.706,
+      "old_score": 0.704,
+      "gap": 0.002,
+      "low": -0.023721034096435153,
+      "high": 0.027721034096435157,
+      "p": 0.4999999999999999,
+      "verdict": "unresolved",
+      "wins": 31,
+      "losses": 30,
+      "p_clustered": 0.4241684683597903
+     },
+     {
+      "date": "2025-05-22",
+      "new": "20250522_tools_claude-4-opus",
+      "old": "20250519_trae",
+      "new_score": 0.732,
+      "old_score": 0.706,
+      "gap": 0.026,
+      "low": -0.002456431455513962,
+      "high": 0.05445643145551396,
+      "p": 0.08271397086212831,
+      "verdict": "unresolved",
+      "wins": 44,
+      "losses": 31,
+      "p_clustered": 0.07362302076409423
+     },
+     {
+      "date": "2025-06-03",
+      "new": "20250603_Refact_Agent_claude-4-sonnet",
+      "old": "20250522_tools_claude-4-opus",
+      "new_score": 0.744,
+      "old_score": 0.732,
+      "gap": 0.012,
+      "low": -0.01553950823503672,
+      "high": 0.03953950823503672,
+      "p": 0.2752062559112356,
+      "verdict": "unresolved",
+      "wins": 38,
+      "losses": 32,
+      "p_clustered": 0.2825570277540098
+     },
+     {
+      "date": "2025-06-12",
+      "new": "20250612_trae",
+      "old": "20250603_Refact_Agent_claude-4-sonnet",
+      "new_score": 0.752,
+      "old_score": 0.744,
+      "gap": 0.008,
+      "low": -0.016637720335425786,
+      "high": 0.032637720335425786,
+      "p": 0.3444398803616697,
+      "verdict": "unresolved",
+      "wins": 30,
+      "losses": 26,
+      "p_clustered": 0.34070810588361355
+     },
+     {
+      "date": "2025-08-04",
+      "new": "20250804_epam-ai-run-claude-4-sonnet",
+      "old": "20250612_trae",
+      "new_score": 0.768,
+      "old_score": 0.752,
+      "gap": 0.016,
+      "low": -0.007257285263668915,
+      "high": 0.039257285263668916,
+      "p": 0.16111816017877345,
+      "verdict": "unresolved",
+      "wins": 29,
+      "losses": 21,
+      "p_clustered": 0.14647290355573228
+     },
+     {
+      "date": "2025-09-28",
+      "new": "20250928_trae_doubao_seed_code",
+      "old": "20250804_epam-ai-run-claude-4-sonnet",
+      "new_score": 0.788,
+      "old_score": 0.768,
+      "gap": 0.02,
+      "low": -0.006305161147691377,
+      "high": 0.04630516114769138,
+      "p": 0.13021773828832678,
+      "verdict": "unresolved",
+      "wins": 37,
+      "losses": 27,
+      "p_clustered": 0.15908167055342115
+     },
+     {
+      "date": "2025-12-05",
+      "new": "20251205_sonar-foundation-agent_claude-opus-4-5",
+      "old": "20250928_trae_doubao_seed_code",
+      "new_score": 0.792,
+      "old_score": 0.788,
+      "gap": 0.004,
+      "low": -0.02234471284698279,
+      "high": 0.03034471284698279,
+      "p": 0.4503266231260167,
+      "verdict": "unresolved",
+      "wins": 33,
+      "losses": 31,
+      "p_clustered": 0.4269366194661649
+     }
+    ],
+    "separated": 7,
+    "separated_two_sided": 6,
+    "separated_holm": 2,
+    "practically_equal": 0,
+    "confirmed_steps": 12,
+    "confirmed_chain": [
+     {
+      "name": "20231010_rag_claude2",
+      "date": "2023-10-10",
+      "score": 0.044
+     },
+     {
+      "name": "20240402_sweagent_gpt4",
+      "date": "2024-04-02",
+      "score": 0.224
+     },
+     {
+      "name": "20240612_MASAI_gpt4o",
+      "date": "2024-06-12",
+      "score": 0.326
+     },
+     {
+      "name": "20240617_factory_code_droid",
+      "date": "2024-06-17",
+      "score": 0.37
+     },
+     {
+      "name": "20240824_gru",
+      "date": "2024-08-24",
+      "score": 0.452
+     },
+     {
+      "name": "20241022_tools_claude-3-5-sonnet-updated",
+      "date": "2024-10-22",
+      "score": 0.49
+     },
+     {
+      "name": "20241029_OpenHands-CodeAct-2.1-sonnet-20241022",
+      "date": "2024-10-29",
+      "score": 0.53
+     },
+     {
+      "name": "20241208_gru",
+      "date": "2024-12-08",
+      "score": 0.57
+     },
+     {
+      "name": "20241221_codestory_midwit_claude-3-5-sonnet_swe-search",
+      "date": "2024-12-21",
+      "score": 0.622
+     },
+     {
+      "name": "20250316_augment_agent_v0",
+      "date": "2025-03-16",
+      "score": 0.654
+     },
+     {
+      "name": "20250430_zencoder_ai",
+      "date": "2025-04-30",
+      "score": 0.7
+     },
+     {
+      "name": "20250603_Refact_Agent_claude-4-sonnet",
+      "date": "2025-06-03",
+      "score": 0.744
+     },
+     {
+      "name": "20250928_trae_doubao_seed_code",
+      "date": "2025-09-28",
+      "score": 0.788
+     }
+    ],
+    "every_submission": {
+     "records": 36,
+     "separated": 10
+    },
+    "since_launch": {
+     "date": "2024-08-13",
+     "records": 24,
+     "separated": 4
+    },
+    "separated_clustered": 8,
+    "separated_without_cluster": {
+     "astropy__astropy": 5,
+     "django__django": 6,
+     "matplotlib__matplotlib": 7,
+     "mwaskom__seaborn": 7,
+     "pallets__flask": 7,
+     "psf__requests": 8,
+     "pydata__xarray": 5,
+     "pylint-dev__pylint": 7,
+     "pytest-dev__pytest": 7,
+     "scikit-learn__scikit-learn": 8,
+     "sphinx-doc__sphinx": 5,
+     "sympy__sympy": 7
+    }
+   },
+   "rerun_noise": null
+  },
+  "terminal-bench": {
+   "title": "Terminal-Bench 2.0",
+   "licence": "Apache-2.0",
+   "commit": "572b2614be2c0cb2527e14f5b1e4026f1072e6c1",
+   "systems": 69,
+   "items": 89,
+   "clusters": null,
+   "excluded": 6,
+   "ranking": {
+    "method": "exact tests with Holm",
+    "simultaneous_error": 0.18,
+    "systems": [
+     {
+      "name": "vix__claude-opus-4-7",
+      "score": 0.898876404494382,
+      "rank": 1,
+      "best": 1,
+      "worst": 20,
+      "tier": 1
+     },
+     {
+      "name": "JJAgent__Multiple",
+      "score": 0.8707865168539326,
+      "rank": 2,
+      "best": 1,
+      "worst": 19,
+      "tier": 1
+     },
+     {
+      "name": "LemonHarness_GPT-5.3-CodeX",
+      "score": 0.8449438202247191,
+      "rank": 3,
+      "best": 1,
+      "worst": 34,
+      "tier": 1
+     },
+     {
+      "name": "NexAU-AHE__gpt-5.5",
+      "score": 0.8449438202247189,
+      "rank": 4,
+      "best": 1,
+      "worst": 32,
+      "tier": 1
+     },
+     {
+      "name": "Capy__GPT-5.5",
+      "score": 0.8314606741573034,
+      "rank": 5,
+      "best": 1,
+      "worst": 33,
+      "tier": 1
+     },
+     {
+      "name": "OB-1_GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6",
+      "score": 0.8247191011235956,
+      "rank": 6,
+      "best": 1,
+      "worst": 33,
+      "tier": 1
+     },
+     {
+      "name": "Polaris__Claude-Opus-4.7-GPT-5.5-Gemini-3.1-Pro",
+      "score": 0.8202247191011236,
+      "rank": 7,
+      "best": 1,
+      "worst": 35,
+      "tier": 1
+     },
+     {
+      "name": "pilot-real__claude-opus-4-6",
+      "score": 0.8202247191011236,
+      "rank": 8,
+      "best": 1,
+      "worst": 47,
+      "tier": 1
+     },
+     {
+      "name": "Forge__GPT-5.4",
+      "score": 0.8179775280898877,
+      "rank": 9,
+      "best": 1,
+      "worst": 39,
+      "tier": 1
+     },
+     {
+      "name": "Forge__Opus-4.6",
+      "score": 0.8179775280898877,
+      "rank": 10,
+      "best": 1,
+      "worst": 40,
+      "tier": 1
+     },
+     {
+      "name": "CodeBrain-1.5__GPT-5.3-Codex",
+      "score": 0.8134831460674157,
+      "rank": 11,
+      "best": 1,
+      "worst": 40,
+      "tier": 1
+     },
+     {
+      "name": "Judy__Gemini-3.1-Pro-Preview",
+      "score": 0.802247191011236,
+      "rank": 12,
+      "best": 1,
+      "worst": 37,
+      "tier": 1
+     },
+     {
+      "name": "WOZCODE__Claude-Opus-4-7",
+      "score": 0.802247191011236,
+      "rank": 13,
+      "best": 1,
+      "worst": 36,
+      "tier": 1
+     },
+     {
+      "name": "Forge__Gemini-3.1-Pro-Preview",
+      "score": 0.7842696629213485,
+      "rank": 14,
+      "best": 1,
+      "worst": 47,
+      "tier": 1
+     },
+     {
+      "name": "OpenSage__GPT-5.3-Codex",
+      "score": 0.7842696629213485,
+      "rank": 15,
+      "best": 1,
+      "worst": 39,
+      "tier": 1
+     },
+     {
+      "name": "LemonCode__GPT-5.3-Codex",
+      "score": 0.7842696629213483,
+      "rank": 16,
+      "best": 1,
+      "worst": 45,
+      "tier": 1
+     },
+     {
+      "name": "Droid__GPT-5.3-Codex",
+      "score": 0.7730337078651686,
+      "rank": 17,
+      "best": 1,
+      "worst": 45,
+      "tier": 1
+     },
+     {
+      "name": "Meta-Harness__Claude-Opus-4.6",
+      "score": 0.7640449438202247,
+      "rank": 18,
+      "best": 1,
+      "worst": 47,
+      "tier": 1
+     },
+     {
+      "name": "Codelia__GPT-5.3-Codex",
+      "score": 0.7573033707865169,
+      "rank": 19,
+      "best": 1,
+      "worst": 46,
+      "tier": 1
+     },
+     {
+      "name": "Capy__Claude-Opus-4.6",
+      "score": 0.7528089887640449,
+      "rank": 20,
+      "best": 2,
+      "worst": 46,
+      "tier": 1
+     },
+     {
+      "name": "Terminus-KIRA__Gemini-3.1-Pro-Preview",
+      "score": 0.748314606741573,
+      "rank": 21,
+      "best": 3,
+      "worst": 47,
+      "tier": 2
+     },
+     {
+      "name": "Mux__GPT-5.3-Codex",
+      "score": 0.7460674157303372,
+      "rank": 22,
+      "best": 3,
+      "worst": 46,
+      "tier": 2
+     },
+     {
+      "name": "Simple-Codex__GPT-5.3-Codex",
+      "score": 0.746067415730337,
+      "rank": 23,
+      "best": 3,
+      "worst": 47,
+      "tier": 2
+     },
+     {
+      "name": "Terminus-KIRA__Claude-Opus-4.6",
+      "score": 0.7438202247191011,
+      "rank": 24,
+      "best": 3,
+      "worst": 47,
+      "tier": 2
+     },
+     {
+      "name": "Ante__Gemini-3.1-Pro-Preview",
+      "score": 0.7370786516853932,
+      "rank": 25,
+      "best": 3,
+      "worst": 47,
+      "tier": 2
+     },
+     {
+      "name": "OB-1_GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6",
+      "score": 0.7235955056179776,
+      "rank": 26,
+      "best": 3,
+      "worst": 48,
+      "tier": 2
+     },
+     {
+      "name": "Judy__Claude-Opus-4.6",
+      "score": 0.7191011235955056,
+      "rank": 27,
+      "best": 3,
+      "worst": 49,
+      "tier": 2
+     },
+     {
+      "name": "MAYA__Claude-4.6-opus",
+      "score": 0.7191011235955056,
+      "rank": 28,
+      "best": 3,
+      "worst": 50,
+      "tier": 2
+     },
+     {
+      "name": "spoox-o-m__GPT-5.3-Codex",
+      "score": 0.7146067415730336,
+      "rank": 29,
+      "best": 3,
+      "worst": 49,
+      "tier": 2
+     },
+     {
+      "name": "Junie_CLI__Gemini-3-Flash-Preview-Gemini-3.1-Pro-Preview-Claude-Opus-4.6-GPT-5.3-Codex",
+      "score": 0.7101123595505618,
+      "rank": 30,
+      "best": 4,
+      "worst": 49,
+      "tier": 2
+     },
+     {
+      "name": "CodeBrain-1__GPT-5.3-Codex",
+      "score": 0.7033707865168539,
+      "rank": 31,
+      "best": 4,
+      "worst": 48,
+      "tier": 2
+     },
+     {
+      "name": "Droid__Claude-Opus-4.6",
+      "score": 0.698876404494382,
+      "rank": 32,
+      "best": 3,
+      "worst": 51,
+      "tier": 2
+     },
+     {
+      "name": "WozCode__Claude-Opus-4.6",
+      "score": 0.6808988764044944,
+      "rank": 33,
+      "best": 3,
+      "worst": 52,
+      "tier": 2
+     },
+     {
+      "name": "Mux__Claude-Opus-4.6",
+      "score": 0.6651685393258426,
+      "rank": 34,
+      "best": 5,
+      "worst": 52,
+      "tier": 2
+     },
+     {
+      "name": "clnkr__GPT-5.5",
+      "score": 0.6606741573033708,
+      "rank": 35,
+      "best": 8,
+      "worst": 52,
+      "tier": 2
+     },
+     {
+      "name": "Deep-Agents__GPT-5.2-Codex",
+      "score": 0.6584269662921349,
+      "rank": 36,
+      "best": 10,
+      "worst": 52,
+      "tier": 2
+     },
+     {
+      "name": "OpenSage__Gemini-3-Pro-Preview",
+      "score": 0.651685393258427,
+      "rank": 37,
+      "best": 7,
+      "worst": 52,
+      "tier": 2
+     },
+     {
+      "name": "Terminus2__GPT-5.3-Codex",
+      "score": 0.6471910112359551,
+      "rank": 38,
+      "best": 11,
+      "worst": 52,
+      "tier": 2
+     },
+     {
+      "name": "Ante__Gemini-3-Pro-Preview",
+      "score": 0.647191011235955,
+      "rank": 39,
+      "best": 13,
+      "worst": 52,
+      "tier": 2
+     },
+     {
+      "name": "Terminus2__Claude-Opus-4.6",
+      "score": 0.6292134831460673,
+      "rank": 40,
+      "best": 12,
+      "worst": 53,
+      "tier": 2
+     },
+     {
+      "name": "CodeBrain-1__Gemini-3-Pro-Preview",
+      "score": 0.6224719101123596,
+      "rank": 41,
+      "best": 14,
+      "worst": 53,
+      "tier": 2
+     },
+     {
+      "name": "Crux__Claude-Opus-4.6",
+      "score": 0.6112359550561799,
+      "rank": 42,
+      "best": 15,
+      "worst": 55,
+      "tier": 2
+     },
+     {
+      "name": "hookele__gpt5.1-codex-mini",
+      "score": 0.6112359550561799,
+      "rank": 43,
+      "best": 13,
+      "worst": 54,
+      "tier": 2
+     },
+     {
+      "name": "Mux__GPT-5.2",
+      "score": 0.6067415730337079,
+      "rank": 44,
+      "best": 10,
+      "worst": 60,
+      "tier": 2
+     },
+     {
+      "name": "copilot-cli__claude-opus-4.6",
+      "score": 0.6044943820224719,
+      "rank": 45,
+      "best": 16,
+      "worst": 55,
+      "tier": 2
+     },
+     {
+      "name": "Gemini_CLI__Gemini-3.1-Pro-Preview",
+      "score": 0.597752808988764,
+      "rank": 46,
+      "best": 18,
+      "worst": 59,
+      "tier": 2
+     },
+     {
+      "name": "IndusAGICodingAgent__gpt-5.3-codex",
+      "score": 0.5865168539325843,
+      "rank": 47,
+      "best": 27,
+      "worst": 60,
+      "tier": 3
+     },
+     {
+      "name": "Mux__Claude-Opus-4.5",
+      "score": 0.5842696629213483,
+      "rank": 48,
+      "best": 14,
+      "worst": 60,
+      "tier": 3
+     },
+     {
+      "name": "Simplai-Agent__Claude-Sonnet-4.6",
+      "score": 0.5213483146067416,
+      "rank": 49,
+      "best": 33,
+      "worst": 61,
+      "tier": 3
+     },
+     {
+      "name": "Terminus2__GLM-5",
+      "score": 0.5191011235955056,
+      "rank": 50,
+      "best": 32,
+      "worst": 60,
+      "tier": 3
+     },
+     {
+      "name": "OpenCode__Claude-Opus-4.5",
+      "score": 0.5168539325842697,
+      "rank": 51,
+      "best": 27,
+      "worst": 63,
+      "tier": 3
+     },
+     {
+      "name": "Gemini_CLI__Gemini-3-Flash-Preview",
+      "score": 0.47415730337078654,
+      "rank": 52,
+      "best": 40,
+      "worst": 64,
+      "tier": 3
+     },
+     {
+      "name": "just-another-coding-agent__GLM-5",
+      "score": 0.47415730337078654,
+      "rank": 53,
+      "best": 42,
+      "worst": 63,
+      "tier": 3
+     },
+     {
+      "name": "MAYA__Claude-4.5-sonnet",
+      "score": 0.42696629213483145,
+      "rank": 54,
+      "best": 31,
+      "worst": 67,
+      "tier": 3
+     },
+     {
+      "name": "harness-agent__minimax-m2-7-highspeed",
+      "score": 0.42471910112359557,
+      "rank": 55,
+      "best": 45,
+      "worst": 64,
+      "tier": 3
+     },
+     {
+      "name": "Terminus2__Kimi-k2.5",
+      "score": 0.42471910112359545,
+      "rank": 56,
+      "best": 45,
+      "worst": 63,
+      "tier": 3
+     },
+     {
+      "name": "Terminus2__Minimax-m2.5",
+      "score": 0.42247191011235957,
+      "rank": 57,
+      "best": 44,
+      "worst": 64,
+      "tier": 3
+     },
+     {
+      "name": "cchuter__minimax-m2.5",
+      "score": 0.42247191011235957,
+      "rank": 58,
+      "best": 45,
+      "worst": 64,
+      "tier": 3
+     },
+     {
+      "name": "grok-cli__grok-4.20-0309-reasoning",
+      "score": 0.4146067415730337,
+      "rank": 59,
+      "best": 44,
+      "worst": 65,
+      "tier": 3
+     },
+     {
+      "name": "Terminus2__DeepSeek-V3.2",
+      "score": 0.39550561797752815,
+      "rank": 60,
+      "best": 46,
+      "worst": 64,
+      "tier": 3
+     },
+     {
+      "name": "IndusAGICodingAgent__MiniMax-M2.7",
+      "score": 0.3438202247191011,
+      "rank": 61,
+      "best": 51,
+      "worst": 67,
+      "tier": 4
+     },
+     {
+      "name": "ClaudeCode__GLM-4.7",
+      "score": 0.3325842696629214,
+      "rank": 62,
+      "best": 50,
+      "worst": 67,
+      "tier": 4
+     },
+     {
+      "name": "Terminus2__GLM-4.7",
+      "score": 0.33033707865168543,
+      "rank": 63,
+      "best": 51,
+      "worst": 67,
+      "tier": 4
+     },
+     {
+      "name": "dakou__qwen3-coder-480b",
+      "score": 0.2719101123595506,
+      "rank": 64,
+      "best": 54,
+      "worst": 68,
+      "tier": 4
+     },
+     {
+      "name": "little-coder__qwen3.6-35b-a3b",
+      "score": 0.23820224719101127,
+      "rank": 65,
+      "best": 59,
+      "worst": 68,
+      "tier": 4
+     },
+     {
+      "name": "spoox-o-m__GPT-5-Nano",
+      "score": 0.21797752808988763,
+      "rank": 66,
+      "best": 60,
+      "worst": 68,
+      "tier": 4
+     },
+     {
+      "name": "BashAgent__TermiGen-32B",
+      "score": 0.19325842696629217,
+      "rank": 67,
+      "best": 60,
+      "worst": 69,
+      "tier": 4
+     },
+     {
+      "name": "terminus-2__AfterQuery-GPT-OSS-20B",
+      "score": 0.16853932584269665,
+      "rank": 68,
+      "best": 64,
+      "worst": 69,
+      "tier": 5
+     },
+     {
+      "name": "little-coder__qwen3.5-9b",
+      "score": 0.09213483146067415,
+      "rank": 69,
+      "best": 67,
+      "worst": 69,
+      "tier": 5
+     }
+    ],
+    "tiers": 5,
+    "could_be_first": 19,
+    "median_width": 40.0,
+    "neighbours": 68,
+    "neighbours_separated": 0,
+    "pairs_separated": 0.5012787723785166,
+    "detectable_gap": 0.08879173282368143,
+    "alternatives": {
+     "max-T bootstrap": {
+      "could_be_first": 18,
+      "median_width": 36.0,
+      "tiers": 6,
+      "neighbours_separated": 0
+     },
+     "exact tests with Holm": {
+      "could_be_first": 19,
+      "median_width": 40.0,
+      "tiers": 5,
+      "neighbours_separated": 0
+     }
+    }
+   },
+   "records": {
+    "events": [
+     {
+      "date": "2026-01-01",
+      "new": "Ante__Gemini-3-Pro-Preview",
+      "old": "MAYA__Claude-4.5-sonnet",
+      "new_score": 0.647191011235955,
+      "old_score": 0.42696629213483145,
+      "gap": 0.22022471910112357,
+      "low": 0.118273028168728,
+      "high": 0.32217641003351916,
+      "p": 0.00037769821697924283,
+      "verdict": "separated",
+      "wins": 41,
+      "losses": 16
+     },
+     {
+      "date": "2026-01-30",
+      "new": "Droid__Claude-Opus-4.6",
+      "old": "Ante__Gemini-3-Pro-Preview",
+      "new_score": 0.698876404494382,
+      "old_score": 0.647191011235955,
+      "gap": 0.05168539325842697,
+      "low": -0.013245215135586838,
+      "high": 0.11661600165244078,
+      "p": 0.10737473879419213,
+      "verdict": "unresolved",
+      "wins": 26,
+      "losses": 21
+     },
+     {
+      "date": "2026-02-05",
+      "new": "Simple-Codex__GPT-5.3-Codex",
+      "old": "Droid__Claude-Opus-4.6",
+      "new_score": 0.746067415730337,
+      "old_score": 0.698876404494382,
+      "gap": 0.04719101123595506,
+      "low": -0.008701929122609586,
+      "high": 0.1030839515945197,
+      "p": 0.09539790655253455,
+      "verdict": "unresolved",
+      "wins": 22,
+      "losses": 14
+     },
+     {
+      "date": "2026-02-20",
+      "new": "Terminus-KIRA__Gemini-3.1-Pro-Preview",
+      "old": "Simple-Codex__GPT-5.3-Codex",
+      "new_score": 0.748314606741573,
+      "old_score": 0.746067415730337,
+      "gap": 0.0022471910112359553,
+      "low": -0.043129865116309916,
+      "high": 0.04762424713878182,
+      "p": 0.5,
+      "verdict": "unresolved",
+      "wins": 19,
+      "losses": 21
+     },
+     {
+      "date": "2026-02-22",
+      "new": "Droid__GPT-5.3-Codex",
+      "old": "Terminus-KIRA__Gemini-3.1-Pro-Preview",
+      "new_score": 0.7730337078651686,
+      "old_score": 0.748314606741573,
+      "gap": 0.024719101123595502,
+      "low": -0.02105998197548256,
+      "high": 0.07049818422267357,
+      "p": 0.21322778903413564,
+      "verdict": "unresolved",
+      "wins": 22,
+      "losses": 11
+     },
+     {
+      "date": "2026-02-26",
+      "new": "Forge__Gemini-3.1-Pro-Preview",
+      "old": "Droid__GPT-5.3-Codex",
+      "new_score": 0.7842696629213485,
+      "old_score": 0.7730337078651686,
+      "gap": 0.011235955056179773,
+      "low": -0.05258505901175668,
+      "high": 0.07505696912411623,
+      "p": 0.40913112039561383,
+      "verdict": "unresolved",
+      "wins": 18,
+      "losses": 17
+     },
+     {
+      "date": "2026-03-07",
+      "new": "Forge__GPT-5.4",
+      "old": "Forge__Gemini-3.1-Pro-Preview",
+      "new_score": 0.8179775280898877,
+      "old_score": 0.7842696629213485,
+      "gap": 0.033707865168539325,
+      "low": -0.010353130055256149,
+      "high": 0.0777688603923348,
+      "p": 0.12409999966621399,
+      "verdict": "unresolved",
+      "wins": 13,
+      "losses": 12
+     },
+     {
+      "date": "2026-03-10",
+      "new": "OB-1_GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6",
+      "old": "Forge__GPT-5.4",
+      "new_score": 0.8247191011235956,
+      "old_score": 0.8179775280898877,
+      "gap": 0.006741573033707866,
+      "low": -0.045950867304126564,
+      "high": 0.05943401337154229,
+      "p": 0.4450783431529999,
+      "verdict": "unresolved",
+      "wins": 14,
+      "losses": 12
+     },
+     {
+      "date": "2026-04-28",
+      "new": "Capy__GPT-5.5",
+      "old": "OB-1_GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6",
+      "new_score": 0.8314606741573034,
+      "old_score": 0.8247191011235956,
+      "gap": 0.006741573033707872,
+      "low": -0.041857631658796954,
+      "high": 0.055340777726212695,
+      "p": 0.44052767753601074,
+      "verdict": "unresolved",
+      "wins": 13,
+      "losses": 14
+     },
+     {
+      "date": "2026-04-29",
+      "new": "LemonHarness_GPT-5.3-CodeX",
+      "old": "Capy__GPT-5.5",
+      "new_score": 0.8449438202247191,
+      "old_score": 0.8314606741573034,
+      "gap": 0.013483146067415732,
+      "low": -0.03493038151698905,
+      "high": 0.06189667365182052,
+      "p": 0.352277807014616,
+      "verdict": "unresolved",
+      "wins": 18,
+      "losses": 21
+     },
+     {
+      "date": "2026-05-01",
+      "new": "vix__claude-opus-4-7",
+      "old": "LemonHarness_GPT-5.3-CodeX",
+      "new_score": 0.898876404494382,
+      "old_score": 0.8449438202247191,
+      "gap": 0.05393258426966292,
+      "low": 0.0019492493783156983,
+      "high": 0.10591591916101015,
+      "p": 0.053042008362353954,
+      "verdict": "unresolved",
+      "wins": 29,
+      "losses": 12
+     }
+    ],
+    "separated": 1,
+    "separated_two_sided": 1,
+    "separated_holm": 1,
+    "practically_equal": 0,
+    "confirmed_steps": 4,
+    "confirmed_chain": [
+     {
+      "name": "MAYA__Claude-4.5-sonnet",
+      "date": "2025-12-09",
+      "score": 0.42696629213483145
+     },
+     {
+      "name": "Ante__Gemini-3-Pro-Preview",
+      "date": "2026-01-01",
+      "score": 0.647191011235955
+     },
+     {
+      "name": "Simple-Codex__GPT-5.3-Codex",
+      "date": "2026-02-05",
+      "score": 0.746067415730337
+     },
+     {
+      "name": "Forge__GPT-5.4",
+      "date": "2026-03-07",
+      "score": 0.8179775280898877
+     },
+     {
+      "name": "vix__claude-opus-4-7",
+      "date": "2026-05-01",
+      "score": 0.898876404494382
+     }
+    ],
+    "every_submission": {
+     "records": 11,
+     "separated": 1
+    }
+   },
+   "rerun_noise": {
+    "systems": 66,
+    "median_rerun_sd": 0.012860044687678335,
+    "median_total_sd": 0.03961073615850255,
+    "median_rerun_share": 0.10351227756825715
+   }
+  }
+ }
+}

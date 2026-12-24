@@ -35,8 +35,9 @@ scorers.py      output -> score in [0, 1]
 store.py        SQLite cache of outcomes
 config.py       YAML -> validated objects
 evaluator.py    target + scorers + cache + trials -> Evaluate
-report.py       JSON, Markdown, HTML
-cli.py          evalbrake run / compare
+report.py       JSON, Markdown
+cli.py          evalbrake run / replay
+_imports.py     loads user code named in a config (module:function)
 ```
 
 ## Non-goals

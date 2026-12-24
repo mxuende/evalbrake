@@ -86,8 +86,8 @@ This confirms a published result ([arXiv:2609.17394](https://arxiv.org/abs/2609.
 ## Reproduce
 
 ```
-uv run python studies/fetch_swebench.py   # pinned upstream commit, not redistributed here
-uv run python studies/run_study.py
-uv run python studies/write_up.py
-uv run python studies/verify.py           # separate implementation, different seed
+uv run python studies/reproduce.py
 ```
+
+It downloads the results from a pinned commit (they are not redistributed here), replays, writes this page, and then recomputes
+the key numbers with a separate implementation and another seed.
