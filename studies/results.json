@@ -1,0 +1,390 @@
+{
+ "seed": 20261224,
+ "replays": 20000,
+ "slow_cases_fail": {
+  "models": 39,
+  "negative": 39,
+  "median_correlation": -0.2760126642105084,
+  "fastest_quarter_pass_rate": 0.7251282051282052,
+  "slowest_quarter_pass_rate": 0.41128205128205114
+ },
+ "error_rates": [
+  {
+   "error": "wrong_fail",
+   "workers": 8,
+   "method": "evalbrake",
+   "rate": 0.01925,
+   "low": 0.017390866525376508,
+   "high": 0.021250673227057364
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 8,
+   "method": "evalbrake, completion order",
+   "rate": 0.01785,
+   "low": 0.01606032518417505,
+   "high": 0.019781717037318295
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 8,
+   "method": "p-value peeking",
+   "rate": 0.19715,
+   "low": 0.1916555500165622,
+   "high": 0.20273262389164198
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 8,
+   "method": "p-value peeking, completion order",
+   "rate": 0.18605,
+   "low": 0.1806777216605932,
+   "high": 0.1915136961411118
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 32,
+   "method": "evalbrake",
+   "rate": 0.01865,
+   "low": 0.016820296566343505,
+   "high": 0.02062145722030916
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 32,
+   "method": "evalbrake, completion order",
+   "rate": 0.0165,
+   "low": 0.014780076746154877,
+   "high": 0.018362461202082243
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 32,
+   "method": "p-value peeking",
+   "rate": 0.19805,
+   "low": 0.19254594732352368,
+   "high": 0.2036419636549571
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 32,
+   "method": "p-value peeking, completion order",
+   "rate": 0.1667,
+   "low": 0.16155834954914922,
+   "high": 0.17193872873509178
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 128,
+   "method": "evalbrake",
+   "rate": 0.0194,
+   "low": 0.0175335850668674,
+   "high": 0.02140790146358326
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 128,
+   "method": "evalbrake, completion order",
+   "rate": 0.0518,
+   "low": 0.04876885427356622,
+   "high": 0.05496225407391537
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 128,
+   "method": "p-value peeking",
+   "rate": 0.1943,
+   "low": 0.18883625365867585,
+   "high": 0.199852752944922
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 128,
+   "method": "p-value peeking, completion order",
+   "rate": 0.16445,
+   "low": 0.1593367307345674,
+   "high": 0.16966100628177688
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 500,
+   "method": "evalbrake",
+   "rate": 0.0195,
+   "low": 0.017628747297411748,
+   "high": 0.021512703813099155
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 500,
+   "method": "evalbrake, completion order",
+   "rate": 0.114,
+   "low": 0.10962677642600117,
+   "high": 0.11848577468721912
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 500,
+   "method": "p-value peeking",
+   "rate": 0.19705,
+   "low": 0.1915566197291851,
+   "high": 0.202631583394215
+  },
+  {
+   "error": "wrong_fail",
+   "workers": 500,
+   "method": "p-value peeking, completion order",
+   "rate": 0.21835,
+   "low": 0.21264072337583187,
+   "high": 0.22414126016175398
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 8,
+   "method": "evalbrake",
+   "rate": 0.0175,
+   "low": 0.015728134689527357,
+   "high": 0.01941403491046149
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 8,
+   "method": "evalbrake, completion order",
+   "rate": 0.01915,
+   "low": 0.01729573751478044,
+   "high": 0.021145837781283573
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 8,
+   "method": "p-value peeking",
+   "rate": 0.23685,
+   "low": 0.2309714171243082,
+   "high": 0.24280516895594115
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 8,
+   "method": "p-value peeking, completion order",
+   "rate": 0.26035,
+   "low": 0.2542784798096518,
+   "high": 0.2664912548132508
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 32,
+   "method": "evalbrake",
+   "rate": 0.01795,
+   "low": 0.01615527059263224,
+   "high": 0.019886735372133413
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 32,
+   "method": "evalbrake, completion order",
+   "rate": 0.03065,
+   "low": 0.02830457988000174,
+   "high": 0.03313313010348815
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 32,
+   "method": "p-value peeking",
+   "rate": 0.236,
+   "low": 0.23012884782780016,
+   "high": 0.24194798616465152
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 32,
+   "method": "p-value peeking, completion order",
+   "rate": 0.31395,
+   "low": 0.30752049155783107,
+   "high": 0.3204336303295785
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 128,
+   "method": "evalbrake",
+   "rate": 0.0167,
+   "low": 0.014969558782665371,
+   "high": 0.018572904943681294
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 128,
+   "method": "evalbrake, completion order",
+   "rate": 0.1044,
+   "low": 0.10019492263429193,
+   "high": 0.10872046139408793
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 128,
+   "method": "p-value peeking",
+   "rate": 0.23815,
+   "low": 0.23226011548323103,
+   "high": 0.24411609145084376
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 128,
+   "method": "p-value peeking, completion order",
+   "rate": 0.4337,
+   "low": 0.4268167265452255,
+   "high": 0.44060255384141267
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 500,
+   "method": "evalbrake",
+   "rate": 0.0155,
+   "low": 0.013833697844259444,
+   "high": 0.01730921579185526
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 500,
+   "method": "evalbrake, completion order",
+   "rate": 0.27605,
+   "low": 0.26986233812403587,
+   "high": 0.2823028215605597
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 500,
+   "method": "p-value peeking",
+   "rate": 0.2367,
+   "low": 0.2308227260545477,
+   "high": 0.24265390377439763
+  },
+  {
+   "error": "wrong_pass",
+   "workers": 500,
+   "method": "p-value peeking, completion order",
+   "rate": 0.5598,
+   "low": 0.5528869415695942,
+   "high": 0.5666956684163492
+  }
+ ],
+ "savings": {
+  "buckets": [
+   {
+    "from": -1.0,
+    "to": -0.1,
+    "pairs": 429,
+    "median_cases": 0.076,
+    "mean_cases": 0.11863752913752915,
+    "mean_spend": 0.14877193193157331,
+    "agreement": 1.0,
+    "population_undecided": 0.0,
+    "population_mean_cases": 0.1385797202797203
+   },
+   {
+    "from": -0.1,
+    "to": -0.05,
+    "pairs": 135,
+    "median_cases": 0.476,
+    "mean_cases": 0.4736022222222222,
+    "mean_spend": 0.5042262276431716,
+    "agreement": 0.9992592592592593,
+    "population_undecided": 0.38907407407407407,
+    "population_mean_cases": 0.7041662962962962
+   },
+   {
+    "from": -0.05,
+    "to": -0.02,
+    "pairs": 100,
+    "median_cases": 0.946,
+    "mean_cases": 0.8590325,
+    "mean_spend": 0.880754749494613,
+    "agreement": 0.9945,
+    "population_undecided": 0.96575,
+    "population_mean_cases": 0.9739235
+   },
+   {
+    "from": -0.02,
+    "to": 0.0,
+    "pairs": 73,
+    "median_cases": 0.994,
+    "mean_cases": 0.943991095890411,
+    "mean_spend": 0.95548011593417,
+    "agreement": 0.9897260273972602,
+    "population_undecided": 0.9828767123287672,
+    "population_mean_cases": 0.9851698630136986
+   },
+   {
+    "from": 0.0,
+    "to": 0.02,
+    "pairs": 77,
+    "median_cases": 0.784,
+    "mean_cases": 0.7114441558441559,
+    "mean_spend": 0.7405390831325591,
+    "agreement": 0.9980519480519481,
+    "population_undecided": 0.9162337662337663,
+    "population_mean_cases": 0.942235064935065
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "pairs": 93,
+    "median_cases": 0.452,
+    "mean_cases": 0.4490177419354839,
+    "mean_spend": 0.4786231845202462,
+    "agreement": 0.9991935483870967,
+    "population_undecided": 0.3077956989247312,
+    "population_mean_cases": 0.6870521505376344
+   },
+   {
+    "from": 0.05,
+    "to": 0.1,
+    "pairs": 144,
+    "median_cases": 0.228,
+    "mean_cases": 0.24958472222222222,
+    "mean_spend": 0.2797182943030122,
+    "agreement": 1.0,
+    "population_undecided": 0.0,
+    "population_mean_cases": 0.3198576388888889
+   },
+   {
+    "from": 0.1,
+    "to": 1.0,
+    "pairs": 431,
+    "median_cases": 0.056,
+    "mean_cases": 0.08197587006960558,
+    "mean_spend": 0.11198009033758742,
+    "agreement": 0.9999419953596288,
+    "population_undecided": 0.0,
+    "population_mean_cases": 0.09021589327146172
+   }
+  ],
+  "all": {
+   "pairs": 1482,
+   "median_cases": 0.146,
+   "mean_cases": 0.29518087044534413,
+   "mean_spend": 0.32374867869085877,
+   "agreement": 0.9988866396761134,
+   "population_undecided": 0.2159412955465587,
+   "population_mean_cases": 0.3678902834008097
+  },
+  "close": {
+   "pairs": 354,
+   "median_cases": 0.826,
+   "mean_cases": 0.7206108757062146,
+   "mean_spend": 0.7441880346410326,
+   "agreement": 0.9956920903954802,
+   "population_undecided": 0.7556497175141242,
+   "population_mean_cases": 0.8784693502824859
+  },
+  "full_bill_usd": 270973.7496999999,
+  "stopped_bill_usd": 91674.41557175
+ },
+ "leaderboard": {
+  "entries": 173,
+  "leader": "20251205_sonar-foundation-agent_claude-opus-4-5",
+  "adjacent_top50_pairs": 49,
+  "adjacent_top50_significant": 0,
+  "tied_with_leader": 8,
+  "lowest_tied_rank": 9,
+  "lowest_tied_gap": 0.028000000000000025
+ }
+}

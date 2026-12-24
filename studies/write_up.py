@@ -1,0 +1,232 @@
+"""Turn results.json into docs/study.md and its figures, so prose cannot drift from data.
+
+uv run python studies/write_up.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("svg")
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).parents[1]
+R = json.loads((ROOT / "studies" / "results.json").read_text(encoding="utf-8"))
+FIGURES = ROOT / "docs" / "img"
+
+SURFACE, INK, MUTED, GRID = "#ffffff", "#1c1f24", "#5d6570", "#e4e7eb"
+BLUE, ORANGE = "#257de0", "#f47230"
+METHODS = {
+    "p-value peeking, completion order": (ORANGE, "--"),
+    "evalbrake, completion order": (BLUE, "--"),
+    "p-value peeking": (ORANGE, "-"),
+    "evalbrake": (BLUE, "-"),
+}
+plt.rcParams.update(
+    {
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Segoe UI", "Helvetica", "Arial", "DejaVu Sans"],
+        "font.size": 11,
+        "svg.fonttype": "path",
+        "svg.hashsalt": "evalbrake",
+        "figure.facecolor": SURFACE,
+        "axes.facecolor": SURFACE,
+        "text.color": INK,
+        "axes.labelcolor": MUTED,
+        "xtick.color": MUTED,
+        "ytick.color": MUTED,
+        "axes.edgecolor": GRID,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.spines.left": False,
+        "ytick.left": False,
+    }
+)
+
+
+def errors(error: str, method: str) -> list[dict]:
+    return [e for e in R["error_rates"] if e["error"] == error and e["method"] == method]
+
+
+def pct(x: float, digits: int = 0) -> str:
+    return f"{100 * x:.{digits}f}%"
+
+
+def save(fig: plt.Figure, name: str) -> None:
+    fig.savefig(FIGURES / name, bbox_inches="tight", metadata={"Date": None})
+    plt.close(fig)
+
+
+def figure_errors() -> None:
+    fig, ax = plt.subplots(figsize=(8.2, 4.1))
+    ticks = [e["workers"] for e in errors("wrong_pass", "evalbrake")]
+    ax.axhline(5, color=MUTED, lw=1)
+    ax.text(0, 5.8, "5% promised", color=MUTED, fontsize=10)
+    for method, (color, style) in METHODS.items():
+        y = [100 * e["rate"] for e in errors("wrong_pass", method)]
+        ax.plot(range(len(y)), y, style, color=color, lw=2, marker="o", ms=7, mec=SURFACE, mew=1.5)
+        ax.annotate(
+            f"{method}  {y[-1]:.0f}%",
+            (len(y) - 1, y[-1]),
+            xytext=(10, 0),
+            textcoords="offset points",
+            va="center",
+        )
+    ax.set_xticks(range(len(ticks)), [str(t) for t in ticks[:-1]] + ["500 (all at once)"])
+    ax.set_xlabel("Cases evaluated concurrently")
+    ax.set_yticks(range(0, 61, 20), [f"{t}%" for t in range(0, 61, 20)])
+    ax.set_ylim(0, 62)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title("Regressions waved through by early stopping", loc="left", fontweight="semibold")
+    save(fig, "wrong-pass.svg")
+
+
+def bucket_label(b: dict) -> str:
+    lo, hi = round(100 * b["from"]), round(100 * b["to"])
+    if lo == -100:
+        return f"more than {-hi} pts worse"
+    if hi == 100:
+        return f"{lo} pts better or more"
+    side = "worse" if hi <= 0 else "better"
+    small, large = sorted((abs(lo), abs(hi)))
+    return f"{small} to {large} pts {side}"
+
+
+def figure_savings() -> None:
+    buckets = R["savings"]["buckets"]
+    fig, ax = plt.subplots(figsize=(8.2, 3.7))
+    spend = [100 * b["mean_spend"] for b in buckets]
+    rows = range(len(buckets))
+    ax.barh(rows, [100] * len(buckets), color=GRID, height=0.62)
+    ax.barh(rows, spend, color=BLUE, height=0.62)
+    for i, s in enumerate(spend):
+        inside = s > 20
+        ax.text(
+            s - 1.5 if inside else s + 1.5,
+            i,
+            f"{s:.0f}%",
+            va="center",
+            ha="right" if inside else "left",
+            color=SURFACE if inside else INK,
+        )
+    ax.set_yticks(rows, [bucket_label(b) for b in buckets], color=INK)
+    ax.invert_yaxis()
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.set_title(
+        "Share of the full eval bill spent, by true effect", loc="left", fontweight="semibold"
+    )
+    save(fig, "spend.svg")
+
+
+def write_study() -> None:
+    slow, board, save_ = R["slow_cases_fail"], R["leaderboard"], R["savings"]
+    everything, close = save_["all"], save_["close"]
+    worst = max(e["rate"] for e in R["error_rates"] if e["method"] == "evalbrake")
+    error_table = "\n".join(
+        f"| {label} | {method} | "
+        + " | ".join(pct(e["rate"], 1) for e in errors(error, method))
+        + " |"
+        for error, label in (
+            ("wrong_pass", "Regression passed"),
+            ("wrong_fail", "Good change failed"),
+        )
+        for method in reversed(METHODS)
+    )
+    savings_table = "\n".join(
+        f"| {bucket_label(b)} | {b['pairs']} | {pct(b['mean_cases'])} | {pct(b['mean_spend'])} "
+        f"| {pct(b['agreement'], 1)} | {pct(b['population_undecided'])} |"
+        for b in save_["buckets"]
+    )
+    text = f"""<!-- Generated by studies/write_up.py from studies/results.json. Do not edit. -->
+# Replaying the gate on real agents
+
+The per-instance results of the [SWE-bench Verified leaderboard](https://github.com/SWE-bench/experiments)
+are public: which of 500 GitHub issues each submission resolved. {slow["models"]} submissions run
+different models inside the same scaffold (mini-SWE-agent) and also record dollars and API calls
+per issue. Swapping one for another is the "should we change models?" question, with the full
+answer known.
+
+## 1. Slow cases fail
+
+In all {slow["negative"]} of {slow["models"]} models, issues that took more API calls were resolved less often
+(median correlation {slow["median_correlation"]:.2f}). The quickest quarter of issues is resolved
+{pct(slow["fastest_quarter_pass_rate"])} of the time, the slowest quarter {pct(slow["slowest_quarter_pass_rate"])}.
+
+So the first results to come back from a concurrent run are not a random sample.
+
+## 2. How often is an early verdict wrong?
+
+![Wrong PASS rate by method and concurrency](img/wrong-pass.svg)
+
+{R["replays"]:,} replays per cell. Each draws a random pair of models up to 10 points apart, in a random
+order, and sets the margin so that the full-suite verdict hangs on a single case. That is the worst
+case for the gate, not a typical one. "Peeking" is a paired z-test after every case from the 20th on,
+stopping at p < 0.05. API calls stand in for duration.
+
+| Error | Method | 8 workers | 32 | 128 | 500 |
+|---|---|---|---|---|---|
+{error_table}
+
+- The gate promises at most 5% and stays at or below {pct(worst, 1)}. The slack is the price of a
+  guarantee that holds at every sample size.
+- Peeking at p-values is wrong about four to five times as often as its nominal 5%.
+- Completion order does little harm at 8 workers. It breaks the guarantee when the whole suite is
+  launched at once, the usual `asyncio.as_completed` pattern. Committing in shuffled order removes
+  the problem at every concurrency.
+
+## 3. What does it save?
+
+![Share of the bill spent by true effect](img/spend.svg)
+
+Every ordered pair of the {slow["models"]} models ({everything["pairs"]:,} swaps), {40} shuffles each, 2-point margin,
+8 workers. Spend includes calls in flight when the verdict landed, at full price.
+
+| Candidate vs baseline | Swaps | Cases used | Bill spent | Agrees with full run | Undecided at 500 without finite-suite correction |
+|---|---|---|---|---|---|
+{savings_table}
+| **All** | {everything["pairs"]} | {pct(everything["mean_cases"])} | {pct(everything["mean_spend"])} | {pct(everything["agreement"], 1)} | {pct(everything["population_undecided"])} |
+| **Within 5 pts** | {close["pairs"]} | {pct(close["mean_cases"])} | {pct(close["mean_spend"])} | {pct(close["agreement"], 1)} | {pct(close["population_undecided"])} |
+
+- The average flatters: it is dominated by swaps between very different models. For changes within
+  5 points expect to spend about {pct(close["mean_spend"])} of the bill, and nearly all of it when the change sits
+  right at the margin. There is no free lunch there, and the gate does not pretend otherwise.
+- The last column is the same test aimed at unseen cases instead of this suite. Targeting the suite
+  is what makes close calls decidable.
+
+## 4. Neighbouring ranks are not separated
+
+Among the top 50 submissions, {board["adjacent_top50_significant"]} of {board["adjacent_top50_pairs"]} neighbouring pairs differ significantly (exact McNemar,
+p < 0.05, no multiplicity correction). First place cannot be told apart from anyone down to rank
+{board["lowest_tied_rank"]}, a gap of {100 * board["lowest_tied_gap"]:.1f} points on 500 issues.
+This confirms a published result ([arXiv:2609.17394](https://arxiv.org/abs/2609.17394) finds 0 of 29 in the top 30).
+"Not separated" means 500 issues cannot tell, not that the systems are equal.
+
+## Limits
+
+- One recorded run per submission, so run-to-run randomness of an agent is part of the difference.
+- API calls are a proxy for duration. Real latency also depends on the provider.
+- Entries with zero resolved issues or with issues missing upstream are excluded (2 of 175).
+- Submitters chose their own setups. Nothing here ranks models.
+
+## Reproduce
+
+```
+uv run python studies/fetch_swebench.py   # pinned upstream commit, not redistributed here
+uv run python studies/run_study.py
+uv run python studies/write_up.py
+uv run python studies/verify.py           # separate implementation, different seed
+```
+"""
+    (ROOT / "docs" / "study.md").write_text(text, encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    figure_errors()
+    figure_savings()
+    write_study()

@@ -1,0 +1,87 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python ${{ matrix.python }}
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check src tests
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync pytest
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create tiny eval configs
+        shell: bash
+        run: |
+          python3 - "$RUNNER_TEMP/evalbrake-ci" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          root = pathlib.Path(sys.argv[1])
+          config = """suite: cases.jsonl
+          baseline: {type: recorded, path: baseline.jsonl}
+          candidate: {type: recorded, path: candidate.jsonl}
+          metrics:
+            accuracy: {scorer: exact, margin: 0.02}
+          gate: {alpha: 0.05, estimand: suite}
+          run: {seed: 1, cache: null}
+          """
+          for name, candidate_score in (("pass", 1.0), ("fail", 0.0)):
+              folder = root / name
+              folder.mkdir(parents=True, exist_ok=True)
+              cases = [{"id": str(i), "input": "x", "expected": "yes"} for i in range(4)]
+              base = [{"id": str(i), "scores": {"accuracy": 1.0}} for i in range(4)]
+              cand = [{"id": str(i), "scores": {"accuracy": candidate_score}} for i in range(4)]
+              (folder / "cases.jsonl").write_text("".join(json.dumps(r) + "\n" for r in cases))
+              (folder / "baseline.jsonl").write_text("".join(json.dumps(r) + "\n" for r in base))
+              (folder / "candidate.jsonl").write_text("".join(json.dumps(r) + "\n" for r in cand))
+              (folder / "config.yaml").write_text(config)
+          PY
+      - name: Run passing config
+        id: pass
+        uses: ./
+        with:
+          config: ${{ runner.temp }}/evalbrake-ci/pass/config.yaml
+          out: ${{ runner.temp }}/evalbrake-ci/pass/report
+          artifact-name: report-pass
+      - name: Run failing config
+        id: fail
+        continue-on-error: true
+        uses: ./
+        with:
+          config: ${{ runner.temp }}/evalbrake-ci/fail/config.yaml
+          out: ${{ runner.temp }}/evalbrake-ci/fail/report
+          artifact-name: report-fail
+      - name: Assert failing run is reported as failure
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.fail.outcome }}
+          VERDICT: ${{ steps.fail.outputs.verdict }}
+        run: |
+          if [ "$OUTCOME" != "failure" ]; then
+            echo "expected outcome failure, got $OUTCOME"
+            exit 1
+          fi
+          if [ "$VERDICT" != "fail" ]; then
+            echo "expected verdict fail, got $VERDICT"
+            exit 1
+          fi

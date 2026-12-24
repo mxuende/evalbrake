@@ -1,0 +1,73 @@
+name: evalbrake
+description: Run an evalbrake comparison and upload its report
+inputs:
+  config:
+    description: Path to the evalbrake YAML configuration
+    required: true
+  out:
+    description: Directory where report.json and report.md are written
+    required: false
+    default: evalbrake-report
+  artifact-name:
+    description: Name of the uploaded report; set it when a job uses this action twice
+    required: false
+    default: evalbrake-report
+  python-version:
+    description: Python version to install
+    required: false
+    default: "3.12"
+outputs:
+  verdict:
+    description: One of pass, fail, inconclusive or error
+    value: ${{ steps.evalbrake.outputs.verdict }}
+  report-dir:
+    description: Directory containing report.json and report.md
+    value: ${{ steps.evalbrake.outputs.report-dir }}
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install evalbrake
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: python -m pip install "$ACTION_PATH"
+    - name: Run evalbrake
+      id: evalbrake
+      shell: bash
+      continue-on-error: true
+      env:
+        EVALBRAKE_CONFIG: ${{ inputs.config }}
+        EVALBRAKE_OUT: ${{ inputs.out }}
+      run: |
+        set +e
+        evalbrake run "$EVALBRAKE_CONFIG" --out "$EVALBRAKE_OUT"
+        code=$?
+        case "$code" in
+          0) verdict=pass ;;
+          1) verdict=fail ;;
+          2) verdict=inconclusive ;;
+          *) verdict=error ;;
+        esac
+        {
+          echo "code=$code"
+          echo "verdict=$verdict"
+          echo "report-dir=$EVALBRAKE_OUT"
+        } >> "$GITHUB_OUTPUT"
+        exit "$code"
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.out }}
+        if-no-files-found: ignore
+    - name: Propagate exit code
+      if: always()
+      shell: bash
+      env:
+        CODE: ${{ steps.evalbrake.outputs.code }}
+      run: exit "${CODE:-3}"  # no code means evalbrake never ran, which is not a regression
