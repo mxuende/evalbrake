@@ -167,13 +167,15 @@ def terminal_bench(root: Path) -> Iterator[Board]:
         rewards = (trial.get("verifier_result") or {}).get("rewards") or {}
         runs[system][trial["task_name"].split("/")[-1]].append(float(rewards.get("reward") or 0.0))
         last[system] = max(last[system], str(trial.get("finished_at") or ""))
-    tasks = sorted({t for tried in runs.values() for t in tried})
+    # A task name seen in a few submissions only is a local addition, not part of the board.
+    tasks = sorted(t for t in {t for tried in runs.values() for t in tried} if in_half(t, runs))
     board = Board("terminal-bench", "Terminal-Bench 2.0", "terminal-bench", tasks, tasks, [])
     for name in sorted(other_version - set(runs)):
         board.excluded[name] = "run on another version of the benchmark"
     for name, tried in sorted(runs.items()):
-        if len(tried) < len(tasks):
-            board.excluded[name] = f"{len(tasks) - len(tried)} tasks without a trial"
+        missing = sum(t not in tried for t in tasks)
+        if missing:
+            board.excluded[name] = f"{missing} tasks without a trial"
             continue
         passes, tries = [sum(tried[t]) for t in tasks], [len(tried[t]) for t in tasks]
         keep(board, System(name, passes, tries, last[name][:10]))
@@ -233,26 +235,37 @@ def arc(version: int, size: int) -> Callable[[Path], Iterator[Board]]:
             if missing:
                 board.excluded[folder.name] = f"{len(missing)} tasks missing upstream"
                 continue
-            passes = []
+            passes, outdated = [], 0
             for task in items:
-                solved = [False] * len(solutions[task])
+                solved: dict[int, bool] = {}
                 for position, attempts in enumerate(read(tasks[task])):
                     for attempt in attempts.values():
+                        pair = ((attempt or {}).get("metadata") or {}).get("pair_index")
+                        pair = position if pair is None else pair
+                        solved.setdefault(pair, False)
                         if attempt is None:
                             continue
-                        pair = (attempt.get("metadata") or {}).get("pair_index")
-                        pair = position if pair is None else pair
+                        if pair >= len(solutions[task]):
+                            outdated += 1
+                            continue
                         right = attempt.get("answer") == solutions[task][pair]
                         solved[pair] |= right
                         if isinstance(attempt.get("correct"), bool):
                             agree += attempt["correct"] == right
                             differ += attempt["correct"] != right
-                passes.append(sum(solved) / len(solved))
+                passes.append(sum(solved.values()) / len(solved))
+            if outdated:
+                board.excluded[folder.name] = "answered an older revision of the tasks"
+                continue
             keep(board, System(folder.name, passes, [1] * size))
         print(f"{title}: our grading matches upstream on {agree} of {agree + differ} answers")
         yield board
 
     return reader
+
+
+def in_half(item: str, runs: dict[str, Any]) -> bool:
+    return 2 * sum(item in run for run in runs.values()) >= len(runs)
 
 
 def mmlu_pro(root: Path) -> Iterator[Board]:
@@ -261,21 +274,26 @@ def mmlu_pro(root: Path) -> Iterator[Board]:
     skipped: dict[str, str] = {}
     for path in sorted((root / "eval_results").iterdir()):
         name = re.sub(r"^model_outputs_|\.zip$|\.json$", "", path.name).removesuffix(".json")
-        if not re.search(r"_5-?shots", name):
+        if not re.search(r"_5-?shots?", name):
             skipped[name] = "not a 5-shot run"
             continue
         with zipfile.ZipFile(path) as archive:
             inside = [n for n in archive.namelist() if n.endswith(".json") and "__MACOSX" not in n]
-            rows = [row for n in inside for row in json.loads(archive.read(n))]
-        name = re.sub(r"_5-?shots.*", "", name)
+            parts = [json.loads(archive.read(n)) for n in inside]
+        # A few files also hold per-subject summaries: a separate object, or stray strings in the list.
+        listed = [row for part in parts if isinstance(part, list) for row in part]
+        rows = [row for row in listed if isinstance(row, dict) and "question_id" in row]
+        name = re.sub(r"_5-?shots?.*", "", name)
         answers[name] = {str(r["question_id"]): r.get("pred") == r["answer"] for r in rows}
         subject |= {str(r["question_id"]): r["category"] for r in rows}
-    items = sorted(subject, key=int)
+    # One file predates the removal of some questions; the current set is what the files share.
+    items = sorted((q for q in subject if in_half(q, answers)), key=int)
     clusters = [subject[i] for i in items]
     board = Board("mmlu-pro", "MMLU-Pro", "mmlu-pro", items, clusters, [], skipped)
     for name, given in sorted(answers.items()):
-        if len(given) < 0.99 * len(items):
-            board.excluded[name] = f"{len(items) - len(given)} questions missing upstream"
+        missing = sum(i not in given for i in items)
+        if missing > 0.01 * len(items):
+            board.excluded[name] = f"{missing} questions missing upstream"
             continue
         keep(board, System(name, [float(given.get(i, False)) for i in items], [1] * len(items)))
     yield board

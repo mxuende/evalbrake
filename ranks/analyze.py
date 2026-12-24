@@ -20,6 +20,8 @@ SEED = 20261225
 ALPHA = 0.05
 EQUAL = 0.02  # "practically equal" means within two points
 DRAWS = 4_000
+#: Records dated before a board existed were filled in later and never stood as records.
+LAUNCHED = {"swebench-verified": "2024-08-13"}
 CHECK_RUNS, CHECK_DRAWS = 400, 1_000
 
 
@@ -208,6 +210,13 @@ def records(board: Board) -> dict[str, Any]:
         ],
         "every_submission": {"records": len(every), "separated": sum(q < ALPHA for q in every_p)},
     }
+    if board.key in LAUNCHED:
+        live = [r for r in rows if r["date"] >= LAUNCHED[board.key]]
+        out["since_launch"] = {
+            "date": LAUNCHED[board.key],
+            "records": len(live),
+            "separated": sum(r["verdict"] == "separated" for r in live),
+        }
     if board.cluster is not None:
         out["separated_clustered"] = sum(r["p_clustered"] < ALPHA for r in rows)
         out["separated_without_cluster"] = drop_each_cluster(board, events)

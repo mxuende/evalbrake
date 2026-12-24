@@ -115,3 +115,14 @@ Decided after reading file contents but before any score was aggregated or viewe
    (fchollet/ARC-AGI and arcprize/ARC-AGI-2, Apache-2.0). Where upstream did grade, we agree on every answer.
 2. **Terminal-Bench dataset labels.** Submitters name the dataset freely. Only trials labelled as
    version 2.1 are excluded; all other labels in the 2.0 folder count as 2.0.
+3. **ARC-AGI-2 revisions and gaps.** Systems that answered test inputs which no longer exist in the official
+   tasks are excluded. Some systems lack an answer to one of several inputs of a task; the task then scores the
+   share of the inputs that were answered.
+4. **Item sets.** On Terminal-Bench and MMLU-Pro the items are those present in at least half of the
+   submissions. A single file made from an older version of the questions would otherwise exclude everyone else.
+
+Added after the record histories of the SWE-bench boards and Multi-SWE-bench had been seen:
+
+5. **Records before a board existed.** SWE-bench Verified was announced on 2024-08-13; earlier entries were
+   filled in from older submissions. The pre-specified count includes them. We also report the count
+   from the launch date on.
